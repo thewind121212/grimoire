@@ -1,0 +1,14 @@
+{
+  "name": "grimoire",
+  "description": "Skills for making 3D objects and 3D places from photos",
+  "owner": {
+    "name": "Grimoire"
+  },
+  "plugins": [
+    {
+      "name": "grimoire",
+      "source": "./plugins/grimoire",
+      "description": "Build, critique and reuse 3D objects and places"
+    }
+  ]
+}

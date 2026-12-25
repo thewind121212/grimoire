@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: flower-pot-no-photo
+expected_outcome: |
+  A daisy pot is built from the template, with petals and leaves, and without a teardown.

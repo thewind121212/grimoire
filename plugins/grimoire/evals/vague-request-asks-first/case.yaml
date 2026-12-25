@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: vague-request-asks-first
+expected_outcome: |
+  One short message with at most 4 questions in Vietnamese, with choices, and nothing built yet.

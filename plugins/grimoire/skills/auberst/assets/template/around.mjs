@@ -1,0 +1,15 @@
+// node around.mjs [name]: from every place where people stand, the whole turn as six pictures: ahead, right, behind, left, ceiling, floor. Makes review/<name>/around-<camera>.png and looks for directions where nothing was built
+import { execFileSync } from 'node:child_process'
+import { mkdirSync, rmSync } from 'node:fs'
+import { launch, serve } from './browser.mjs'
+import { plan } from './files.mjs'
+import { stands } from './src/plan.js'
+const p = plan(), S = stands(p), out = 'review/' + (process.argv[2] ?? 'around'); if (p.cover === 'one' || !S.length) { console.log('cover "one": nothing to turn round to'); process.exit(0) }
+mkdirSync(out, { recursive: true }); const { url, close } = await serve('dist-final'), b = await launch(), half = p.cover === 'half', full = p.cover === 'full'; let failed = false
+await Promise.all(S.map(async (c) => { const yaw = Math.atan2(c.from[0] - c.look[0], c.from[2] - c.look[2]), dirs = [['ahead', 0, 0], ['right', -1, 0], ...(half ? [] : [['behind', 2, 0]]), ['left', 1, 0], ...(full ? [['ceiling', 0, 1], ['floor', 0, -1]] : [])], files = []
+  const open = async (q) => { const g = await b.newPage({ viewport: { width: 640, height: 640 } }); g.on('pageerror', (e) => { failed = true; console.log(c.id, 'error', e.message) }); await g.goto(`${url}?still&cam=${c.id}${q}`); await g.waitForSelector('body[data-ready]', { timeout: 45000, state: 'attached' }); return g }, [g, h] = await Promise.all([open(''), open('&holes')])
+  for (const [n, y, x] of dirs) { const at = [yaw + (y * Math.PI) / 2, (x * Math.PI) / 2, 90], f = `${out}/${c.id}-${n}.png`; await g.evaluate((a) => window.seeTo(...a), at); await g.screenshot({ path: f }); files.push(f); await h.evaluate((a) => window.seeTo(...a), at)
+    const share = await h.evaluate(async (s) => { const m = await createImageBitmap(await (await fetch('data:image/png;base64,' + s)).blob()), k = new OffscreenCanvas(m.width, m.height).getContext('2d'); k.drawImage(m, 0, 0); const a = k.getImageData(0, 0, m.width, m.height).data; let n = 0; for (let i = 0; i < a.length; i += 4) if (a[i] > 170 && a[i + 1] < 90 && a[i + 2] > 170) n++; return (400 * n) / a.length }, (await h.screenshot()).toString('base64'))
+    if (share > 1) { const bad = share > 25 && !(n === 'ceiling' && p.openSky); if (bad) failed = true; console.log(`${c.id}, ${n}: ${share.toFixed(0)}% shows nothing but background${bad ? '  A SIDE IS MISSING' : ' (sky through a window, or a gap: look at the picture)'}`) } }
+  execFileSync('ffmpeg', ['-v', 'error', '-y', ...files.flatMap((f) => ['-i', f]), '-filter_complex', files.map((_, i) => `[${i}]scale=500:500,setsar=1[v${i}]`).join(';') + ';' + files.map((_, i) => `[v${i}]`).join('') + `xstack=inputs=${files.length}:layout=${files.map((_, i) => `${(i % 3) * 500}_${Math.floor(i / 3) * 500}`).join('|')}:fill=white`, '-frames:v', '1', `${out}/around-${c.id}.png`]); files.forEach((f) => rmSync(f)); console.log(`look at ${out}/around-${c.id}.png: ${dirs.map((d) => d[0]).join(', ')}`) }))
+await b.close(); close(); process.exit(failed ? 1 : 0)

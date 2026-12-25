@@ -1,0 +1,10 @@
+// node look.mjs <name> [picture ...]: pictures of dist-final into review/<name>/, all cameras if none is named. The key photo's camera is also put above the photo: compare.png
+//   a picture is a camera id, or  name=from=300,100,275&look=300,80,215&fov=30  for a close look anywhere
+import { existsSync, mkdirSync } from 'node:fs'
+import { execFileSync } from 'node:child_process'
+import { launch, serve } from './browser.mjs'
+import { plan } from './files.mjs'
+const [name = 'final', ...want] = process.argv.slice(2), p = plan(), key = p.cameras.find((c) => c.photo), out = 'review/' + name; mkdirSync(out, { recursive: true }); const [W, H] = key?.photo.size ?? [1500, 1000], width = 1300, height = Math.round((width * H) / W)
+const { url, close } = await serve('dist-final'), b = await launch(); await Promise.all((want.length ? want : p.cameras.map((c) => c.id)).map(async (w) => { const i = w.indexOf('='), id = i < 0 ? w : w.slice(0, i), q = i < 0 ? 'cam=' + w : w.slice(i + 1), g = await b.newPage({ viewport: { width, height } }); g.on('pageerror', (e) => console.log(id, 'error', e.message)); g.on('console', (m) => /error|warn/i.test(m.type()) && !/ReadPixels|404/.test(m.text()) && console.log(id, m.text().slice(0, 500)))
+  await g.goto(`${url}?still&${q}`); await g.waitForSelector('body[data-ready]', { timeout: 45000, state: 'attached' }); await g.waitForTimeout(400); await g.screenshot({ path: `${out}/${id}.png` }); console.log(id, await g.evaluate(() => document.body.dataset.ready + (document.body.dataset.wrong ? ' WRONG: ' + document.body.dataset.wrong + ' - run final.mjs light' : ''))) })); await b.close(); close()
+if (key && existsSync(key.photo.file) && existsSync(`${out}/${key.id}.png`)) { execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', key.photo.file, '-i', `${out}/${key.id}.png`, '-filter_complex', '[0]scale=1000:-2,setsar=1[a];[1]scale=1000:-2,setsar=1[b];[a][b]vstack', '-frames:v', '1', out + '/compare.png']); console.log(`look at ${out}/compare.png: photo above, scene below`) }

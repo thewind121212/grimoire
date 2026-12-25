@@ -1,0 +1,14 @@
+// node check.mjs: is the plan possible (nothing in each other, paths free, objects fit)?  node check.mjs approved: also, may the building of the real thing start?  node check.mjs detail: how near people come to each kind, and the detail score (1-5) that asks for
+import { objects, plan, spec } from './files.mjs'
+import { nearness, problems, resolve } from './src/plan.js'
+const p = plan(), o = objects(), bad = problems(p, o)
+if (p.page === 'live') { // what a visitor meets first
+  if (!p.open) bad.push('plan.json has no "open": say at which camera the page begins, or it begins on the view from outside')
+  const near = p.boxes.filter((b) => b.floor).reduce((m, b) => Math.max(m, b.at[0] + b.size[0] / 2, b.at[2] + b.size[2] / 2, -b.at[0] + b.size[0] / 2, -b.at[2] + b.size[2] / 2), 0); for (const r of resolve(p, o)) if (r.object?.kind === 'shell' && !r.slot.outside && near && Math.max(r.object.size[0], r.object.size[2]) > near * 5) bad.push(`slot ${r.slot.id} is far larger than the floor: a view outside needs "outside": true`)
+  for (const r of resolve(p, o)) if (r.object && (p.finish?.lamps ?? []).includes(r.object.kind) && r.object.size[1] > 50 && p.finish?.lampAt?.[r.object.kind] === undefined) bad.push(`finish.lampAt.${r.object.kind} is missing: a lamp with a cable or a foot glows at the wrong height without it (cm above its lowest point)`) }
+if (process.argv[2] === 'approved') { const s = spec(); for (const k of ['confirmed', 'place', 'match', 'key photo', 'cover', 'outside', 'move', 'device', 'time', 'lamps', 'sides', 'ceiling', 'decor', 'detail', 'objects from', 'must have', 'must not have', 'result', 'public']) if (!s[k] || s[k].includes('?')) bad.push(`spec.md: "${k}" is still open`); for (const k of ['cover', 'move', 'time']) if (s[k] && !s[k].includes('?') && !new RegExp(`\\b${p[k]}\\b`).test(s[k])) bad.push(`spec.md says ${k}: ${s[k]}, but plan.json says ${p[k]}`); if (!/\w{2}/.test(s['wireframe approved'] ?? '')) bad.push('spec.md: "wireframe approved" is empty: show the user the wireframe first and write down their words') }
+if (bad.length) { console.log('NOT READY\n- ' + bad.join('\n- ')); process.exit(1) }
+const r = resolve(p, o), full = r.filter((x) => x.object); console.log(`plan is possible: ${p.boxes.length} fixed pieces, ${r.length} slots, ${full.length} filled`)
+const late = [...new Set(r.map((x) => x.missing).filter(Boolean))]; if (late.length) console.log(`  named in the plan but not in objects/ yet: ${late.join(', ')}`)
+if (process.argv[2] === 'detail') { console.log('kind, pieces, nearest cm, detail score'); for (const k of nearness(p, o)) console.log('  ' + k.join('  ')); process.exit(0) }
+const open = {}; for (const x of r) if (!x.object) (open[x.slot.accepts[0]] ??= []).push(x.slot.id); for (const [k, v] of Object.entries(open).sort((a, b) => b[1].length - a[1].length)) console.log(`  still empty, ${k}: ${v.length} (${v.join(', ')})`)

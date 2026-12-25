@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: raw-static-host
+expected_outcome: |
+  An upload folder that works from a subfolder and arrives compressed without server changes.

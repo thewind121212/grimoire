@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: cafe-is-a-place
+expected_outcome: |
+  It takes the request as a place and starts with the questions of the auberst skill.

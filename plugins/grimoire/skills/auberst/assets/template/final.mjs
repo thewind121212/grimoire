@@ -1,0 +1,17 @@
+// node final.mjs [light] [directions]: builds dist-final/. With "light" it first works out the light and the reflections again; needed after every change of plan or objects
+import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs'
+import { spawnSync } from 'node:child_process'
+import { createHash } from 'node:crypto'
+import { build } from 'esbuild'
+import { objects, plan } from './files.mjs'
+import { launch, serve } from './browser.mjs'
+import { resolve, solids } from './src/plan.js'
+import { room } from './src/room.js'
+const esc = (t) => String(t ?? '').replace(/[&<>"]/g, (c) => `&#${c.charCodeAt()};`)
+const make = async () => { const p = plan(), all = objects(), used = [...new Set(p.slots.map((s) => s.put).filter((u) => all[u]))], out = 'dist-final'; rmSync(out, { recursive: true, force: true }); mkdirSync(out); await build({ entryPoints: ['src/final.js'], bundle: true, minify: true, format: 'esm', target: 'es2022', outfile: out + '/final.js' })
+  for (const id of used) copyFileSync(`objects/${id}/object.bin`, `${out}/${id}.bin`); for (const f of ['light', 'env']) if (existsSync(`light/${f}.bin`)) copyFileSync(`light/${f}.bin`, `${out}/${f}.bin`)
+  const mark = createHash('sha256'); for (const f of [...used, 'light', 'env']) if (existsSync(`${out}/${f}.bin`)) mark.update(readFileSync(`${out}/${f}.bin`)); const { boxes, shapes, paths, strings, ...rest } = p, shell = p.slots.some((s) => all[s.put]?.kind === 'shell'), d = { plan: { ...rest, bounds: room(p), boxes: shell ? [] : boxes, slots: p.slots.map((s) => (all[s.put] ? s : { ...s, put: undefined })), cameras: p.cameras.map(({ photo, ...c }) => (photo ? { ...c, size: photo.size } : c)) }, solid: p.move === 'walk' ? solids(p, resolve(p, all)).filter((s) => !s.soft && s.lo < 165 && s.hi > 12).map((s) => s.foot.map((c) => c.map(Math.round))) : [], floor: p.boxes.filter((b) => b.floor).map((b) => [b.at[0] - b.size[0] / 2, b.at[0] + b.size[0] / 2, b.at[2] - b.size[2] / 2, b.at[2] + b.size[2] / 2]), objects: Object.fromEntries(used.map((u) => [u, all[u]])), light: existsSync('light/light.json') ? JSON.parse(readFileSync('light/light.json', 'utf8')) : null, mark: mark.digest('hex').slice(0, 10) }
+  writeFileSync(out + '/index.html', readFileSync('src/final.html', 'utf8').replace('<title></title>', () => `<title>${esc(p.name)}</title>`).replace('aria-label=""', () => `aria-label="${esc(p.name)}"`).replace('<script id="plan" type="application/json"></script>', () => `<script id="plan" type="application/json">${JSON.stringify(d).replaceAll('<', '\\u003c')}</script>`)); return [used.length, [...used, 'light', 'env'].reduce((a, f) => a + (existsSync(`${out}/${f}.bin`) ? statSync(`${out}/${f}.bin`).size : 0), 0)] }
+if (process.argv[2] === 'light') { rmSync('light', { recursive: true, force: true }); if (spawnSync('node', ['light.mjs', process.argv[3] ?? '512'], { stdio: 'inherit' }).status) process.exit(1); await make()
+  const { url, close } = await serve('dist-final'), b = await launch(), g = await b.newPage(); g.on('pageerror', (e) => console.log('error', e.message)); for (let i = 0; i < 2; i++) { await g.goto(`${url}?still&env`); await g.waitForSelector('body[data-ready]', { timeout: 45000, state: 'attached' }); writeFileSync('light/env.bin', Buffer.from(await g.evaluate(() => window.captureEnv()), 'base64')); await make() } await b.close(); close() }
+const [n, size] = await make(); console.log(`dist-final: ${n} kinds of objects, ${(size / 1e6).toFixed(1)} MB`)

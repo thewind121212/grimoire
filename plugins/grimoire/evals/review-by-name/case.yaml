@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: review-by-name
+expected_outcome: |
+  It uses the critique skill, not a rebuild.

@@ -1,0 +1,21 @@
+<!doctype html><meta charset="utf-8"><title>GLB</title><link rel="icon" href="data:,"><style>html,body{margin:0;height:100%;overflow:hidden;background:#cfc8bf}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"./three.module.js"}}</script>
+<script type="module">
+// Shows a GLB file made elsewhere with the same questions in the address as a page of the ende skill: az, el, zoom, light=back|night, still
+import * as THREE from 'three'
+import { GLTFLoader } from './GLTFLoader.js'
+import { DRACOLoader } from './DRACOLoader.js'
+import { MeshoptDecoder } from './meshopt_decoder.module.js'
+import { OrbitControls } from './OrbitControls.js'
+import { RoomEnvironment } from './RoomEnvironment.js'
+const q = new URLSearchParams(location.search), num = (k, d) => +(q.get(k) ?? d), light = q.get('light') ?? 'day', r = new THREE.WebGLRenderer({ antialias: true }), scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(30, 1, 0.01, 100)
+r.toneMapping = THREE.ACESFilmicToneMapping; r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFShadowMap; document.body.append(r.domElement); scene.background = new THREE.Color(light === 'night' ? 0x23262b : 0xcfc8bf)
+scene.environment = new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(), 0.04).texture; scene.environmentIntensity = light === 'night' ? 0.12 : 0.55
+const sun = new THREE.DirectionalLight(light === 'night' ? 0xffc98a : 0xfff2e0, light === 'night' ? 1.6 : 2.6); sun.position.set(...(light === 'back' ? [-1.5, 2, -3] : [2, 3.2, 2.4])); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.normalBias = 0.01; Object.assign(sun.shadow.camera, { left: -2.4, right: 2.4, top: 2.4, bottom: -2.4, near: 0.1, far: 12 }); scene.add(sun)
+const g = await new GLTFLoader().setDRACOLoader(new DRACOLoader().setDecoderPath('./')).setMeshoptDecoder(MeshoptDecoder).loadAsync('model.glb'), o = g.scene, box = new THREE.Box3().setFromObject(o), size = box.getSize(new THREE.Vector3()), k = 1 / Math.max(size.x, size.y, size.z)
+o.scale.multiplyScalar(k); box.setFromObject(o); const c = box.getCenter(new THREE.Vector3()); o.position.sub(new THREE.Vector3(c.x, box.min.y, c.z)); const mats = new Set(); let tri = 0, meshes = 0; o.traverse((m) => { if (!m.isMesh) return; meshes++; m.castShadow = m.receiveShadow = true; tri += (m.geometry.index?.count ?? m.geometry.attributes.position.count) / 3; [m.material].flat().forEach((x) => mats.add(x)) }); scene.add(o)
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(20, 20).rotateX(-Math.PI / 2), new THREE.ShadowMaterial({ opacity: 0.3 })); floor.receiveShadow = true; scene.add(floor)
+const mid = new THREE.Vector3(0, (size.y * k) / 2, 0), far = (size.clone().multiplyScalar(k).length() * 0.5 * 1.12) / Math.sin((15 * Math.PI) / 180) / num('zoom', 1), az = (num('az', 30) * Math.PI) / 180, el = (num('el', 14) * Math.PI) / 180; cam.position.set(Math.sin(az) * Math.cos(el), Math.sin(el), Math.cos(az) * Math.cos(el)).multiplyScalar(far).add(mid)
+const ctl = new OrbitControls(cam, r.domElement); ctl.target.copy(mid); const fit = () => { r.setPixelRatio(Math.min(2, devicePixelRatio)); r.setSize(innerWidth, innerHeight); cam.aspect = innerWidth / innerHeight; cam.fov = cam.aspect < 1 ? 30 / cam.aspect : 30; cam.updateProjectionMatrix(); draw() }, draw = () => r.render(scene, cam); addEventListener('resize', fit); ctl.addEventListener('change', () => requestAnimationFrame(draw)); ctl.update(); fit()
+document.body.dataset.facts = JSON.stringify({ size: size.toArray().map((v) => +v.toFixed(3)), triangles: Math.round(tri), meshes, materials: mats.size, textures: r.info.memory.textures }); document.body.dataset.ready = `${Math.round(tri)} triangles, ${meshes} meshes, ${mats.size} materials`
+</script>

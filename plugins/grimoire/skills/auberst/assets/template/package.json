@@ -1,0 +1,7 @@
+{
+  "name": "auberst-scene",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node check.mjs", "build": "node build.mjs", "start": "node serve.mjs" },
+  "dependencies": { "esbuild": "^0.28.2", "three": "^0.186.1" }
+}

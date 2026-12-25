@@ -1,0 +1,6 @@
+// node where.mjs <y=75 | x=-60 | z=-63> <across,down> ...   where in the room (cm) is a point of the key photo, if it lies on that plane? y=75: on a table top, y=0: on the floor, z=-63: on the back wall
+// Run match.mjs first. This turns a photo into positions: the feet of a chair, the middle of a cup, the top of a plant
+import { plan } from './files.mjs'
+const c = plan().cameras.find((c) => c.photo), [plane, ...px] = process.argv.slice(2), m = plane?.match(/^([xyz])=(-?[\d.]+)$/); if (!m || !px.length || !c?.from) { console.log(!c?.from ? 'run match.mjs first' : 'usage: node where.mjs y=75 190,1097 472,965'); process.exit(1) }
+const [W, H] = c.photo.size, d = c.look.map((v, i) => v - c.from[i]), flat = Math.hypot(d[0], d[2]), a = Math.atan2(d[0], -d[2]), e = Math.atan2(d[1], flat), k = Math.tan((c.fov * Math.PI) / 360), s = c.shift ?? 0, i = 'xyz'.indexOf(m[1])
+for (const t of px) { const [u, v] = t.split(',').map(Number), r = ((u - W / 2) * 2 * k) / H, up = (((H / 2 - v) * 2) / H + s) * k, f = Math.cos(e) - up * Math.sin(e), ray = [r * Math.cos(a) + f * Math.sin(a), Math.sin(e) + up * Math.cos(e), r * Math.sin(a) - f * Math.cos(a)], q = (+m[2] - c.from[i]) / ray[i]; console.log(`${t.padEnd(12)} ${q > 0 && Number.isFinite(q) ? c.from.map((o, j) => Math.round(o + ray[j] * q)).join(', ') : 'does not meet that plane'}`) }

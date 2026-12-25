@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: wedding-photos-private
+expected_outcome: |
+  A short plan that keeps the family photos private, finds missing views, and gives a shareable result.

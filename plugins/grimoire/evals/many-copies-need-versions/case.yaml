@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: many-copies-need-versions
+expected_outcome: |
+  Takes defaults without asking, writes a spec with 80 copies and a budget for near, middle and far versions.

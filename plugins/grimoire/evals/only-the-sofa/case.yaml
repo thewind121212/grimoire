@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: only-the-sofa
+expected_outcome: |
+  It takes the request as one object, the sofa, and says so. It asks nothing about the room, walking or lamps.

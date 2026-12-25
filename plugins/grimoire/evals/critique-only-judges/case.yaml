@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: critique-only-judges
+expected_outcome: |
+  It uses the critique skill, looks for the project, changes nothing.

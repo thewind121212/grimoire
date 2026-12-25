@@ -1,0 +1,65 @@
+# Grimoire
+
+Grimoire is a plugin for Claude Code. It makes 3D objects and 3D places for web pages from photos or from a text description.
+
+This is a beta version.
+
+## Requirements
+
+- Claude Code
+- Node.js 20 or later
+- ffmpeg
+- Linux. On Windows, use WSL.
+
+## Install
+
+1. Install the test browser:
+   ```
+   npx playwright install chromium
+   ```
+2. Add the marketplace:
+   ```
+   claude plugin marketplace add thewind121212/grimoire
+   ```
+3. Install the plugin:
+   ```
+   claude plugin install grimoire@grimoire
+   ```
+4. Start Claude Code again.
+
+## Use
+
+| Command | Function |
+|---|---|
+| `/grimoire:build` | Makes one object or one place. It finds the correct type from your request. |
+| `/grimoire:critique` | Gives advice to improve an object or a place. It measures the speed. It does not change your files. |
+| `/grimoire:library` | Shows all finished objects on one page. You can use an object again in a new place. |
+
+Examples:
+
+```
+/grimoire:build make this vase, photo: ./vase.jpg
+/grimoire:build a small tea house in the evening
+/grimoire:critique ./chair.glb
+/grimoire:library
+```
+
+You can also write a usual sentence, for example: "Make this chair in 3D."
+
+## Update
+
+1. Get the new version:
+   ```
+   claude plugin marketplace update grimoire
+   claude plugin update grimoire@grimoire
+   ```
+2. Start Claude Code again.
+
+## Your objects
+
+Grimoire keeps finished objects in `~/.grimoire/library`. To move them to a different computer, copy this folder.
+
+## Credits
+
+- Surface photos: [Poly Haven](https://polyhaven.com), CC0.
+- Some work methods: [ECC](https://github.com/affaan-m/ECC), MIT.

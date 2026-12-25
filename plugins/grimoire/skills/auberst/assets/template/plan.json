@@ -1,0 +1,160 @@
+{
+ "name": "Phòng mẫu",
+ "cover": "full",
+ "move": "walk",
+ "time": "day",
+ "view": "above",
+ "page": "live", "open": { "cam": "giua" },
+ "cut": 24,
+ "start": [60, 0, 110, 0],
+ "light": {
+  "from": [-300, 500, 400]
+ },
+ "finish": {
+  "lamps": [
+   "pendant"
+  ]
+ },
+ "boxes": [
+  {
+   "id": "san",
+   "at": [0, -10, 0],
+   "size": [420, 10, 420],
+   "floor": true,
+   "tile": 40,
+   "color": "#8a6f58"
+  },
+  {
+   "id": "tran",
+   "at": [0, 280, 0],
+   "size": [420, 10, 420],
+   "roof": true,
+   "color": "#e9e4da"
+  },
+  {
+   "id": "tuong-sau", "side": "back",
+   "at": [0, 0, -205],
+   "size": [420, 280, 10],
+   "color": "#d8cdbd"
+  },
+  {
+   "id": "tuong-phai", "side": "right",
+   "at": [205, 0, 0],
+   "size": [10, 280, 400],
+   "color": "#d8cdbd"
+  },
+  {
+   "id": "tuong-truoc", "side": "front",
+   "at": [0, 0, 205],
+   "size": [420, 280, 10],
+   "front": true,
+   "color": "#d8cdbd"
+  },
+  {
+   "id": "tuong-trai-duoi", "side": "left",
+   "at": [-205, 0, 0],
+   "size": [10, 90, 400],
+   "color": "#d8cdbd"
+  },
+  {
+   "id": "tuong-trai-tren", "side": "left",
+   "at": [-205, 230, 0],
+   "size": [10, 50, 400],
+   "color": "#d8cdbd"
+  },
+  {
+   "id": "tuong-trai-1", "side": "left",
+   "at": [-205, 90, -150],
+   "size": [10, 140, 100],
+   "color": "#d8cdbd"
+  },
+  {
+   "id": "tuong-trai-2", "side": "left",
+   "at": [-205, 90, 150],
+   "size": [10, 140, 100],
+   "color": "#d8cdbd"
+  },
+  {
+   "id": "cua-so", "side": "left",
+   "at": [-205, 90, 0],
+   "size": [4, 140, 200],
+   "glass": true
+  },
+  {
+   "id": "ngoai-san",
+   "at": [-420, -10, 0],
+   "size": [20, 420, 900],
+   "outside": true,
+   "color": "#9db08c"
+  }
+ ],
+ "slots": [
+  {
+   "id": "ban",
+   "name": "Bàn",
+   "at": [-60, 0, -80],
+   "size": [90, 78, 90],
+   "accepts": [
+    "table"
+   ]
+  },
+  {
+   "id": "ghe",
+   "name": "Ghế",
+   "at": [-60, 0, 5],
+   "turn": 180,
+   "size": [50, 95, 55],
+   "accepts": [
+    "chair"
+   ],
+   "by": "ban"
+  },
+  {
+   "id": "ly",
+   "name": "Ly",
+   "on": "ban",
+   "at": [10, 0, 10],
+   "size": [14, 25, 14],
+   "accepts": [
+    "cup"
+   ]
+  },
+  {
+   "id": "den",
+   "name": "Đèn thả",
+   "at": [-60, 280, -80],
+   "size": [40, 110, 40],
+   "accepts": [
+    "pendant"
+   ],
+   "hang": true
+  }
+ ],
+ "paths": [
+  {
+   "id": "loi-vao",
+   "points": [
+    [120, 180],
+    [120, -120]
+   ],
+   "width": 90
+  }
+ ],
+ "cameras": [
+  {
+   "id": "giua",
+   "name": "Giữa phòng",
+   "from": [60, 150, 110],
+   "look": [-60, 100, -80],
+   "fov": 62
+  },
+  {
+   "id": "ban",
+   "name": "Tại bàn",
+   "from": [20, 125, 40],
+   "look": [-55, 78, -75],
+   "fov": 40,
+   "stand": false
+  }
+ ]
+}
