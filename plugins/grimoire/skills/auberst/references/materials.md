@@ -23,3 +23,6 @@ Materials were the weak point of this skill until the living room v3: surfaces d
 5. A new material that got 7 or more goes into this table with its numbers, and its photo into `photos-real/` with a line in CREDITS.md.
 
 Still weak, say so before promising: stone from very close, flat metal strips, long empty walls, glass that has to look the same when opened as in the room.
+
+## Shell of a wooden house
+Cedar boards, oak floor, polished concrete, tatami, plaster like paper, deck: ready recipes in `assets/materials/wooden-house-skin.js`, made with the layers guide. Not yet marked by a blind judge.

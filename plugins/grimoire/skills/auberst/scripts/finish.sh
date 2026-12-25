@@ -4,6 +4,8 @@
 cd "$1" || exit 1; BAD=(); node check.mjs approved > check.txt || { cat check.txt; BAD+=("the plan or spec.md is not ready"); }; grep 'not in objects' check.txt && BAD+=("objects are missing"); rm -f check.txt
 if grep -qE '"page": *"live"' plan.json; then # the page people walk through
   node live.mjs light 384 || { echo "NOT FINISHED: the page was not built"; exit 1; }
+  node held.mjs || BAD+=("something hangs in the air")
+  node alive.mjs || BAD+=("the place is correct but not alive, and still carries the DRAFT mark: references/alive.md")
   node shots.mjs | tee shots.txt; [ "${PIPESTATUS[0]}" = 0 ] || BAD+=("a picture had an error"); D=$(grep -oE 'most [0-9]+' shots.txt | cut -d' ' -f2); rm -f shots.txt; [ "${D:-999}" -le 300 ] || BAD+=("$D draws in one view, 300 at most: join surfaces or drop materials")
   M=$(du -sm dist-live | cut -f1); [ "$M" -le 50 ] || BAD+=("$M MB to download, 50 at most")
   find dist-live -iname '*.jpg' -o -iname '*.png' -o -name 'spec.md' | grep . && BAD+=("a photo or the brief is in the page's folder")

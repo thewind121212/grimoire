@@ -50,7 +50,7 @@ node visit.mjs              # a visitor on computer and phone: buttons, things, 
 node xem.mjs                # opens every kind
 node moi.mjs                # a first visit with nothing stored: waiting, sharpness
 ```
-Works without any object: light first on the grey model. Lamps should make pools of light with dark between; too purple or grey in the evening: less sky, more `bounce`.
+Works without any object: light first on the grey model. Lamps should make pools of light with dark between; too purple or grey in the evening: less `evening.sky` (`bounce` counts only for the simple light).
 
 **Look yourself**: every picture in `review/visit/`; the evening with lamps **off** (nothing may glow); large and glass things opened (colour as in the room?); a window while walking (edges); the spot where something was removed or moved (a lamp was left hanging from nothing).
 

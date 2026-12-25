@@ -15,10 +15,7 @@ Light kept in points can't be sharper than their distance: fine for a cafe under
 Flat faces only. `face`: up, front, back, left, right. `at`: height or depth if not the outermost point; `deep`: how far behind it the face may lie. `blur`: 0 mirror, 1 polished, 2.5 satin stone. `size`: part of the screen size. Each draws the room again: three or four, strong computers only.
 
 ## Lens
-```
-"lens": { "bloom": 0.05, "from": 1.6, "wide": 0.5, "contrast": 0.2, "colour": 1.03, "edge": 0.14, "warm": 0 }
-```
-Very little `bloom`: 0.16 laid fog over the room. Black must stay black.
+On by itself, with three moods (the colour guide). `"lens": { "bloom": 0.05, "from": 1.6, "day": { "contrast": 0.2 } }` corrects single values, `false` switches it off. Very little `bloom`: 0.16 laid fog over the room.
 
 **Smooth edges** need no setting: 4 samples while moving, 8 at rest (`"samples": [4, 8]`). No filter (FXAA, SMAA) over the picture: measured worse. `mirror.js` draws the same way as `lens.js`; change both or neither.
 
@@ -32,17 +29,17 @@ Sun without lens; exposure, so that the sunlit floor is just not white; `dayLamp
 
 ## The wow gate
 ```
-node shots.mjs && node edges.mjs     # all places; the edges, measured and enlarged
-node wow.mjs shoot                   # eight pictures in review/wow/
+node alive.mjs && node shots.mjs && node edges.mjs     # alive at all? all places; the edges, measured and enlarged
+node wow.mjs shoot                   # nine pictures in review/wow/
 node wow.mjs check                   # after the judges
 ```
 First look yourself for: a black or empty middle; a third of the picture without detail; something large hiding the moment; one colour family only; steps along window frames and thin lines (`8-edges-enlarged.png`).
 
 Then **two judges who have not seen the project and don't know of each other** (fresh agents if the user agreed; otherwise the user, `"by": "user"`). Give each only this:
 
-> Look at every picture in `review/wow/` at full size, one after the other; 6 is the photo the place was made from, if there is one. Take your time: for each picture first note what gives it away as computer made, then mark. 0 to 10, 10 = the photo, 7 = good, a stranger sees small faults, 5 = clearly computer made. Marks: light (sun, shadow), shine (reflections, metal, glass), colour, materials (from close by), detail, edges (steps, flicker, dashed thin lines; use picture 8), evening (2 and 3; with the lamps off nothing may glow), phone (4; is the room visible behind the buttons?), first (first impression). Then the 5 worst faults, each with picture, place, what is wrong, what it should look like. No politeness. Open no other files. Write `review/wow/judge-N.json`: `{ "by": "agent", "scores": { "light": 0, "shine": 0, "colour": 0, "materials": 0, "detail": 0, "edges": 0, "evening": 0, "phone": 0, "first": 0 }, "faults": [{ "picture": 1, "where": "", "what": "", "should": "" }] }`
+> Look at every picture in `review/wow/` at full size, one after the other; 6 is the photo the place was made from, if there is one. Take your time: for each picture first note what gives it away as computer made, then mark. 0 to 10, 10 = the photo, 7 = good, a stranger sees small faults, 5 = clearly computer made. Marks: light (sun, shadow), shine (reflections, metal, glass), colour, materials (from close by), detail, edges (steps, flicker, dashed thin lines; use picture 8), evening (2 and 3; with the lamps off nothing may glow), phone (4; is the room visible behind the buttons?), first (first impression), life (would one want to be there, or is it pale, empty, like a showroom before opening?), bar (picture 9: left this place, right the least the user accepts, in four rows: first view, close, evening, lamps off; 8 = as good, judge the weakest row). Then the 5 worst faults, each with picture, place, what is wrong, what it should look like. No politeness. Open no other files. Write `review/wow/judge-N.json`: `{ "by": "agent", "scores": { "light": 0, "shine": 0, "colour": 0, "materials": 0, "detail": 0, "edges": 0, "evening": 0, "phone": 0, "first": 0, "life": 0, "bar": 0 }, "faults": [{ "picture": 1, "where": "", "what": "", "should": "" }] }`
 
-The lowest mark counts: 8 for light, shine, first; 7 for the rest. `check` refuses careless judges, asks for a third when two are more than 2 apart, and forgets marks when the page changes. Repair, new judges, at most three rounds; then the user sees pictures and marks. Only their own words let a low mark pass (`review/wow/accepted.json`); never write that yourself.
+The lowest mark counts: 8 for light, shine, first, life, bar; 7 for the rest. `check` refuses careless judges, asks for a third when two are more than 2 apart, and forgets marks when the page changes. Repair, new judges, at most three rounds; then the user sees pictures and marks. Only their own words let a low mark pass (`review/wow/accepted.json`); never write that yourself.
 
 **Edges**: 1.0 = no smoothing; limit 0.72. Too high in one view: a line thinner than a pixel, or two faces in one place. Everywhere: the page made itself coarser (`moi.mjs`), or `src/lens.js`. Known: where a wall is cut in the view from outside, edges stay stepped.
 
