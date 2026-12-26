@@ -45,7 +45,7 @@ Numbers can be met by a dull room. Open `review/alive/versus.png`: left this pla
 
 ## Placing the things
 Life is not clutter. Before every added thing ask: who put it here, and why here? (Wrong once: a wall clock in the middle of an open doorway, a bag dropped on the floor, an umbrella stand in the sun, two hanging plants whose cords ended below the roof. The objects were good, the place looked bad.)
-- `node apart.mjs` after every change of the plan. A coat over a chair takes the chair's real size, a plant stays inside its planter. `TRY='slot:dx,dz' node apart.mjs slot` tests a move. A real joint gets its reason in `apart.json`; a thing that only stands wrong is moved.
+- `node apart.mjs` after every change of the plan. A coat over a chair takes the chair's real size, a plant stays inside its planter. `TRY='slot:dx,dz' node apart.mjs slot` tests a move. A real joint gets its reason in `apart.json`, best with the part: `"plant + pot/soil": "rooted in the earth"`, so the pot's wall is still measured; a thing that only stands wrong is moved.
 - `node held.mjs` after every change of the plan: a thing on a wall has wall behind it, a hanging one has a ceiling, a standing one a surface. It must say `everything is held`.
 - A wall of the reference photo that is empty stays empty. Additions go where people use them: table, shelf, bath, entrance. Colours stay within those of the photo.
 - Every slot carries `"why"`: who put it here and what for, in one line ("firewood beside the stove, within reach"). No honest answer: take the thing away. `alive.mjs` fails without it, and when small loose things lie on the floor.
