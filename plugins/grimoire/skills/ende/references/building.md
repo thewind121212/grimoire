@@ -83,6 +83,14 @@ Aim for under 300,000 triangles and 60 draws for one object, less when many shar
 Object: colour, roughness, relief, how much light passes through, and contact shading (the page adds this by itself; `look.contact` sets it, 0.5 for mostly white objects). Light: sun, sky, lamps, shadows, reflections of the surroundings. `?light=back|dusk|night` only tests that the materials answer well.
 The light-through effect is a page shader and is not stored in the GLB file. Relief and contact shading are.
 
+## Earth, sand, gravel in a pot, planter or bed
+A smooth brown sheet looks like cloth from 1 m. Build it in layers:
+- `const ground = (x, z) => ...`, waves of about 20, 6 and 2 cm; everything on it asks for its height. Points every 1-3 cm.
+- Same material again as lumps, half sunk; slivers of bark, more along the rim; a few dead leaves of the plant itself; white grains in bought earth. Vary size, never spread evenly.
+- A real scan (CC0) over sheet and lumps, uv in cm; the tint darker and greyer than you think.
+- The rim closes **all round**; go along it once, also the side nobody sees in the photo. The sheet runs into the rim by 0.5-1.5 cm and lies 2-4 cm below its top. An end without a photo is closed, and marked inferred.
+- Stems start below the surface, with a little hill round them.
+
 ## Known traps
 - Relief looks right far weaker than expected: 0.4-0.5 on petals, about 0.2 on painted wood. Stronger, it looks like a comb or corrugated iron.
 - Leaves scattered through a bouquet come up through the big flowers. Skip any that start within a flower's radius.

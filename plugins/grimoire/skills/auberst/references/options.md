@@ -8,10 +8,10 @@ Kinds and pieces: "21 kinds, about 90 pieces: 5 tables, 10 sorts of plants ...".
 |---|---|
 | New with `ende` | The usual way: real parts, close-up check. Most work |
 | Used again from the library or another project | Good and free; name it, check style and size |
-| Quick code (a plain box, a ceiling spot) | Only where nobody comes near or it really is plain; flat close up |
+| Quick code | Only bare surfaces: floor, wall, sky, ground, water, road. Never a thing, also not a small or far one |
 | Downloaded model | Only if the user wants it: licence, other style, often heavy, no parts. Say which and from where |
 
-Recommend `ende` for all a visitor can walk up to. No answer means `ende`, never quietly something else.
+Recommend `ende` for everything, also what stands outside and far away. No answer means `ende`, never quietly something else.
 
 ## 2. How detailed, by distance
 | Score | Means | Triangles | File |
@@ -20,7 +20,7 @@ Recommend `ende` for all a visitor can walk up to. No answer means `ende`, never
 | 4 | Real from 1-2 m: weave, grain, single leaves | 10-50 thousand | 0.3-1 MB |
 | 3 | Right shape and colour from 3 m | 2-10 thousand | 0.1-0.3 MB |
 | 2 | Simple shape, one colour | under 2 thousand | under 0.1 MB |
-| 1 | A box or flat picture outside | - | - |
+| 1 | Only seen in the picture of the distance: the far version of an object of `ende`, standing in the scene the picture is taken from | under 2 thousand | in the picture |
 
 Propose a score per zone. Everything on 5 is the usual mistake: 25 kinds make 50-100 MB. One or two heroes on 5, around them 4, the rest 3.
 

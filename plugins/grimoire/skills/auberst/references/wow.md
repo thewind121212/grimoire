@@ -22,7 +22,7 @@ On by itself, with three moods (the colour guide). `"lens": { "bloom": 0.05, "fr
 ## Velvet, grain, view outside
 - `"nap": { "sofa": 0.13 }`: patches of pile; above 0.18 camouflage.
 - `"grain": { "wall-right": 0.55 }`: fine fibres on all that is wood-coloured in the object; 0.4-0.55 without a photo, 0.25 with a calm one.
-- Outside stays simple unless asked. `assets/things/city.js` paints a town from above (15 s; keep the picture in a variable of the file). `mist` 4600 readable, 2100 drowned. `finish.outside` about 1; 1.5 burns out.
+- Outside may have few kinds, but each is an object of `ende` (the outside guide). `assets/things/city.js` paints lights of a town at night, seen from high above; nothing nearer than that (15 s; keep the picture in a variable of the file). `mist` 4600 readable, 2100 drowned. `finish.outside` about 1; 1.5 burns out.
 
 ## Order
 Sun without lens; exposure, so that the sunlit floor is just not white; `dayLamps` 0.4; mirrors; outside; lens last. Compare at the photo's camera after each. Shade on the floor: `"fine": { "floor": 4.5 }`.

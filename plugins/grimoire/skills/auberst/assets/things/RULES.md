@@ -2,6 +2,8 @@
 
 You make some of the objects of one 3D scene. The whole picture: `../photos/key.png` (or .jpg). Your crops: `<id>/photos/`. The scene is judged on whether it looks real beside that photo: likeness and natural detail first, weight second, but the weight has a hard limit.
 
+**No quick stand-ins.** A pebble, a fence post and a house on the far hill are made with the same care as the cup; only the number of triangles changes. What grows has a stalk down to the soil, what stands has a foot, what hangs has a hook.
+
 ## Read first
 `references/building.md` of the ende skill (its folder is written in `.object-3d`), and `src/kit.js` of your project; for plants, petals and cloth also `src/flowers.js`.
 
@@ -25,6 +27,9 @@ You make some of the objects of one 3D scene. The whole picture: `../photos/key.
 
 ## Plants
 Start at the soil: no pot, no earth. Every leaf is a real curved shape with outline, fold, droop and a slightly wavy edge: 40-150 triangles for a large leaf, 6-20 for a small one, no flat crossed cards. One drawn leaf texture per species plus a matching normal map. Leaves face the light and the viewer; old ones lower, larger, darker. Leave holes: a real plant is not a ball.
+
+## Beds, pots, anything with earth, sand or water
+The ring closes all round, also against a wall. Earth is no smooth sheet: a point every 3 cm, lumps, bark in drifts, dead leaves, all set on one `ground(x, z)`; name the part `soil` (or `dat`) so that the check finds it. Leave the scan to the page.
 
 ## Way of working, with few tokens
 1. Look at the crops and the key photo once. Write 5-10 lines in `parts.md`: part, size, count, colour, seen or guessed. Count what can be counted (posts, levels, slats) in the photo, not from memory.

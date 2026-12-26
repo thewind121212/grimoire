@@ -11,6 +11,7 @@ const SET = {
   trowel: { from: 'brushed_concrete', size: 250, px: 1024, grain: 1.2 },
   tatami: { from: 'tatami_mat_borderless', size: 180, px: 2048, grain: 0.6 },
   grass: { from: 'leafy_grass', size: 200, px: 1024, grain: 0.5 },
+  earth: { from: 'farm_soil', size: 200, px: 2048, fine: 1536, grain: 1 }, // potting earth in beds and pots, 1 mm to a point
   linen: { from: 'linen', size: 42, px: 1024, grain: 1.5 },
   wear: { mix: [['SurfaceImperfections015', 1], ['Scratches003', 1.6, 'Scratches005', 1.2], ['Fingerprints002', 1]], size: 100, px: 1024 } }
 const ff = (args, input) => { const r = spawnSync('ffmpeg', ['-v', 'error', '-y', ...args], { input, maxBuffer: 1 << 28 }); if (r.status) throw new Error(r.stderr.toString()); return r.stdout }

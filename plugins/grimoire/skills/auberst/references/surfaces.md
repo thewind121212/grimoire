@@ -11,7 +11,7 @@ Surfaces drawn by code look like plastic from 1 m. These layers lie over the bak
 | `walnut` | what is wood-coloured in the object; grain runs upwards | `k` 0.85-0.9. `keep` 0.35-0.6: how much of the object's own light and dark stays. `tone` 0.8 darker. `board` `[width, start, 'x' or 'z']` in cm, the direction the wall runs in: every board its own piece, shade and joint; needed for walls and round ribs |
 | `walnut-calm` | the same with quiet grain: walls, cupboard rows | `tone` 0.84, `keep` 0.75 |
 | `velvet`, `linen` | everything in the object: only things nearly all cloth | `k` 1.2-1.5 |
-| `soil` | by itself on dark earth | |
+| `soil` | by itself on dark earth in small pots; beds and planters: the earth guide | |
 
 `finish.plaster = { "wall-front": 0.6 }`: a photo of plaster on all that is neither wood nor metal.
 

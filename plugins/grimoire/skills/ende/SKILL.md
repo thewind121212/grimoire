@@ -11,6 +11,8 @@ The result is judged on likeness and detail. Plain boxes and guessed shapes get 
 1. **As good as the cup.** `assets/bar/cup.jpg` is the coffee cup the user named as the bar. Look at it and read `references/cup.md` before building. Every object, also a simple one, must stand beside it seen from as near.
 2. **Nothing goes through anything else.** `clash.mjs` measures the real shapes in the tests, after baking and in the gate. Plan the room between parts before building them.
 
+This holds for the stone in a garden and the house on a far hill too. For things far away make the far version (`references/versions.md`), not a quicker shape by hand.
+
 Start by asking; a wrong guess here costs a whole rebuild. Copy this list and tick it off:
 ```
 - [ ] 1 Brief   - [ ] 2 Photos   - [ ] 3 Part sheet   - [ ] 4 Build
@@ -43,7 +45,7 @@ bash <this skill>/scripts/new.sh ~/Projects/<name>-3d     # the project folder; 
 ```
 This copies a working example, a pot of roses, then installs, tests and builds it. Replace `src/object.js`, keep the rest. Read `references/building.md` first: it has the helpers and the recipes for flowers, leaves, ceramic, glass, cloth, metal and printed labels.
 
-Build the largest shapes first and compare early. Every part is its own named group, named after the thing (`paper`, `bread`), not the material, so it can be changed, reused, taken apart alone and checked against the others.
+Build the largest shapes first and compare early. Something with earth, sand or water in it: its section in `references/building.md` first; then look at it from **every** end, not only from the photo's side: open ends hide there. Every part is its own named group, named after the thing (`paper`, `bread`), not the material, so it can be changed, reused, taken apart alone and checked against the others.
 
 `npm test` fails with `GOES THROUGH EACH OTHER` and says where. Move or reshape the part. Only a real joint goes into `joins` with its count (`references/building.md`).
 

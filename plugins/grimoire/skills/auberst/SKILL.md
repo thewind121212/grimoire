@@ -7,6 +7,8 @@ description: Builds the 3D place that objects stand in - a cafe, a wedding hall,
 
 This skill makes the **place**, `ende` makes the **things** in it. A thing is one file that fits any scene; things can be changed without rebuilding the place.
 
+**Every thing is made by `ende`: indoors, in the garden and on the farthest hill.** Whatever has a name of its own (a stepping stone, a lamp, a tree, a house in the distance) is an object; your scripts make only bare surfaces and put things in their places. Never type a quick stand-in because it is small, far away or "only background": that is what the user calls lazy. `node sources.mjs` opens also what a script put together, `node floats.mjs` finds what hangs in the air.
+
 Work from large to small and show the cheap version first: moving a table in the wireframe takes a second, later it means doing light and materials again.
 ```
 - [ ] 1 Ask, photos        - [ ] 2 Design, then 3 options     - [ ] 3 STRUCTURE, wireframe   - [ ] 4 User approves it
@@ -16,7 +18,7 @@ Work from large to small and show the cheap version first: moving a table in the
 
 **The bar.** Every place this skill delivers must stand beside the user's garden cafe (`assets/template/alive-control/bar-first.jpg`, `bar-close.jpg`, `bar-evening.jpg`, `bar-off.jpg`), in all four: first view, a table from close by, evening, lamps off. It is the least, not the goal. Look at these four pictures **before** designing. `review/alive/versus.png` puts them side by side, and judges mark `bar`, 8 needed. What makes it good: somebody was just here (a jacket on a chair, glasses on an open notebook), detail at every table, pools of light in the evening, real dark with the lamps off.
 
-**Every place has, unless the user says otherwise:** free walking; every object opens and turns (name, size, one line); plants that move; real photos of wood, cloth and earth on large surfaces; a simple view outside, the effort goes into what is near.
+**Every place has, unless the user says otherwise:** free walking; every object opens and turns (name, size, one line); plants that move; real photos of wood, cloth and earth on large surfaces; and a garden, street and distance made of objects of `ende` like the room (`references/outside.md`).
 
 **Two kinds of page.** `"page": "live"` in plan.json: turned from outside with walls cut as in The Sims, walked through, things taken in the hand, day and evening. Read `references/live.md` before the wireframe if any of this is wanted: walls and ceiling must be separate pieces from the start. Without it: a lighter page of fixed places (`references/finish.md`).
 
@@ -48,7 +50,9 @@ Give them the page (`node serve.mjs`, or `scene.html` by double click). Ask: way
 **Plan the life now**: at every place people stop, something somebody left (`"trace": "who, doing what"` on its slot); slots for plants, small things and what people leave behind, enough for `node alive.mjs plan` (read `references/alive.md`). A photo by an architect shows a room tidied for the camera: take its shape, materials and light from it, not its emptiness.
 
 ## 5. Objects
-**The user knows what each object is.** List every kind with its source: new with `ende`, used again, or something else (quick code, a downloaded model). Ask about each one not from `ende`: what is used instead, what you advise. After each batch `node sources.mjs`; the final check stops while an answer is missing.
+**The user knows what each object is.** List every kind with its source: new with `ende`, used again, or something else (a downloaded model, a thing they have). Ask about each one not from `ende`: what is used instead, what you advise. After each batch `node sources.mjs`; the final check stops while an answer is missing.
+
+**Anything outside the walls?** Read `references/outside.md` first and list its kinds with the others, down to the houses on the horizon.
 
 Look in the `library` skill first: `node <this skill>/../library/scripts/library.mjs list <word>`, then `use <scene> <id>`. After a good batch: `library.mjs add-scene <scene>`.
 
@@ -81,7 +85,7 @@ Light on the grey model, then the room, then objects in it.
 Each round: open the comparison and the close-ups, name the 3 weakest things (behind and the ceiling are the usual ones), fix, look again. After three rounds without gain say what is still different.
 
 ## 6b. Alive
-`node held.mjs` (nothing hangs in the air), `node apart.mjs` (nothing goes through anything else, real shapes; again after every change of the plan) and `node alive.mjs plan` before the first light round; `node alive.mjs` after every one. It compares the place with the bar, day, evening and lamps off, and names what is missing. Then open `review/alive/versus.png`. Repair, don't explain. Only the user's own words let something pass.
+`node held.mjs` and `node floats.mjs` (nothing hangs in the air, indoors and in the garden), `node rims.mjs` (beds, pots and water closed all round, stems in the earth, real scans: `references/earth.md`, read it before anything with earth, sand or water), `node apart.mjs` (nothing goes through anything else, real shapes; again after every change of the plan) and `node alive.mjs plan` before the first light round; `node alive.mjs` after every one. It compares the place with the bar, day, evening and lamps off, and names what is missing. Then open `review/alive/versus.png`. Repair, don't explain. Only the user's own words let something pass.
 
 ## 7. Final check
 ```

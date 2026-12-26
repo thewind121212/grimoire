@@ -12,13 +12,13 @@ node where.mjs z=-63 1430,165               # top of a plant against the back wa
 Easier on an enlarged copy with a grid (ffmpeg `drawgrid`). Pick the right plane: 10 cm wrong in height moves a far thing by half a metre.
 
 ## Where objects come from
-`node sources.mjs` after each batch: made with `ende`, used again (its folder is the last word of its line in `things/list.txt`), part of the room, or **not** made with `ende`. Show the user `review/sources.md` in plain words. For the last group: what is used instead, what it costs in looks, your advice; ask. The answer goes into `sources.json`: `{ "planter": { "from": "quick code", "why": "plain box", "licence": "", "ok": "their words" } }`. Never fill in `ok` yourself. An object turns out too hard? Ask then, not at the end.
+`node sources.mjs` after each batch: made with `ende`, used again (its folder is the last word of its line in `things/list.txt`), part of the room, or **not** made with `ende`. Show the user `review/sources.md` in plain words. For the last group: what is used instead, what it costs in looks, your advice; ask. The answer goes into `sources.json`: `{ "fan": { "from": "downloaded model", "why": "the user has it already", "licence": "CC0", "ok": "their words" } }`. Never fill in `ok` yourself. An object turns out too hard? Ask then, not at the end. A garden or view put together by a script is not one object: it lists its parts in `made.json`, and every part is asked about (the outside guide).
 
 **Look in the library first** (`library` skill): `node <library skill>/scripts/library.mjs list chair`. Something close enough? Offer it with its picture: use it, or make a new one? `library.mjs use <scene> <id> ...` plugs it in and writes its line into `things/list.txt`.
 
 ## One thing, one kind
 What a person names separately is its own kind: fridge, oven, worktop, kettle, jars. A whole kitchen as **one** object always came out flat. Nothing wider than about 250 cm, except plain walls and shelves.
-- **Detail follows how near people can come**, not how far it is in the photo.
+- **Detail follows how near people can come**, not how far it is in the photo. Distance changes the version, never the maker: far things are made with `ende` too.
 - Large furniture: 10 000 triangles or more per metre of front, and a list of parts per metre: handles, joints, hinges, feet, edges, sockets.
 - Furniture holds something: things on shelves and worktops, a cloth over the bar.
 - Niches, sinks and ovens need a lamp or a lighter material, or they are black holes.

@@ -11,7 +11,7 @@ ceiling  black beams, glass, hanging cables  light, height      designed
 - One main sight, one or two that support it, one calm side. Something worth stopping at every 60 degrees or so.
 - Ceiling: at least two of beams, boards, lamp with cable and mount, ducts, cornice, fan.
 - Corners, skirting, frames and sockets make a room believable; they belong to the room object.
-- Behind windows and doors something has to be: a box with `"outside": true`.
+- Behind windows and doors something has to be. In the wireframe a box with `"outside": true`; in the finished place objects of `ende` before a real sky.
 
 ## Light
 Decide what light is for, then choose lamps.

@@ -5,7 +5,7 @@ description: The door to making anything in 3D for the web - decides by itself w
 
 # Build: one object or a whole place?
 
-Two skills do the work: `ende` makes one **object**, `auberst` makes a **place** and has its objects made by `ende`. The user need not know that. Decide, say it in one sentence, begin.
+Two skills do the work: `ende` makes one **object**, `auberst` makes a **place** and has all its objects made by `ende`, also those in the garden and in the distance. The user need not know that. Decide, say it in one sentence, begin.
 
 ## 1. Decide, stop at the first clear sign
 1. **Their words.** A thing with a name of its own (vase, armchair, coffee machine, cake) is an object. Somewhere one can stand (room, cafe, shop, garden, corner of a kitchen) is a place. Words beat the photo: a photo of a whole room and "make the sofa" means only the sofa.
