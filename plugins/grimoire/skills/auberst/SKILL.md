@@ -81,7 +81,7 @@ Light on the grey model, then the room, then objects in it.
 Each round: open the comparison and the close-ups, name the 3 weakest things (behind and the ceiling are the usual ones), fix, look again. After three rounds without gain say what is still different.
 
 ## 6b. Alive
-`node held.mjs` (nothing hangs in the air) and `node alive.mjs plan` before the first light round; `node alive.mjs` after every one. It compares the place with the bar, day, evening and lamps off, and names what is missing. Then open `review/alive/versus.png`. Repair, don't explain. Only the user's own words let something pass.
+`node held.mjs` (nothing hangs in the air), `node apart.mjs` (nothing goes through anything else, real shapes; again after every change of the plan) and `node alive.mjs plan` before the first light round; `node alive.mjs` after every one. It compares the place with the bar, day, evening and lamps off, and names what is missing. Then open `review/alive/versus.png`. Repair, don't explain. Only the user's own words let something pass.
 
 ## 7. Final check
 ```

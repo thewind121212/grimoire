@@ -3,21 +3,32 @@
 // check passes only when every point was looked at and passed for exactly this build.
 import { createHash } from 'node:crypto'
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
-import { dirname, join } from 'node:path'
+import { spawnSync } from 'node:child_process'
+import { dirname, join, resolve } from 'node:path'
+import { fileURLToPath } from 'node:url'
 import { readSpec } from '../assets/template/spec.mjs'
 const hash = (f) => (existsSync(f) ? createHash('sha256').update(readFileSync(f)).digest('hex').slice(0, 16) : '')
-const POINTS = { outline: 'outline and proportions match the photo', parts: 'nothing visible in the photo is missing', solid: 'nothing floats, or grows through something else', detail: 'close-up holds: no plain boxes, holes, jagged or see-through edges', material: 'each material reads as what it is, also with light from behind and at night', back: 'the back is finished, not empty', exposure: 'nothing burnt white or lost in black', baked: 'baked/compare.png: colours, relief, colour lines and glass in the bottom row are like the top row (not baked: say so)' }
+const POINTS = { outline: 'outline and proportions match the photo', parts: 'nothing visible in the photo is missing', solid: 'nothing floats, or goes through something else (clash.mjs measures it; look at every joint it lists as joined)', detail: 'close-up holds: no plain boxes, holes, jagged or see-through edges', material: 'each material reads as what it is, also with light from behind and at night', back: 'the back is finished, not empty', exposure: 'nothing burnt white or lost in black', baked: 'baked/compare.png: colours, relief, colour lines and glass in the bottom row are like the top row (not baked: say so)' }
+// marks beside the cup in finish.png, 0-10. The cup is a 9; 8 is needed in every line
+const CUP = { shape: 'the shape of every part is the real one (walls, rims, lips, dents), not a cylinder or a box', edges: 'round, smooth outline and a soft edge that catches light, from this near', surface: 'relief, grain, wear and change of gloss as on the cup, not one flat colour', small: 'the small real parts are there as shapes: seams, screws, feet, drops, crumbs, threads', used: 'somebody used it: traces, stains, wear, a thing left crooked; nothing copied twice' }
 const [cmd, file, dir, photo] = process.argv.slice(2), fail = (m) => { console.error('NOT READY: ' + m); process.exit(1) }
 if (!['start', 'check'].includes(cmd) || !file || !dir) fail('usage: gate.mjs start|check <file.html> <review folder>')
 if (!existsSync(file)) fail('no file ' + file)
-const build = hash(file), at = join(dir, 'review.json'), png = join(dir, 'review.png'), sheet = hash(png)
+const build = hash(file), at = join(dir, 'review.json'), png = join(dir, 'review.png'), sheet = hash(png), beside = hash(join(dir, 'finish.png'))
 const old = existsSync(at) ? JSON.parse(readFileSync(at, 'utf8')) : {}
-if (cmd === 'start' && sheet && old.sheet === sheet) { writeFileSync(at, JSON.stringify({ ...old, build }, null, 1)); console.log('the sheet is identical to the reviewed one: verdicts kept') }
-else if (cmd === 'start') writeFileSync(at, JSON.stringify({ build, sheet, photo: photo === '-' ? 'none' : photo ?? 'not named', points: Object.fromEntries(Object.entries(POINTS).map(([k, ask]) => [k, { ask, pass: null, seen: '' }])), weakest: [], known_limits: [] }, null, 1))
+const rounds = [...(old.rounds ?? []), ...(old.sheet && old.sheet !== sheet && [old.weakest ?? []].flat().filter((w) => String(w).length >= 12).length >= 3 ? [{ sheet: old.sheet, weakest: old.weakest, cup: Object.fromEntries(Object.entries(old.cup ?? {}).map(([k, v]) => [k, v.mark])) }] : [])]
+if (cmd === 'start' && sheet && old.sheet === sheet && old.beside === beside) { writeFileSync(at, JSON.stringify({ ...old, build }, null, 1)); console.log('the sheet is identical to the reviewed one: verdicts kept') }
+else if (cmd === 'start') writeFileSync(at, JSON.stringify({ build, sheet, beside, rounds, photo: photo === '-' ? 'none' : photo ?? 'not named', points: Object.fromEntries(Object.entries(POINTS).map(([k, ask]) => [k, { ask, pass: null, seen: '' }])), cup: Object.fromEntries(Object.entries(CUP).map(([k, ask]) => [k, { ask, mark: null, seen: '' }])), weakest: [], known_limits: [] }, null, 1))
 else { if (!existsSync(at)) fail('not reviewed yet: run review.sh'); const r = old; if (r.build !== build) fail('the file changed after the review: run review.sh again')
   const at2 = [join(dirname(file), 'spec.md'), join(dirname(file), '..', 'spec.md')].find(existsSync); if (!at2) fail('no spec.md beside the file: write down what the user asked for (references/brief.md)')
-  const spec = readSpec(at2), home = dirname(at2), limits = [r.known_limits ?? []].flat(), accepted = []; if (spec.problems.length) fail(`${at2}: ${spec.problems.join('; ')}`)
+  const spec = readSpec(at2), home = existsSync(join(dirname(file), 'src/object.js')) ? dirname(file) : dirname(at2), limits = [r.known_limits ?? []].flat(), accepted = []; if (spec.problems.length) fail(`${at2}: ${spec.problems.join('; ')}`)
   if (r.photo === 'none' && !limits.some((l) => /photo|picture/i.test(l))) fail('there was no photo to compare with: say so in known_limits')
+  // measured again here, on the source and on the finished shape: nobody's word counts
+  const tools = join(dirname(fileURLToPath(import.meta.url)), '../assets/template'); for (const [tool, ...more] of [['clash.mjs'], ['clash.mjs', 'baked'], ['finish.mjs']]) { const run = spawnSync(process.execPath, [resolve(tools, tool), ...more], { cwd: home, encoding: 'utf8' }); for (const l of tool === 'clash.mjs' && !more.length ? run.stdout.split('\n').filter((l) => /^(joined|grown)/.test(l)) : []) console.log(l); if (run.status !== 0) fail(`${tool}: ${(run.stdout + run.stderr).trim().slice(-900)}`); const let_ = run.stdout.match(/the user accepted it: (.*)/); if (let_) accepted.push(`${tool}: ${let_[1]}`) }
+  // beside the coffee cup
+  if (r.beside !== beside || !r.cup) fail('not compared with the cup: run review.sh and look at finish.png'); const low = Object.keys(CUP).filter((k) => { const c = r.cup[k]; if (!(c?.mark >= 0) || (c.seen ?? '').length < 15) return true; if (c.mark >= 8) return false; if ((c.accepted ?? '').length >= 8) { accepted.push(`beside the cup, ${k} ${c.mark}/10: ${c.seen}`); return false } return true })
+  if (low.length) fail(`beside the cup (finish.png) below 8, or no note of what was seen: ${low.join(', ')}. Work on them (references/cup.md), or show the user and write their words in "accepted" beside the mark`)
+  if (!(r.rounds ?? []).length) fail('this is the first sheet. The cup took several rounds: write its three weakest points in "weakest", repair them, run review.sh again and judge the new sheet')
   // every page: it must open quickly and turn on a slow computer too
   const quick = join(dir, 'speed.json'); if (!existsSync(quick)) fail('the speed is not measured: run bake.sh, then speed.sh'); const fast = JSON.parse(readFileSync(quick, 'utf8')); if (fast.build !== build) fail('the file changed after the speed test: run speed.sh again')
   if (fast.failed.length) { if (spec.fault.length < 8) fail('too slow: ' + fast.failed.join('; ') + '. Run bake.sh or see references/speed.md; or show the user and add "measured fault accepted, user agreed: <what they said>" to spec.md'); accepted.push(...fast.failed) }

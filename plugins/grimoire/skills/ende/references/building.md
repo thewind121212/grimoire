@@ -5,6 +5,7 @@ Units: 1 = 1 cm. y is up, the object stands on y = 0, its front faces +z. The GL
 ## Contents
 - What `src/object.js` returns
 - Flowers, Look
+- Nothing goes through anything else
 - What stays with the object and what belongs to the light
 - Helpers in `src/kit.js`
 - Recipes by material
@@ -15,7 +16,7 @@ Units: 1 = 1 cm. y is up, the object stands on y = 0, its front faces +z. The GL
 ## What `src/object.js` returns
 ```js
 export function createObject() {
-  return { name: 'Chậu hồng', root, parts: { pot, soil, stems, leaves, roses }, teardown: null }
+  return { name: 'Chậu hồng', root, parts: { pot, soil, stems, leaves, roses }, teardown: null, grown: ['soil', 'stems', 'leaves', 'roses'] }
 }
 ```
 `parts` are named groups under `root`. `teardown` is `null`, or `{ pot: [0, -12, 0], ... }`; then also `inner: ['soil']`, the parts nobody sees while it is closed. No lamps, instanced copies or functions in it: they can't be baked.
@@ -45,6 +46,18 @@ export function createObject() {
 `rose`, `carnation`, `lily`, `daisy`, `mum`, `gerbera`, `sunflower`, `violet`, `spike` (stock, delphinium), `frond` (palm, fern), and `rings` for any other daisy-like flower.
 - `put(flower, aim(at, direction, size, spin))` places one.
 - `arrange(seed, where, items)` scatters many without overlap, biggest first; `fixed` pins the ones seen in the photo. `rad` must be the real radius at that size, or flowers grow through each other. `egg(centre, radii)` is a `where` for a bouquet.
+
+## Nothing goes through anything else
+`npm test` measures it. Set the room between parts while designing, not after:
+- **Wraps** (paper, cloth, sleeve, label, lid): compute the inner thing first, then put the wrap **outside its largest radius, bumps included**, and let creases go outwards only. No filling, leaf or crumb where the wrap is. A twine or belt takes its path from the wrap's own function plus its own radius.
+- **Cloth over furniture**: use the real size of what is under it, thickness and slope included, plus 0.2 cm. After smoothing push it out once more: smoothing pulls cloth back in.
+- **Things in a glass or box**: a flat round slice of radius r fits only up to `sqrt(inside² - r²)` from the middle; spoon and straw stay inside at the bottom, not only at the top.
+- **Handles, spouts, ears**: one continuous shape whose ends go about 0.1-0.2 cm into the wall. That is a joint.
+- **Scattered things**: skip a place that is taken; lie on the surface, not in it.
+- **Thin layers**: 0.05 cm apart at least (large cloth 0.1), or baking lets the lower one poke through.
+- **Two walls of one sheet** (flat sleeve, folded paper): the hidden wall may be a plain band between the folds.
+
+A real joint is named with how many pieces do it and why: `joins: { 'handle + pot': [1, 'both ends are set into the wall'] }`; one sheet through itself is `'sleeve itself'`. More pieces than named is a fault. Parts of **one living plant** (stems, leaves, petals, earth) may cross: `grown: ['stems', 'leaves']`; the plant against its pot, vase or neighbour is still measured. Never put anything else in `grown`. Never name a pair only to silence the test: a wrap and what it wraps, a glass and a loose thing in it, cloth and furniture are never joined. The user looks at exactly these places.
 
 ## Look
 Return `look: { background, fill, sun, zoom }` with the object. White or glass objects need a mid-tone background; `fill` near 0.6 keeps flower colours deep.
@@ -78,4 +91,4 @@ The light-through effect is a page shader and is not stored in the GLB file. Rel
 - Shapes joined under `tinted()` show white unless they carry a colour: use `paint`.
 - Pure white (`#ffffff`) burns out. Use about `#e9e6e0` for white flowers and china.
 - Lathe profiles run bottom to top on the outside, then top to bottom inside; reversed ones look inside out.
-- Parts that touch need to overlap slightly (0.1 cm), or light shows through the gap.
+- Parts that are fixed together overlap slightly (0.05-0.1 cm), or light shows through the gap; name them in `joins` if the test asks. Parts that only lie on each other don't overlap.

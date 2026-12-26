@@ -4,10 +4,12 @@ import * as THREE from 'three'
 import { quality } from './kit.js'
 import { createObject } from './object.js'
 import tuned from './tuned.js'
+import { clashObject } from '../clash.mjs'
 globalThis.document ??= { createElement: () => ({ getContext: () => new Proxy({}, { get: () => () => ({ width: 1 }), set: () => true }) }) } // labels only need a stand-in here
 quality.detail = tuned.detail // the version people get
 const o = createObject()
 test('every named part has shapes and every number is finite', () => { for (const [n, g] of Object.entries(o.parts)) { let k = 0; g.traverse((m) => { if (!m.isMesh) return; k++; for (const v of m.geometry.attributes.position.array) assert.ok(Number.isFinite(v), n) }); assert.ok(k, n + ' is empty') } })
 test('stands on the ground', () => { const b = new THREE.Box3().setFromObject(o.root); assert.ok(Math.abs(b.min.y) < 0.5, 'lowest point ' + b.min.y); console.log('size cm', b.getSize(new THREE.Vector3()).toArray().map((v) => v.toFixed(1)).join(' x ')) })
 test('within budget', () => { let t = 0, d = 0; o.root.traverse((m) => { if (m.isMesh) { d++; t += (m.geometry.index?.count ?? m.geometry.attributes.position.count) / 3 } }); console.log('triangles', Math.round(t), 'draws', d); assert.ok(t < 300000 && d < 60) })
+test('nothing goes through anything else', () => { const r = clashObject(o); for (const u of r.used) console.log('joined', u); assert.ok(!r.bad.length, 'GOES THROUGH EACH OTHER: ' + r.bad.join(' | ') + ' | move or reshape them; only a real joint may be named in joins') })
 test('teardown and inner name real parts', () => { for (const n of [...Object.keys(o.teardown ?? {}), ...(o.inner ?? [])]) assert.ok(o.parts[n], n) })

@@ -41,6 +41,8 @@ For each id: size, triangles, MB of `baked/object.bin`, what is guessed, the wea
 - Your object is photographed from as near as a visitor can come and judged by someone who doesn't know who made it; under 7 of 10 it comes back. Plain faces and black holes fail by measurement.
 - Look at 2-3 photos of a real one before building (`references/photos.md` of ende; for measuring and looking only) and write in `spec.md` which. "No photo" is only an answer after searching.
 - In the room it is darker than on your stage: copper, brass and bronze metalness 0.7 with a light colour (#cfae8c, roughness 0.3; pure metal turns black), black metal #4b4541 with 0.25, base colours not below #3c3835, inside of sinks and niches light.
+- **Nothing goes through anything else**: `npm test` and baking measure it (`clash.mjs`). Repair the shape; `joins` is only for real joints, with count and reason, and is read by the main session. How: the building guide of `ende`.
+- **The bar is the coffee cup** `assets/bar/cup.jpg` of the `ende` skill (its folder stands in `things/.object-3d`): look at it before building, and beside your own close-ups after. At most 20 % bare surface is measured.
 - Before building, list at least 10 separate real parts per metre in `parts.md` (screws, feet, seams, hinges, spouts, rims, cords ...) and build them as shapes, not as a drawing on a surface.
 - No letters, numbers or brands, also not on menus, books, clocks and machines.
 - Thin clear glass: `glass({ edge: 0.4 })`. What glows by itself: `emissive` on its own part. The page adds the finish of cloth, varnish, steel and leaves; don't imitate it.

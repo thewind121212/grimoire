@@ -16,4 +16,7 @@ BAD=0; for v in whole near open; do S=$(ffmpeg -v info -i "$W/before/$v.png" -i 
 ffmpeg -v error -y -i "$W/before/whole.png" -i "$W/before/near.png" -i "$W/before/open.png" -i "$W/after/whole.png" -i "$W/after/near.png" -i "$W/after/open.png" -filter_complex "xstack=inputs=6:layout=0_0|w0_0|w0+w0_0|0_h0|w0_h0|w0+w0_h0,scale=1500:-1" -frames:v 1 baked/compare.png
 # the number only catches gross damage: glitter lowers it, a lost relief hardly does. So look at the picture.
 [ $BAD = 0 ] || { rm -f baked/mark; echo "BAKING CHANGED THE LOOK: see baked/compare.png (top before, bottom after) and references/speed.md"; exit 1; }
+# on the finished shape: baking moves thin layers a little, so what was apart may now poke through; and it must be worked out like the cup
+T="$H/../assets/template"; S=0; node "$T/clash.mjs" baked || S=1; node "$T/finish.mjs" || S=1
+if [ $S = 1 ]; then [ -f "$P/clash.mjs" ] && { rm -f baked/mark; echo "NOT FINISHED: see the lines above and references/cup.md"; exit 1; }; echo "(older project: only a warning here, but the gate will refuse it)"; fi
 echo "look at $P/baked/compare.png: the bottom row must look like the top row. Then speed.sh and review.sh"
