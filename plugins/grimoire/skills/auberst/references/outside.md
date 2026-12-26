@@ -21,7 +21,7 @@ A kind from elsewhere (a downloaded tree, the user's own page) needs the user's 
 
 So distance changes the version, never the maker. A far house still has eaves, window frames, a door and a chimney; they cost nothing in a picture.
 
-Ground, lane, beds and pots: the earth guide.
+Ground, lane, beds and pots: the earth guide. A valley, hills or a town: the far guide (`far.mjs`). One yes for "trees" is not enough either: each kind goes through `ende`'s gate, and `sources.mjs` asks for its record (`gate.json`).
 
 ## Placing
 `blender/place.py` reads finished objects: `load`, `cut`, `put`, `join`, `axes`, `yaw`.
@@ -47,4 +47,10 @@ node rims.mjs        # beds and water: closed all round, stems in the earth, a s
 Both after each round, before the light, and again in the final check. `held.mjs` knows only whole things in slots and sees nothing of this.
 
 ## Look
-From every place a visitor can stand, look **out**, day and evening, and at each kind from as near as they can come. Beside a thing from inside the room: would the same person have made both? The weakest one goes back to `ende` first.
+```
+node out.mjs          # finds every open direction from every place; day, evening, down over the edge, the distance enlarged
+node out.mjs check    # after you looked and wrote down what you saw
+```
+Most of what the user disliked about a finished cafe was seen from inside, looking out, while all other checks passed. So this comes with the first rough garden, not at the end, and the user sees `review/out/sheet.png` **before** the long picture is worked out. Put a real photo of such a view into `photos/out.jpg`: it stands beside yours. One button on the page faces out.
+
+Then look at each kind from as near as a visitor can come. Beside a thing from inside the room: would the same person have made both? The weakest one goes back to `ende` first.

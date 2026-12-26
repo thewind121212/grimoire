@@ -25,6 +25,8 @@
 - **Part sheet**: 8 rows with size and evidence. Something truly simple: `fewer because: <why>` in `parts.md`.
 - **Two rounds** at least, five marks of 8 or more beside the cup.
 
+Something only seen from afar (`far: 60`) is measured as a whole, not tile by tile, and its marks count for what one sees from there.
+
 The numbers catch only the worst; `finish.png` decides. Detail that is only noise makes it worse: quiet from 3 m, rich from 30 cm. Stay within the triangle budget: relief costs no triangles.
 
 If something can't reach it, say so and show the user. Only their words let it pass: `accepted` beside the mark, or in `spec.md` the line `finish accepted, user agreed: <words>` or `clash accepted, user agreed: <words>`.

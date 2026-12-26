@@ -18,7 +18,7 @@ node guard.mjs check
 Never raise the limits. `finish.guardAllow` = `{ "tv": { "dead": 1, "black": 1, "why": "a screen that is off" } }` only for what really is plain; the user hears the reason. `finish.guardSkip`: kinds or ids nobody looks at, such as ceiling spots. "Nobody can come near it" for a wall, door or floor is not to be believed: look yourself.
 
 ## The judge
-Made none of the things: a fresh agent if the user agreed, otherwise the user. Hand over only this:
+Made none of the things: a fresh agent if the user agreed, otherwise the user. **No agents? Don't skip it**: show the user the two or three sheets with the weakest things and ask which numbers look unfinished; what they name gets a 5, their words go into `seen`. To an agent hand over only this:
 
 > Open every `review/guard/sheet-*.png`. Each numbered picture shows something in a 3D room that visitors look at from close by. Give each a mark from 0 to 10 for how finished it looks: 10 = like a photo, 7 = real parts, believable materials, signs of use, nothing plain; 5 = right shape but plain, like plastic or a sketch; 3 = boxes. Judge the main thing in the middle, not the room. Don't look at any other file. Write `review/guard/marks.json`: `{ "1": { "score": 6, "seen": "what is really visible, at least 25 letters", "missing": "the parts a real one would have" } }`, every number.
 

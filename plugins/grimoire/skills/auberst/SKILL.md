@@ -22,7 +22,7 @@ Work from large to small and show the cheap version first: moving a table in the
 
 **Two kinds of page.** `"page": "live"` in plan.json: turned from outside with walls cut as in The Sims, walked through, things taken in the hand, day and evening. Read `references/live.md` before the wireframe if any of this is wanted: walls and ceiling must be separate pieces from the start. Without it: a lighter page of fixed places (`references/finish.md`).
 
-Read each reference only when its step comes.
+Read each reference only when its step comes. Something odd (dark, glowing, an old picture, a check that fails without a reason)? `references/traps.md` first.
 
 ## 1. Ask
 Read `references/brief.md`. A photo shows one side; **never assume its angle is all they want.** Two rounds, at most 4 questions each, with choices, cost and a recommendation. Answers go into `spec.md` in `~/Projects/<name>-scene`; `cover`, `move`, `time` also into `plan.json`. The check refuses a plan without them.
@@ -52,9 +52,9 @@ Give them the page (`node serve.mjs`, or `scene.html` by double click). Ask: way
 ## 5. Objects
 **The user knows what each object is.** List every kind with its source: new with `ende`, used again, or something else (a downloaded model, a thing they have). Ask about each one not from `ende`: what is used instead, what you advise. After each batch `node sources.mjs`; the final check stops while an answer is missing.
 
-**Anything outside the walls?** Read `references/outside.md` first and list its kinds with the others, down to the houses on the horizon.
+**Anything outside the walls?** Read `references/outside.md` first and list its kinds with the others, down to the houses on the horizon. A distance with land, trees or houses: `references/far.md`.
 
-Look in the `library` skill first: `node <this skill>/../library/scripts/library.mjs list <word>`, then `use <scene> <id>`. After a good batch: `library.mjs add-scene <scene>`.
+Look in the `library` skill first: `node <this skill>/../library/scripts/library.mjs list <word>`, then `use <scene> <id>`; `list` also names what lies unused in older scenes. After a good batch: `library.mjs add-scene <scene>`.
 
 `node check.mjs` lists empty slots. Make each kind once with `ende`, largest and nearest first. The slot gives the size limit, the photo the look. When baked and through its own gate:
 ```
@@ -94,6 +94,8 @@ bash <this skill>/scripts/finish.sh <project>
 must end with `FINISHED`. For `page: live` it also asks for:
 - **Alive**: `node alive.mjs`, first of all.
 - **Detail guard**: every kind photographed from as near as a visitor comes, measured, marked by a stranger; 7 of 10 needed. `references/guard.md`, from the first batch on, not only here.
+- **The view out**: `node out.mjs`, look, `node out.mjs check` (`references/outside.md`).
+- **Found again**: a fault that was already in the last report comes first; repair it or let the user decide.
 - **Edges**: `node edges.mjs`; look at `review/edges/worst.png`.
 - **Wow gate**: `node wow.mjs shoot`, two fresh judges or the user, `node wow.mjs check` (`references/wow.md`).
 

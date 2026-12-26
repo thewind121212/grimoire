@@ -4,6 +4,7 @@
 // sources.json (a single part: "garden/leaves"): { "fan": { "from": "downloaded model", "why": "the user has it already", "licence": "CC0", "ok": "the user's words, with the date" } }
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { objects, plan } from './files.mjs'
+import { createHash } from 'node:crypto'
 import { parts } from './floats.mjs'
 const home = process.env.HOME, own = existsSync('sources.json') ? JSON.parse(readFileSync('sources.json', 'utf8')) : {}, all = objects(), p = plan(), at = {}, bad = []
 if (existsSync('things/list.txt')) for (const l of readFileSync('things/list.txt', 'utf8').split('\n').map((l) => l.split('#')[0].trim()).filter(Boolean)) { const [id, , , from] = l.split(/\s+/); at[id] = from }
@@ -21,6 +22,10 @@ for (const id of used) { const o = all[id], dir = (at[id] ?? 'things/' + id).rep
   else if (o.kind === 'shell') group[G[2]].push(name)
   else if (made(dir)) group[at[id] ? G[1] : G[0]].push(name + (at[id] ? ' from ' + at[id] : ''))
   else { group[NOT].push(`${name}: ${existsSync(dir) ? 'no parts.md in ' + dir + ', so nobody listed its parts' : 'its origin is not written down'}`); bad.push(existsSync(dir) ? `${id} was not made with ende: make it there, or tell the user what is used instead and write it into sources.json` : `${id}: origin unknown. From another project: add its folder as the last word of its line in things/list.txt. Otherwise sources.json`) } }
+// did it pass ende's gate (two rounds beside the coffee cup), as it is now? Projects made before the gate wrote this down have no gate.json: only said, not refused
+const old = [], shown = new Set(); { const kinds = [...used]; for (const id of used) { const f = [(at[id] ?? 'things/' + id).replace(/^~/, home) + '/made.json'].find(existsSync); if (f) for (const v of Object.values(JSON.parse(readFileSync(f, 'utf8')))) kinds.push(...(v?.surface ? v.shows ?? [] : [v].flat())) }
+  for (const id of new Set(kinds)) { const d = home_(id); if (!d || shown.has(d) || !real(d)) continue; shown.add(d); const f = d + '/gate.json'; if (!existsSync(f)) { old.push(id); continue } const g = JSON.parse(readFileSync(f, 'utf8')); if (!g.passed) bad.push(`${id}: has not been through ende's gate (review.sh, then gate.mjs check: two rounds, five marks beside the cup). Things far away too, several together as one set`); else if (g.object !== createHash('sha256').update(readFileSync(d + '/baked/object.bin')).digest('hex').slice(0, 16)) bad.push(`${id}: changed after it passed ende's gate: review.sh and gate.mjs check again`) } }
 const empty = p.slots.filter((s) => !all[s.put]).map((s) => s.name ?? s.id); if (empty.length) group['still empty'] = [...new Set(empty)]
 const text = Object.entries(group).filter(([, v]) => v.length).map(([k, v]) => `## ${k}: ${v.length}\n${v.map((x) => '- ' + x).join('\n')}`).join('\n\n'); mkdirSync('review', { recursive: true }); writeFileSync('review/sources.md', '# Where the objects come from\n\n' + text + '\n')
-console.log(text); if (bad.length) { console.log('\nNOT CLEAR\n- ' + bad.join('\n- ')); process.exit(1) } console.log('\nevery object has a known source')
+console.log(text); if (old.length) console.log(`\nnote: ${old.length} things are older than the gate's record, nobody can say how they were judged: ${old.slice(0, 12).join(', ')}${old.length > 12 ? ' ...' : ''}`)
+if (bad.length) { console.log('\nNOT CLEAR\n- ' + bad.join('\n- ')); process.exit(1) } console.log('\nevery object has a known source')

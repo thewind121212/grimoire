@@ -1,7 +1,7 @@
 {
   "name": "grimoire",
   "displayName": "Grimoire",
-  "version": "0.13.0-beta",
+  "version": "0.14.0-beta",
   "description": "Photos to 3D objects and whole 3D places on a web page: build, critique, and a library of objects to use again",
   "author": {
     "name": "Grimoire"

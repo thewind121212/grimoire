@@ -22,6 +22,8 @@
 | slot `wall`, `top`, `hang` | Sinks with a wall or the ceiling. `"keep": true` stays |
 | slot `outside`, `night` | Seen from inside only; city lights, only in the evening |
 | slot `block` | `true`: a `soft` thing nobody walks through (tub, floor lamp, plant). Wall things deeper than 8 cm at body height stop people anyway; `false` switches that off |
+| slot `tall`, `over` | `30`, `4`: cm a thing may be taller than its slot, or reach over the edge of what it stands on; only where the real one does |
+| `limit` | `{ "mb": 80, "ok": "the user's words, date" }`: a larger download than 50 MB. Never without their words; go on telling them how long a first visit waits |
 | slot `steam` | `[x, y, z, wide, high]` from its foot |
 | `finish.lampAt` | `{ "pendant": 9 }`: cm above its foot where a kind shines; needed for tall lamps |
 | `finish.dayLamps` | How strongly lamps are on by day: 0.4 |
@@ -47,6 +49,7 @@ node live.mjs               # only page or words changed
 node shots.mjs              # review/live/sheet.png: outside, every place, day and evening
 node shots.mjs 170,158,330:40,260,190     # close look, from:to, several allowed -> review/live/near.png
 node visit.mjs              # a visitor on computer and phone: buttons, things, walking; under 30 pictures a second is a problem
+node out.mjs                # every way one can look out, day and evening
 node xem.mjs                # opens every kind
 node moi.mjs                # a first visit with nothing stored: waiting, sharpness
 ```
@@ -55,6 +58,7 @@ Works without any object: light first on the grey model. Lamps should make pools
 **Look yourself**: every picture in `review/visit/`; the evening with lamps **off** (nothing may glow); large and glass things opened (colour as in the room?); a window while walking (edges); the spot where something was removed or moved (a lamp was left hanging from nothing).
 
 ## Learned
+The list of small faults and their causes is in the traps guide.
 - Wall cutting comes last: materials changed after it lose the cutting. What is held is drawn after the veil.
 - The page makes itself coarser when slow and tries to come back three times: check the canvas width too (1920 x 1080 at power 2), with nothing else using the graphics card.
 - Full shapes only close by: 39 instead of 60 pictures a second from outside.

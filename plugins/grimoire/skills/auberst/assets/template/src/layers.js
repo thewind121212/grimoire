@@ -25,10 +25,10 @@ const chain = (m, key, add) => { const before = m.onBeforeCompile, k = m.customP
 
 // recipe: { photo, tint, keep, scale, relief, rough, vary, board: [width, gap, bevel, length or 0], tile: [width, height, gap, bevel], mats: [x, z, width, depth], rails: [y0, y1, y2, y3] (timber lying across the posts), cloud, dust, scratch, polish, hands, dirt }
 export function layered(m, r, lib, { sheet = null, room = null } = {}) { const P = lib[r.photo], lit = !!m.lightMap, defs = [P && 'PHOTO', r.board && 'BOARD', r.tile && 'TILE', r.mats && 'MATS', r.rails && 'RAILS', sheet && lit && 'SHEET'].filter(Boolean), v4 = (a, d = 0) => ({ value: new THREE.Vector4(...[0, 1, 2, 3].map((i) => a?.[i] ?? d)) })
-  const own = { tWear: { value: lib.wear }, tSheet: { value: sheet }, tC: { value: P?.c }, tD: { value: P?.d }, uMean: v4(P ? [...P.mean, P.rough] : null, 1), uSize: v4([(P?.size ?? 100) * (r.scale ?? 1), P?.boards ?? 1, r.keep ?? 1, r.relief ?? 1]), uJoint: v4(r.board ?? r.tile), uMats: v4(r.mats ?? r.rails), uGloss: v4([r.vary ?? 0.4, r.polish ?? 0, r.scratch ?? 0.1, r.hands ?? 0]), uAge: v4([r.cloud ?? 0.1, r.dust ?? 0.1, r.dirt ?? 0.2, r.tone ?? 0.1]), ...seats(room) }
+  const own = { tWear: { value: lib.wear }, tSheet: { value: sheet }, tC: { value: P?.c }, tD: { value: P?.d }, uMeanC: v4(P ? [...P.mean, P.rough] : null, 1), uSize: v4([(P?.size ?? 100) * (r.scale ?? 1), P?.boards ?? 1, r.keep ?? 1, r.relief ?? 1]), uJoint: v4(r.board ?? r.tile), uMats: v4(r.mats ?? r.rails), uGloss: v4([r.vary ?? 0.4, r.polish ?? 0, r.scratch ?? 0.1, r.hands ?? 0]), uAge: v4([r.cloud ?? 0.1, r.dust ?? 0.1, r.dirt ?? 0.2, r.tone ?? 0.1]), ...seats(room) }
   if (r.tint) m.color.set(r.tint); m.roughness = r.rough ?? m.roughness
   chain(m, '|layers' + defs.join() + (lit ? 'L' : ''), (s) => { Object.assign(s.uniforms, own); s.vertexShader = vertex(s.vertexShader)
-    s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\n${defs.map((d) => '#define L_' + d).join('\n')}\n${TOOLS}\nuniform sampler2D tC, tD, tSheet; uniform vec4 uMean, uSize, uJoint, uMats, uGloss, uAge; float lOpen = 1.;`).replace('#include <envmap_physical_pars_fragment>', mirrorCode(lit))
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\n${defs.map((d) => '#define L_' + d).join('\n')}\n${TOOLS}\nuniform sampler2D tC, tD, tSheet; uniform vec4 uMeanC, uSize, uJoint, uMats, uGloss, uAge; float lOpen = 1.;`).replace('#include <envmap_physical_pars_fragment>', mirrorCode(lit))
       .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
 { vec2 q = vS, id = vec2(0.), aa = max(fwidth(q), vec2(1e-4)), bend = vec2(0.); bool lying = false; float gap = 0., tone = 0., heri = 0., traffic = 0., corner = 0., up = smoothstep(.6, .95, normalize(vWn).y); vec2 at = q / uSize.x, sc = vec2(1. / uSize.x);
 #ifdef L_RAILS
@@ -55,7 +55,7 @@ export function layered(m, r, lib, { sheet = null, room = null } = {}) { const P
     lying = q.x - uMats.x < uMats.z * .5;
 #endif
     if (lying) { gx = gx.yx; gy = gy.yx; }
-    gx *= sc; gy *= sc; vec3 p = textureGrad(tC, at, gx, gy).rgb, d = textureGrad(tD, at, gx, gy).rgb; c *= mix(vec3(1.), p / uMean.rgb, uSize.z); r += (d.b - uMean.a) * uGloss.x; vec2 k = (d.rg * 2. - 1.) * uSize.w; k.x *= sign(sc.x);
+    gx *= sc; gy *= sc; vec3 p = textureGrad(tC, at, gx, gy).rgb, d = textureGrad(tD, at, gx, gy).rgb; c *= mix(vec3(1.), p / uMeanC.rgb, uSize.z); r += (d.b - uMeanC.a) * uGloss.x; vec2 k = (d.rg * 2. - 1.) * uSize.w; k.x *= sign(sc.x);
     if (lying) k = k.yx; k *= 1. - heri;
     bend += k; }
 #endif

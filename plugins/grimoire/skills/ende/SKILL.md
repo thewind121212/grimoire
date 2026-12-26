@@ -49,6 +49,8 @@ Build the largest shapes first and compare early. Something with earth, sand or 
 
 `npm test` fails with `GOES THROUGH EACH OTHER` and says where. Move or reshape the part. Only a real joint goes into `joins` with its count (`references/building.md`).
 
+**A tree, bush, house or greenhouse, or several different ones of a kind?** Read `references/outdoors.md`.
+
 **Used in a scene, or more than one copy?** Read `references/versions.md` and make near, middle and far versions, so many copies stay smooth and don't flicker:
 ```
 node versions.mjs && node build.mjs      # in the project: fit the budget, build object.html and crowd.html
@@ -75,7 +77,7 @@ It runs the project's tests (real numbers, stands on the ground, not too heavy),
 2. Write in `review.json`, for every point, `pass` and one line in `seen` on what the picture shows. A fault you noticed means `false`, even a small one in the middle of the view.
 3. Name the three things that look least real in `weakest`, even when everything passes. The maker of a thing sees its strong points first; this list is what the user hears about, and what to improve next.
 4. Fix every failed point, build, run it again, and look at the new sheet.
-5. `node <this skill>/scripts/gate.mjs check <project>/object.html <out folder>` must pass before giving the user a link, a file or an upload. It refuses a build that changed after the review or is too slow, and for scene objects one that is too heavy, flickers, or was not measured.
+5. `node <this skill>/scripts/gate.mjs check <project>/object.html <out folder>` must pass before giving the user a link, a file or an upload. It writes `gate.json`; scenes and the library ask for it. It refuses a build that changed after the review or is too slow, and for scene objects one that is too heavy, flickers, or was not measured.
 
 Save effort: look at the sheet, not at single pictures, and re-review only the object that changed. After three rounds with the same point failing, change the approach or show it to the user. If they accept it, leave `pass` false and write their words beside it in `accepted`; the gate then lets it through and names it.
 

@@ -1,5 +1,5 @@
 // The stage: light, camera, optional teardown slider, GLB download. Draws only when something changed.
-// ?still&az=35&el=15&zoom=1&open=0&x=0&y=0 (x, y: look at a point that far from the middle, -1..1) gives one fixed picture (used by shoot.sh)
+// ?still&az=35&el=15&zoom=1&open=0&x=0&y=0 (x, y: look at a point that far from the middle, -1..1) gives one fixed picture (used by shoot.sh). ?only=part shows one thing of a set
 import * as THREE from 'three'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import { onePassGlass } from './hooks.js'
@@ -11,6 +11,7 @@ const power = num('power', still ? 2 : (() => { const g = document.createElement
 let thing; if (BAKED) { const box = $('#baked'), data = box ? fetch('data:application/octet-stream;base64,' + box.textContent) : fetch('object.bin'); thing = await openBaked(data.then((r) => r.arrayBuffer()), power === 0); box?.remove() }
 else { await new Promise((ok) => setTimeout(ok, 30)); const [{ quality, shade }, { createObject }, { default: tuned }] = await Promise.all([import('./kit.js'), import('./object.js'), import('./tuned.js')]); quality.detail = num('detail', tuned.detail); thing = createObject(); shade(thing) }
 const look = { background: '#e4dfd8', fill: 1, sun: 2.3, zoom: 1, glass: 'one-pass', ...thing.look }, inner = (thing.inner ?? []).map((n) => thing.parts[n]); $('#name').textContent = document.title = thing.name; if (look.glass !== 'real') onePassGlass(thing.root)
+if (thing.parts[q.get('only')]) for (const g of Object.values(thing.parts)) if (g !== thing.parts[q.get('only')]) g.removeFromParent()
 const renderer = new THREE.WebGLRenderer({ canvas: $('#gl'), antialias: power > 0, powerPreference: 'high-performance', preserveDrawingBuffer: still })
 renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap; renderer.shadowMap.autoUpdate = false
 // The neutral studio. ?light=back|dusk|night only tests that the materials answer well to other light; real scenes bring their own.
@@ -51,5 +52,6 @@ $('#save').onclick = async () => { const { GLTFExporter } = await import('three/
   const seen = new Map(), picture = (t) => { if (!t?.isDataTexture) return t; if (!seen.has(t)) { const { data, width, height } = t.image, c = document.createElement('canvas'); c.width = width; c.height = height; c.getContext('2d').putImageData(new ImageData(new Uint8ClampedArray(data), width, height), 0, 0); const n = new THREE.CanvasTexture(c); n.flipY = false; n.wrapS = t.wrapS; n.wrapT = t.wrapT; n.repeat.copy(t.repeat); seen.set(t, n) } return seen.get(t) }
   copy.traverse((m) => { if (m.isMesh && m.material.normalMap) { m.material = m.material.clone(); m.material.normalMap = picture(m.material.normalMap) } })
   const data = await new GLTFExporter().parseAsync(copy, { binary: true }), a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([data], { type: 'model/gltf-binary' })); a.download = 'object.glb'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 10000) }
+if (thing.set) document.body.dataset.set = Object.keys(thing.parts).join(' ')
 thing.root.traverse((m) => { if (m.material?.real || m.material?.transmission) document.body.dataset.glass = 'yes' }) // the GLB must then hold real glass
 document.body.dataset.ready = `${renderer.info.render.triangles} triangles, ${renderer.info.render.calls} draws`

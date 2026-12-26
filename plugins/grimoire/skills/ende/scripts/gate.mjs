@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Nothing is handed over unseen. gate.mjs start <file.html> <review folder> [key photo or -] | gate.mjs check <file.html> <review folder>
-// check passes only when every point was looked at and passed for exactly this build.
+// check passes only when every point was looked at and passed for exactly this build. It then writes gate.json into the project; a scene (sources.mjs) and the library ask for it.
 import { createHash } from 'node:crypto'
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { spawnSync } from 'node:child_process'
@@ -38,7 +38,9 @@ else { if (!existsSync(at)) fail('not reviewed yet: run review.sh'); const r = o
     if (spec.budget.some((n, i) => n > top[i]) && spec.raised.length < 8) fail(`the budget ${spec.budget} is above ${top} (the usual for ${spec.copies} copies, or the one first agreed): ask the user, then add "budget raised, user agreed: <what they said>" to spec.md`)
     if (d.failed.length) { if (spec.fault.length < 8) fail('measured faults: ' + d.failed.join('; ') + '. Fix them, or show the user and add "measured fault accepted, user agreed: <what they said>" to spec.md'); accepted.push(...d.failed) }
     if (d.fps === null && !limits.some((l) => /speed|frame rate/i.test(l))) fail('no graphics card here, so speed was not measured: say so in known_limits'); if (r.versions?.sheet !== hash(join(dir, 'versions.png')) || !(r.versions?.seen?.length >= 15)) fail(`look at versions.png, then add to review.json: "versions": { "sheet": "${hash(join(dir, 'versions.png'))}", "seen": "<what you saw>" }`) }
+  if (existsSync(join(dir, 'set.png')) && (r.set?.sheet !== hash(join(dir, 'set.png')) || !(r.set?.seen?.length >= 15))) fail(`look at set.png, every thing in it, then add to review.json: "set": { "sheet": "${hash(join(dir, 'set.png'))}", "seen": "<what you saw>" }`)
   if ([r.weakest ?? []].flat().filter((w) => String(w).length >= 12).length < 3) fail('write the three things that look least real in "weakest", even when all points pass')
   const noted = (p) => (p?.seen ?? '').length >= 15, open = Object.keys(POINTS).filter((n) => { const p = r.points[n]; if (noted(p) && p.pass === true) return false; if (noted(p) && p.pass === false && (p.accepted ?? '').length >= 8) { accepted.push(`${n}: ${p.seen}`); return false } return true })
   if (open.length) fail('not passed, or no note of what was seen: ' + open.join(', ') + '. Fix them, or show the user and write their words in "accepted" beside "pass": false')
+  if (existsSync(join(home, 'baked/object.bin'))) writeFileSync(join(home, 'gate.json'), JSON.stringify({ passed: true, object: hash(join(home, 'baked/object.bin')), on: new Date().toISOString().slice(0, 10), rounds: r.rounds.length + 1, cup: Object.fromEntries(Object.entries(r.cup).map(([k, v]) => [k, v.mark])), accepted }, null, 1) + '\n')
   console.log(accepted.length ? `may be handed over; the user accepted these faults, name them again: ${accepted.join(' | ')}` : 'reviewed and passed: ' + file) }

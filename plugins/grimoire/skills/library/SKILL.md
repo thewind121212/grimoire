@@ -28,4 +28,6 @@ node $L remove <id>                # moves it to removed/, nothing is deleted
 - Only finished objects get in: baked, with a part list. An unfinished one is named and left out; say why.
 - The same object made again replaces the older one. Scenes that already use it keep their own copy.
 - Before a new object is made, look here. Something close enough is offered with its picture, never used without saying so.
+- `list` with a word also names finished objects in older scenes that were never added: look there before making a new one. `missing <scene>` lists what a scene still has to give.
+- Not wanted here (private, or copied from somebody's page)? An empty file `private` in the object's folder.
 - Nothing here is public. Before publishing or giving away an object, ask, and check that it copies nobody's brand.

@@ -5,6 +5,9 @@ Blender runs once, on this computer, while building. The page stays three.js; vi
 ## Is it here?
 `node light.mjs` looks for `BLENDER=/path`, then `blender` on the PATH, then `~/.local/opt/blender-*/`. Missing? Ask the user once; then unpack the LTS version from download.blender.org into `~/.local/opt/` (about 1.2 GB) after comparing its published sha256. No administrator rights needed. Without it, or with `LIGHT=quick`, the simpler light is used and the log says so.
 
+## Always through run.sh
+`bash blender/run.sh <result>[,<result>] -- <arguments>`. Blender by itself says "0" after an error and leaves the old picture in place; this script fails unless every result is new, lets one Blender work at a time and limits its memory (`MEM=9G`; else 40 % of the computer's). `light.mjs` and `far.mjs` use it. Long runs: first small and rough, look, then the real one.
+
 ## Light
 `node live.mjs light 128` to try, `384` for the last one. The finished room goes to Cycles with its real shapes and colours; back comes, for every point:
 - the sky through the windows with 8 bounces, in the colour of what it touched
@@ -21,7 +24,7 @@ Measured on a room of 1.7 million points, RTX 3060 laptop: 128 samples 56 s, 256
 
 ## Shape
 ```
-<blender> -b --factory-startup -P blender/shape.py -- parts.json out.json
+bash blender/run.sh out.json -- --factory-startup -P blender/shape.py -- parts.json out.json
 ```
 For everything a room has in edges: door casings, skirting, cornices, window bars, slats, sills, thick table tops. `box` with `bevel` and `cut` (openings), `sweep` for a profile along a line. The result is read by the code of a room piece (`new THREE.BufferGeometry()` from position, normal, uv, index); uv is in cm, grain along the longest side, as the layers guide wants.
 - Bevels: timber 0.2-0.4 cm, planed trim 0.1, stone sills 0.3, metal 0.05-0.1. Nothing in a room has a sharp edge.

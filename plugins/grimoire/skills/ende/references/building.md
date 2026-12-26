@@ -21,6 +21,8 @@ export function createObject() {
 ```
 `parts` are named groups under `root`. `teardown` is `null`, or `{ pot: [0, -12, 0], ... }`; then also `inner: ['soil']`, the parts nobody sees while it is closed. No lamps, instanced copies or functions in it: they can't be baked.
 
+Also possible: `set: true` (several whole things side by side, limits count for each), `far: 60` (never seen from nearer than 60 m), `linings: { drawer: 'seen from inside' }` (a closed surface that looks inward on purpose).
+
 ## Helpers in `src/kit.js`
 | Helper | Makes |
 |---|---|
@@ -91,7 +93,14 @@ A smooth brown sheet looks like cloth from 1 m. Build it in layers:
 - The rim closes **all round**; go along it once, also the side nobody sees in the photo. The sheet runs into the rim by 0.5-1.5 cm and lies 2-4 cm below its top. An end without a photo is closed, and marked inferred.
 - Stems start below the surface, with a little hill round them.
 
+## Fine skin, from very near
+`const m = mat('#b9bcc0', 0.3, 1); m.userData.fine = ['steel', 1]; hook(m, 'fine')`: brush lines, scratches, pores, weave, crumbs, worked out while drawing. No download, and gone from afar. Kinds: `steel brass glaze paper crust leather woodx woody woodz cloth foam plastic stone enamel leaf` (wood: the way its grain runs); the number is the strength. It adds to shapes and relief, it replaces neither.
+
 ## Known traps
+- A closed piece whose points run the wrong way round looks right here and turns black in a scene. `bake.sh` names it (`inward.mjs`).
+- In code on one line a `//` comment eats everything after it: use `/* */`.
+- A computed colour below zero is black: clamp it.
+- Old picture? Look at the time of the file before judging a change.
 - Relief looks right far weaker than expected: 0.4-0.5 on petals, about 0.2 on painted wood. Stronger, it looks like a comb or corrugated iron.
 - Leaves scattered through a bouquet come up through the big flowers. Skip any that start within a flower's radius.
 - A garland or bouquet shows its core at first: lay leaves flat along it, make flowers about a third larger than measured, and paint the core nearly black-green.

@@ -27,7 +27,8 @@ for d in [d for p in PLUGINS for d in sorted((p / 'skills').iterdir())]:
 # files both 3D skills carry must stay the same, or a baked object opens in one and not in the other
 for f in ('assets/template/src/load.js', 'assets/template/src/hooks.js', 'scripts/browser.sh', 'scripts/sheet.sh'):
     if (OBJECT / f).read_bytes() != (SCENE / f).read_bytes(): bad.append(f'{f} differs between ende and auberst')
-if (OBJECT / 'assets/template/clash.mjs').read_bytes() != (SCENE / 'assets/template/clash.mjs').read_bytes(): bad.append('clash.mjs differs between ende and auberst')
+for f in ('clash.mjs', 'inward.mjs'):
+    if (OBJECT / 'assets/template' / f).read_bytes() != (SCENE / 'assets/template' / f).read_bytes(): bad.append(f'{f} differs between ende and auberst')
 private = re.compile(r'\b(?:10|192\.168)\.\d+\.\d+\.?\d*\b|/home/\w+|[\w.]+@(?:gmail|outlook|yahoo)\.\w+|password\s*[:=]\s*\S|' + re.escape(getpass.getuser()), re.I)
 for f in [f for p in PLUGINS for f in p.rglob('*')]:
     if f.is_file():
