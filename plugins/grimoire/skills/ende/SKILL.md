@@ -7,9 +7,10 @@ description: Turns photos of any one real thing into a detailed 3D object that c
 
 The result is judged on likeness and detail. Plain boxes and guessed shapes get rejected, so look at real photos before building and compare with them after.
 
-**Two rules hold for every object, and scripts enforce them:**
+**Three rules hold for every object, and scripts enforce them:**
 1. **As good as the cup.** `assets/bar/cup.jpg` is the coffee cup the user named as the bar. Look at it and read `references/cup.md` before building. Every object, also a simple one, must stand beside it seen from as near.
 2. **Nothing goes through anything else.** `clash.mjs` measures the real shapes in the tests, after baking and in the gate. Plan the room between parts before building them.
+3. **Everything is held, as in the real thing.** `assembly.mjs` follows every piece down to the ground and measures each joint by its kind. A ring, hinge or drawer keeps its play; a strap that stops 1 mm before its ring is refused.
 
 This holds for the stone in a garden and the house on a far hill too. For things far away make the far version (`references/versions.md`), not a quicker shape by hand.
 
@@ -35,7 +36,7 @@ Read `references/photos.md` before searching or using any photo. It covers choos
 If a view can't be found, say so and mark that side as inferred. Don't present a guess as the real thing.
 
 ## 3. Part sheet
-Write `parts.md` in the project before coding. One row per part: name, size in cm, count, shape, colour, material, and evidence (`photo 3` or `inferred`). At least 8 rows; look for rims, feet, seams, screws, joints, drips. Add for every two parts that touch: which one lies outside, and by how many mm. Get sizes from a known size in the picture (a door, a hand, a bottle, a stated dimension) and measured pixels. Pick the **key photo**: the clearest angle, which step 6 is compared against.
+Write `parts.md` in the project before coding. One row per part: name, size in cm, count, shape, colour, material, and evidence (`photo 3` or `inferred`). At least 8 rows; look for rims, feet, seams, screws, joints, drips. Add for every two parts that touch: which one lies outside, and by how many mm; and how it is held: set in, rests, through, linked, turns, slides (`references/joints.md`). Then the plan, from the photos and **before** building, one line for each way down: `held: strap > ring > lug > body > ground`, with the names used in `parts`. The gate compares it with what was built. Get sizes from a known size in the picture (a door, a hand, a bottle, a stated dimension) and measured pixels. Pick the **key photo**: the clearest angle, which step 6 is compared against.
 
 This skill makes **one object at a time**. A whole room, street or city, weather and time of day belong to the `auberst` skill, which places these objects and lights them. Asked for one thing out of a photo of a whole room? Make only that thing, and ask nothing about the room.
 
@@ -47,7 +48,7 @@ This copies a working example, a pot of roses, then installs, tests and builds i
 
 Build the largest shapes first and compare early. Something with earth, sand or water in it: its section in `references/building.md` first; then look at it from **every** end, not only from the photo's side: open ends hide there. Every part is its own named group, named after the thing (`paper`, `bread`), not the material, so it can be changed, reused, taken apart alone and checked against the others.
 
-`npm test` fails with `GOES THROUGH EACH OTHER` and says where. Move or reshape the part. Only a real joint goes into `joins` with its count (`references/building.md`).
+`npm test` fails with `GOES THROUGH EACH OTHER` and says where. Move or reshape the part. Only a real joint goes into `joins` with its count (`references/building.md`). `NOT PUT TOGETHER` names what is held by nothing or a joint that would not work: build the missing eye, fold or pin, or name the joint (`references/joints.md`). Never close a gap that the real thing has.
 
 **A tree, bush, house or greenhouse, or several different ones of a kind?** Read `references/outdoors.md`.
 
@@ -82,7 +83,7 @@ It runs the project's tests (real numbers, stands on the ground, not too heavy),
 Save effort: look at the sheet, not at single pictures, and re-review only the object that changed. After three rounds with the same point failing, change the approach or show it to the user. If they accept it, leave `pass` false and write their words beside it in `accepted`; the gate then lets it through and names it.
 
 ## 7. User review
-Give the link first, then what is inferred, the joints the gate lists as `joined`, the `weakest` points and the `known_limits`. Change what they name and leave approved parts alone. Expect several rounds.
+Give the link first, then what is inferred, the joints the gate lists as `joined` or `holds`, the `weakest` points and the `known_limits`. Change what they name and leave approved parts alone. Expect several rounds.
 
 ## 8. Teardown, only if wanted
 Fill in `teardown` in `src/object.js` (part name to `[x, y, z]` offset in cm); a slider then appears. Without it the page has none. List parts that can't be seen while it is closed in `inner: ['name']`: they are not drawn then, and not shaded black. Inside parts need their own photos, so go back to step 2 for them.

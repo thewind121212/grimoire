@@ -4,6 +4,7 @@ import * as THREE from 'three'
 import { quality } from './kit.js'
 import { createObject } from './object.js'
 import tuned from './tuned.js'
+import { assemblyObject } from '../assembly.mjs'
 import { clashObject } from '../clash.mjs'
 globalThis.document ??= { createElement: () => ({ getContext: () => new Proxy({}, { get: () => () => ({ width: 1 }), set: () => true }) }) } // labels only need a stand-in here
 quality.detail = tuned.detail // the version people get
@@ -13,4 +14,5 @@ test('stands on the ground', () => { const b = new THREE.Box3().setFromObject(o.
 // set: true = several whole things side by side, every part one of them (five houses, four pines): the limit then counts for each
 test('within budget', () => { for (const [n, g] of o.set ? Object.entries(o.parts) : [['object', o.root]]) { let t = 0, d = 0; g.traverse((m) => { if (m.isMesh) { d++; t += (m.geometry.index?.count ?? m.geometry.attributes.position.count) / 3 } }); console.log(o.set ? n : '', 'triangles', Math.round(t), 'draws', d); assert.ok(t < 300000 && d < 60, `${n}: 300000 triangles and 60 draws at most`) } })
 test('nothing goes through anything else', () => { const r = clashObject(o); for (const u of r.used) console.log('joined', u); assert.ok(!r.bad.length, 'GOES THROUGH EACH OTHER: ' + r.bad.join(' | ') + ' | move or reshape them; only a real joint may be named in joins') })
+test('everything is held, every joint is sound', () => { const r = assemblyObject(o); for (const u of r.used) console.log('holds', u); assert.ok(!r.bad.length, 'NOT PUT TOGETHER: ' + r.bad.join(' | ')) })
 test('teardown and inner name real parts', () => { for (const n of [...Object.keys(o.teardown ?? {}), ...(o.inner ?? [])]) assert.ok(o.parts[n], n) })
