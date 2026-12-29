@@ -1,0 +1,76 @@
+{
+  "applies_when": [
+    "A Blender mesh depends on bevel, mirror, subdivision, array, boolean, geometry-generating, or deformation modifiers before glTF export."
+  ],
+  "not_for": [
+    "Live procedural modeling in the browser, which needs an explicit runtime generator.",
+    "Exact CAD exchange or editable Blender modifier transport."
+  ],
+  "negative_signals": [
+    "Rebuild every Blender modifier procedurally in Three.js",
+    "Assume viewport wire counts equal exported vertex counts"
+  ],
+  "known_limits": [
+    "Exporter behavior can change; verify the installed Blender version before production delivery.",
+    "This record does not prescribe a universal polygon budget.",
+    "Authored reusable guidance; no export, import or runtime artifact was executed for this record."
+  ],
+  "claims": [
+    {
+      "id": "claim.modeling-evaluated-mesh-export",
+      "statement": "Blender modifiers are non-destructive, their stack is calculated from top to bottom, and applying makes a result permanent; Blender's glTF exporter can export the evaluated mesh after all modifiers, automatically triangulates quads and n-gons, and may split vertices at discontinuous UVs or flat-shaded edges.",
+      "scope": "Blender 4.5 authoring and exporter behavior; it does not guarantee identical behavior in another Blender or exporter version.",
+      "source_refs": [
+        {
+          "source_id": "source.modeling-blender-modifier-stack",
+          "locator": "Introduction; The Modifier Stack; Apply"
+        },
+        {
+          "source_id": "source.modeling-blender-gltf-export",
+          "locator": "Meshes; Data > Mesh > Apply Modifiers"
+        }
+      ]
+    }
+  ],
+  "record_kind": "mixed",
+  "principles": [
+    "A modifier stack is Blender authoring state. glTF receives geometry attributes and node transforms, not the editable modifier operations that produced them.",
+    "Stack order is part of the shape: approve the evaluated result in the same order that export calculates it, and preserve the un-applied source file separately.",
+    "Runtime cost is measured on exported primitives. Triangulation, flat edges, UV seams and other discontinuities can increase the delivered vertex count beyond the base mesh count."
+  ],
+  "implementation": [
+    "Duplicate or version the delivery object, keep the editable source intact, and evaluate the stack top to bottom. Resolve warnings and inspect silhouette, holes, thin surfaces and shading before export.",
+    "Choose one boundary: enable Apply Modifiers in Blender's glTF exporter for a fixed mesh result, or manually apply only after preserving a source copy. Convert curves or other unsupported authoring types to an approved mesh snapshot.",
+    "Triangulate deterministically when triangle layout affects deformation, bakes or review. Record exported triangle, vertex, primitive and material-slot counts rather than quoting the edit mesh.",
+    "Load the GLB with GLTFLoader. Three.js owns draw materials, culling, disposal and optional runtime deformation; it does not own or replay Blender's modifier stack.",
+    "Keep a named comparison fixture with a Boolean opening, mirrored asymmetric marker and rounded edge. Compare its imported silhouette and counts against the approved export."
+  ],
+  "observable_checks": [
+    "The browser silhouette, openings and mirrored side match the evaluated Blender object from front, side and grazing views.",
+    "The delivery report lists imported triangle and vertex counts; an increase caused by triangulation or attribute seams is explained rather than mistaken for duplicate objects.",
+    "Disabling Apply Modifiers changes the fixture in the predicted way, proving which boundary owns evaluation."
+  ],
+  "sources": [
+    {
+      "id": "source.modeling-blender-gltf-export",
+      "url": "https://docs.blender.org/manual/en/4.5/addons/import_export/scene_gltf2.html",
+      "title": "Blender 4.5 Manual — glTF 2.0 Exporter",
+      "accessed_at": "2026-09-08",
+      "locator": "Meshes; GPU Instances; Include > Data > Scene Graph; Data > Mesh; Data > Shape Keys; Data > Armature; Data > Skinning; Animation",
+      "scope": "Blender glTF exporter behavior for evaluated meshes, triangulation and vertex splits, instancing, coordinate conversion, shape keys, armatures, skinning, and animation sampling.",
+      "version": "Blender 4.5 LTS Manual, live HTML read 2026-09-08.",
+      "redistribution": "Link and independently authored summary only; source text and images are not bundled."
+    },
+    {
+      "id": "source.modeling-blender-modifier-stack",
+      "url": "https://docs.blender.org/manual/en/4.5/modeling/modifiers/introduction.html",
+      "title": "Blender 4.5 Manual — Modifiers Introduction",
+      "accessed_at": "2026-09-08",
+      "locator": "Introduction; The Modifier Stack; Apply",
+      "scope": "Non-destructive modifier evaluation, stack order, and applying a modifier to make its result permanent.",
+      "version": "Blender 4.5 LTS Manual, live HTML read 2026-09-08.",
+      "redistribution": "Link and independently authored summary only; source text and images are not bundled."
+    }
+  ],
+  "origin": "https://github.com/viettranx/3dviz-pro-max/blob/d077e0e68915c25be8e71d74684d3144fd1c2aca/skills/3dviz-pro-max/data/knowledge/tool-adapter/blender-evaluated-mesh-handoff.json"
+}

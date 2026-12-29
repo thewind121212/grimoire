@@ -1,0 +1,51 @@
+{
+  "applies_when": [
+    "Pavement, terrace, step, curb, edge of a planting bed."
+  ],
+  "not_for": [
+    "Polished indoor stone: there the mirrored room does most of the work."
+  ],
+  "principles": [
+    "One slab picture over the whole ground is the usual fault. Slabs differ in cut and in shade.",
+    "The relief must also work in stored light, otherwise the ground is flat wherever the sun does not reach."
+  ],
+  "implementation": [
+    "Use a scan of stone, not of plaster. Compare its grain with the photo at the same scale; set the colour by tint.",
+    "Values used in a finished cafe: flamed granite, slab 40 x 40 cm, joint 0.5, tint #75726d, roughness 0.74 with 0.6 variation, relief 1.2, tone per slab 0.24. Concrete slab 30 x 30 cm, joint 0.6, tint #625a4f, roughness 0.8, tone 0.28.",
+    "Drawn by code, the grains need little contrast (about a quarter) and 2 to 5 mm; stronger, granite turns into terrazzo.",
+    "Joints: follow the photo. Laid stone outdoors often has 5 to 10 mm, some sawn paving 2 to 5 mm. Earth sits in and beside the joint, darker and duller than the stone.",
+    "Steps and curbs: cut into blocks (60 cm), round and chip the upper edge in the outline over 1 to 3 cm. A bed is made of real blocks, no picture of blocks.",
+    "Water and earth stain the ground round a planting bed. A few fallen leaves, not an even scatter. Vary their shape and give each a contact shadow."
+  ],
+  "observable_checks": [
+    "Look at 1.6 m eye height along the ground and straight down: no slab repeats within view.",
+    "In the shade the joints and the grain still show.",
+    "The edge of the step is broken in its outline, not only darker."
+  ],
+  "known_limits": [
+    "Values belong to one cafe scene and its light. Wet stone was not tried."
+  ],
+  "sources": [
+    {
+      "id": "source.paving-marshalls",
+      "type": "reference-example",
+      "title": "Garden paving technical information",
+      "url": "https://www.marshalls.co.uk/gardens-and-driveways/resources/technical/garden-paving-technical-information",
+      "scope": "A maker of paving names 2 to 5 mm for one product; seen only in a search excerpt."
+    },
+    {
+      "id": "source.paving-butt",
+      "type": "reference-example",
+      "title": "Can I butt joint sawn edge paving",
+      "url": "https://pavingsuperstorehelp.freshdesk.com/support/solutions/articles/79000123382-can-i-butt-joint-sawn-edge-paving-",
+      "scope": "A dealer: at least 5 to 10 mm between slabs."
+    },
+    {
+      "id": "source.cafe-surfaces",
+      "type": "project-format",
+      "title": "Surface recipes of a finished cafe scene",
+      "scope": "Recipes he, gach, da and vien."
+    }
+  ],
+  "origin": "tools/knowledge/local.json"
+}

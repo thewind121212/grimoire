@@ -1,0 +1,31 @@
+{
+  "known_limits": [
+    "Invented product architecture; not a manufacturer teardown, acoustic design or repair instruction.",
+    "Authored recipe only; runtime and rendered geometry checks have not run."
+  ],
+  "record_kind": "creative",
+  "example": [
+    {
+      "family": "Enclosure and cover",
+      "structure": "Shell has wall thickness, lip, screw bosses and matching rear cover seats; avoid a solid cube interior.",
+      "material": "Matte polymer shell with rubber-looking feet."
+    },
+    {
+      "family": "Driver and grille",
+      "structure": "Separate cone, surround, basket and perforated grille; align central axes.",
+      "material": "Paper-like cone, satin grille, subdued surround."
+    },
+    {
+      "family": "Fasteners",
+      "structure": "Give screws heads and insertion axes; preserve stable part identifiers.",
+      "material": "Dull steel."
+    }
+  ],
+  "observable_checks": [
+    "Explosion zero restores every rest transform exactly.",
+    "Part identity, count and material survive isolation.",
+    "Exploded display offsets never alter assembly coordinates."
+  ],
+  "sources": [],
+  "origin": "https://github.com/viettranx/3dviz-pro-max/blob/d077e0e68915c25be8e71d74684d3144fd1c2aca/skills/3dviz-pro-max/data/recipes/portable-speaker-exploded.json"
+}

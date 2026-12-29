@@ -1,0 +1,37 @@
+{
+  "not_for": [
+    "Scenes whose drama depends on a directional key and long shadows.",
+    "Looks that need a visible sun disc or specular sun highlights."
+  ],
+  "negative_signals": [
+    "dramatic single-source mood",
+    "long shadow composition"
+  ],
+  "known_limits": [
+    "Every number in this profile was tuned for ACESFilmic tone mapping at exposure 1.0; under a different tone-mapping curve or exposure the intensities and fog density must be re-derived, not copied.",
+    "Contrast this low depends on ambient occlusion being available; without it the scene will read as unlit.",
+    "No renderer run for this record; values are authored starting points."
+  ],
+  "record_kind": "creative",
+  "principles": [
+    "An overcast sky is a very large source, and large sources give soft terminators and almost no cast shadow. Softness comes from source size, not from lowering a light's intensity.",
+    "With cast shadows gone, contact darkening and ambient occlusion carry object separation; without them everything floats.",
+    "Low contrast is not low information. Keep a value difference between the subject and the ground even when the total range is under two stops.",
+    "Overcast light is slightly cool from above and slightly warm from the ground it bounces off, and that small temperature split is most of what stops the look reading as grey."
+  ],
+  "implementation": [
+    "Carry the illumination on a HemisphereLight at 1.2 with a cool sky and a warm-grey ground, and keep any directional component under 0.6 with castShadow false.",
+    "Add an environment contribution (RoomEnvironment at 0.35) so materials pick up a soft specular gradient; a hemisphere light alone leaves smooth surfaces looking dead.",
+    "Rely on screen-space ambient occlusion or baked contact shadows for the grounding that the missing cast shadows would have given.",
+    "Keep the fog light and near-neutral (0.035, #cfd6dd) so distant objects lift toward the sky value, which is the main depth cue available at this contrast.",
+    "Keep bloom almost off (threshold 1.2, strength 0.1); there is no source bright enough in frame to justify it, and bloom at low contrast reads as haze on the lens."
+  ],
+  "observable_checks": [
+    "A grayscale screenshot shows the subject separated from the background by value, with no cast shadow anywhere.",
+    "Disabling ambient occlusion visibly ungrounds the objects, confirming occlusion is doing the separation work.",
+    "Sampled contrast between the brightest and darkest diffuse patch stays under about 2:1.",
+    "No specular hotspot in frame clips to white."
+  ],
+  "sources": [],
+  "origin": "https://github.com/viettranx/3dviz-pro-max/blob/d077e0e68915c25be8e71d74684d3144fd1c2aca/skills/3dviz-pro-max/data/knowledge/lighting-profile/lighting-mood-overcast-soft.json"
+}

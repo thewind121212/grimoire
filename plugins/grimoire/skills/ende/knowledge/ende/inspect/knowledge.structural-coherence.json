@@ -1,0 +1,22 @@
+{
+  "known_limits": [
+    "Visual coherence is not structural engineering, anatomical certification or collision verification.",
+    "Authored reusable guidance; no runtime artifact or improvement has been observed for this record."
+  ],
+  "record_kind": "creative",
+  "principles": [
+    "Assess the declared object story, not compliance with a single art style. A floating fantasy object can pass if its intended support logic is explicit.",
+    "Prioritize silhouette, connections and articulation before tiny surface detail."
+  ],
+  "implementation": [
+    "Inspect overview, underside and one joint close-up. Record missing connections, unintended penetrations and parts whose purpose cannot be identified.",
+    "Exercise the full authored motion range slowly; compare endpoints against saved joint locations.",
+    "For the shelter trace the frame; for the limb follow segment attachment; for a mechanism inspect fixed housing versus rotating shaft."
+  ],
+  "observable_checks": [
+    "A reviewer can identify the main parts and explain which move together using the visible object.",
+    "Every unexplained gap, overlap or support ambiguity is either corrected or documented as an intentional visual choice."
+  ],
+  "sources": [],
+  "origin": "https://github.com/viettranx/3dviz-pro-max/blob/d077e0e68915c25be8e71d74684d3144fd1c2aca/skills/3dviz-pro-max/data/knowledge/validation-profile/structural-coherence.json"
+}

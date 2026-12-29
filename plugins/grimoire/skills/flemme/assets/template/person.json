@@ -1,0 +1,80 @@
+{
+  "name": "Example",
+  "sculpt": {
+    "jawNarrow": 0.75,
+    "jawSoft": 0.5,
+    "chinNarrow": 0.6,
+    "chinShort": 0.25,
+    "faceShort": 0.25,
+    "neckSlim": 0.7,
+    "noseNarrow": 0.65,
+    "noseShort": 0.35,
+    "noseSmall": 0.4,
+    "bridgeLow": 0.25,
+    "lipFull": 0.2,
+    "lipNarrow": 0.45,
+    "browFlat": 0.7,
+    "cheekFull": 0.2,
+    "foreheadRound": 0.5,
+    "templeFull": 0.4,
+    "chinForward": 0.45,
+    "cheekBone": 0.15
+  },
+  "rest": {
+    "wide": 0.22,
+    "smile": 0.12
+  },
+  "skin": {
+    "tone": [222, 184, 164],
+    "blush": 0.8,
+    "pores": 0.45,
+    "lines": 0.25,
+    "spots": 0.35,
+    "beard": 0,
+    "underEye": 0.45,
+    "gloss": 0.35
+  },
+  "lips": {
+    "tone": [201, 122, 116],
+    "strength": 0.72
+  },
+  "eyes": {
+    "iris": [1, 0.9, 0.8],
+    "liner": 0.45,
+    "lash": 1.15
+  },
+  "brows": {
+    "thick": 0.8,
+    "long": 0.8,
+    "lift": 0.12,
+    "arch": 0.1,
+    "count": 1500
+  },
+  "hair": {
+    "style": "bun",
+    "part": -1.2,
+    "count": 110000,
+    "root": [0.0085, 0.0062, 0.0052],
+    "tip": [0.024, 0.0155, 0.0115],
+    "endsAt": 18,
+    "tail": 24,
+    "wisps": 0.02,
+    "roundLine": 0.8
+  },
+  "top": [207, 192, 166],
+  "body": {
+    "macro": {
+      "gender": 0.03,
+      "age": 0.46,
+      "weight": 0.45,
+      "height": 0.5,
+      "race": {
+        "asian": 0.9,
+        "caucasian": 0.1,
+        "african": 0.0
+      }
+    },
+    "skin": "young_asian_female",
+    "clothes": ["toigo_fisherman_sweater", "toigo_wool_pants", "shoes01"]
+  }
+}

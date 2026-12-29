@@ -1,0 +1,40 @@
+{
+  "not_for": [
+    "Cutscene camera animation where the user has no control at all.",
+    "First-person walk-throughs, which need collision and head height rather than an orbit pivot."
+  ],
+  "negative_signals": [
+    "fixed cinematic camera path with no user input",
+    "first-person controller with pointer lock"
+  ],
+  "known_limits": [
+    "Authored camera-behaviour guidance; no runtime or perceptual measurement was performed for these numbers.",
+    "No occlusion test is described: the rig can still pass through geometry between the camera and the subject unless the scene adds its own handling."
+  ],
+  "record_kind": "creative",
+  "principles": [
+    "The camera is a second pair of hands: any tween or follow that keeps moving while the user drags reads as a broken control, so the first user gesture cancels both.",
+    "Clamped polar angles and a distance range are what keep the frame legible; without them a viewer can end up under the ground plane or inside the subject and conclude the scene is broken.",
+    "Damping is a readability choice, not smoothing for its own sake: it separates the subject's motion from the camera's, so the eye keeps tracking the subject.",
+    "A follow is a pivot update, not a path. Move the orbit pivot with the subject and let the offset the user chose ride along; animating a bespoke curve fights every user input.",
+    "One named home pose makes exploration safe, because the viewer knows a single action returns to a frame that reads."
+  ],
+  "implementation": [
+    "Create OrbitControls(camera, canvas) and set enableDamping true and enablePan false so the pivot stays on the subject.",
+    "Clamp with minPolarAngle and maxPolarAngle (25 deg to 85 deg here) and with minDistance / maxDistance (2.5 m to 18 m), converting degrees with THREE.MathUtils.degToRad.",
+    "Tween the camera position and the controls pivot together over 0.9 s with a smoothstep ease so the move starts and ends calmly; see templates/rigs/camera-orbit-follow.js.",
+    "While a follow function is set, add the subject delta to both the camera position and the orbit pivot each frame; the offset the user chose is preserved.",
+    "Subscribe to the OrbitControls 'start' event and clear both the tween and the follow there; that single listener is the whole hand-back rule.",
+    "Return a boolean from update(dt) that is true while the tween or follow is live, so an on-demand render loop keeps drawing only while something moves.",
+    "Keep the first entry of the views map as the home pose and implement reset as setView(home), which also cancels any tween."
+  ],
+  "observable_checks": [
+    "Dragging during a focus tween stops the tween immediately and the camera stays where the drag left it.",
+    "Orbiting to the extremes never places the camera below the ground plane or closer than the minimum distance, at any viewport aspect.",
+    "With the subject moving, the on-screen size and screen position of the subject stay roughly constant until the user drags.",
+    "Reset returns to the same home pose from any position, and the render loop goes idle afterwards.",
+    "Nothing in the scene moves or changes state because of a camera action."
+  ],
+  "sources": [],
+  "origin": "https://github.com/viettranx/3dviz-pro-max/blob/d077e0e68915c25be8e71d74684d3144fd1c2aca/skills/3dviz-pro-max/data/knowledge/composition-profile/camera-orbit-follow-rig.json"
+}

@@ -1,0 +1,146 @@
+{
+  "knowledge.validation-footprint-sweep-clearance": {
+    "revision": 1,
+    "kind": "domain-validation",
+    "title": "Furniture footprint and door sweep area tests",
+    "phrases": [
+      "swept clearance",
+      "door swing",
+      "folding chair clearance",
+      "vùng quét",
+      "ghế gấp",
+      "cánh cửa mở"
+    ],
+    "summary": "Test layout acceptance with polygon area overlaps, including the swept door sector and edge-touching cases.",
+    "terms": [
+      "door sweep clearance check",
+      "layout overlap test",
+      "footprint polygon",
+      "door sweep sector",
+      "intersection area",
+      "clearance margin",
+      "plan",
+      "layout",
+      "clearance",
+      "polygon"
+    ]
+  },
+  "knowledge.validation-slot-occupancy-integrity": {
+    "revision": 1,
+    "kind": "domain-validation",
+    "title": "Slot occupancy and undo integrity in a configurator",
+    "phrases": [
+      "slot occupancy",
+      "slot assignment",
+      "trùng vị trí",
+      "kiểm tra ô đặt"
+    ],
+    "summary": "Check that slot occupancy stays one-to-one, previews never commit, and undo restores occupancy and transforms together.",
+    "terms": [
+      "configurator occupancy check",
+      "mount and undo integrity",
+      "slot",
+      "attachment",
+      "occupancy map",
+      "compatibility table",
+      "preview",
+      "commit",
+      "configurator",
+      "occupancy",
+      "undo"
+    ]
+  },
+  "knowledge.validation-traversable-support-clearance": {
+    "revision": 1,
+    "kind": "domain-validation",
+    "title": "Traversable support and clearance probe set",
+    "phrases": [
+      "walkable path",
+      "walkway",
+      "lối đi",
+      "đường đi",
+      "aisle",
+      "passage width",
+      "bề rộng lối đi"
+    ],
+    "summary": "Verify that a walkable environment blocks, supports and steps where its authored limits say it should.",
+    "terms": [
+      "support surface probe",
+      "walkable clearance check",
+      "support surface",
+      "capsule collider",
+      "slope limit",
+      "step height",
+      "ground query",
+      "skin offset",
+      "traversal",
+      "collider",
+      "clearance"
+    ]
+  },
+  "knowledge.validation-scene-scale-depth-budget": {
+    "revision": 2,
+    "kind": "domain-validation",
+    "title": "Scene unit consistency and depth range budget",
+    "phrases": [
+      "depth precision",
+      "z fighting",
+      "lỗi chiều sâu"
+    ],
+    "summary": "Confirm that every asset shares the declared linear unit and that the camera depth range is chosen from what the shot needs.",
+    "terms": [
+      "scale and depth budget check",
+      "unit consistency check",
+      "scene unit",
+      "import scale",
+      "near plane",
+      "far plane",
+      "depth precision",
+      "metre",
+      "scale",
+      "units",
+      "camera"
+    ]
+  },
+  "knowledge.controlled-experiment": {
+    "revision": 1,
+    "kind": "inspection-pattern",
+    "title": "Controlled before-and-after experiment",
+    "phrases": [
+      "controlled comparison",
+      "thử có đối chứng"
+    ],
+    "summary": "Make one change produce a visible, attributable response while preserving the baseline.",
+    "terms": [
+      "controlled experiment",
+      "controlled",
+      "experiment"
+    ]
+  },
+  "knowledge.interactive-scene-accessibility-validation": {
+    "revision": 1,
+    "kind": "validation-profile",
+    "title": "Interactive scene identity and accessibility validation",
+    "phrases": [
+      "keyboard navigation",
+      "điều hướng bàn phím"
+    ],
+    "summary": "Validate that semantic identity, selection, commands, labels, focus and alternatives remain coherent across canvas picking and companion controls.",
+    "terms": [
+      "3D interaction accessibility acceptance",
+      "semantic selection parity check",
+      "keyboard pointer scene validation",
+      "stable entity ID",
+      "selection parity",
+      "focus versus selection",
+      "keyboard operation",
+      "drag alternative",
+      "name role value",
+      "interaction",
+      "accessibility",
+      "semantic-id",
+      "selection",
+      "keyboard"
+    ]
+  }
+}

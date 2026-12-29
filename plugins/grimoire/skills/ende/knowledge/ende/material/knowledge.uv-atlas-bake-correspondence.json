@@ -1,0 +1,113 @@
+{
+  "applies_when": [
+    "A low-detail glTF mesh receives baked texture data from a separate high-detail source or uses multiple UV sets with distinct roles."
+  ],
+  "not_for": [
+    "Runtime tangent-space normal-map handedness or UV-mirror interpretation; those belong to the rendering handoff.",
+    "Procedural triplanar materials that deliberately use no UV atlas."
+  ],
+  "negative_signals": [
+    "Interpret tangent-space handedness",
+    "Mirror tangent normal maps without the rendering contract",
+    "Pack islands before freezing delivery topology"
+  ],
+  "known_limits": [
+    "Padding needs depend on resolution, filtering, compression and the minimum displayed mip.",
+    "This record deliberately does not govern normal-map tangent basis or mirrored-UV handedness.",
+    "Authored reusable guidance; no bake, export, import or runtime artifact was executed for this record."
+  ],
+  "claims": [
+    {
+      "id": "claim.modeling-uv-bake-boundary",
+      "statement": "Blender's UV tools can approximately equalize island scale and pack islands with a specified margin; Cycles Selected to Active projects from selected source objects to the active target using ray distance, extrusion or a cage, requires a cage copy to keep the same topology and face order, and generates margin around UV islands to reduce filtering and mipmap seam discontinuities.",
+      "scope": "Blender 4.5 UV and Cycles bake controls; required numerical margins and artistic seam placement remain authored decisions.",
+      "source_refs": [
+        {
+          "source_id": "source.modeling-blender-uv-editing",
+          "locator": "Average Island Scale; Pack Islands; Minimize Stretch"
+        },
+        {
+          "source_id": "source.modeling-blender-cycles-baking",
+          "locator": "Selected to Active; Cage; Margin"
+        }
+      ]
+    },
+    {
+      "id": "claim.modeling-gltf-uv-set-selection",
+      "statement": "glTF texture information selects a texture-coordinate attribute by integer texCoord index, while Blender's exporter can include UV attributes and warns that discontinuous UVs can split exported vertices.",
+      "scope": "glTF 2.0 texture-coordinate selection plus Blender 4.5 exporter behavior; it does not define tangent-space interpretation.",
+      "source_refs": [
+        {
+          "source_id": "source.shared-depth-gltf-spec",
+          "locator": "Texture Info; Meshes > Mesh Primitives > TEXCOORD_n"
+        },
+        {
+          "source_id": "source.modeling-blender-gltf-export",
+          "locator": "Meshes; Data > Mesh > UVs"
+        }
+      ]
+    }
+  ],
+  "record_kind": "mixed",
+  "principles": [
+    "A bake is a correspondence from source surface samples to target UV texels. The target mesh, UV map, cage and source selection together define that correspondence.",
+    "Texel density and padding solve different problems: island scale allocates resolution, while gutter pixels protect filtering and mip levels at island boundaries.",
+    "UV-set roles must cross the boundary by index. Name maps for humans, but inspect which TEXCOORD_n each glTF texture actually references."
+  ],
+  "implementation": [
+    "Freeze the target object's evaluated topology before final unwrap and bake. Mark seams at hidden or natural boundaries, minimize stretch, then use Average Island Scale as a starting point and override only for explicitly prioritized surfaces.",
+    "Pack the delivery UV set into the intended tile with a margin derived from the lowest expected mip, atlas resolution and filtering. Keep intentional overlaps in a separately documented set or isolate them before baking unique detail.",
+    "Use Selected to Active with the low target active and only the approved high source selected. Choose extrusion/max ray distance or an explicit cage; if using a cage copy, preserve the target face count and face order.",
+    "Bake an identification pass before expensive maps: assign distinct source-region colors and verify that every low-mesh island receives the expected source. Then bake production data without changing target topology, UVs or cage.",
+    "Export all required UV maps and inspect the GLB's TEXCOORD indices and material texCoord references. Three.js owns texture assignment and sampling; the asset owns vertex UV coordinates and texture-to-set selection.",
+    "Test the imported atlas close up and at receding distances against a high-contrast seam chart; log any intentional density exception."
+  ],
+  "observable_checks": [
+    "A checker has comparable scale on equal-priority surfaces and reveals no unintended overlap or severe stretch.",
+    "The source-region identification bake lands on the correct target parts without projection from the opposite side or neighbouring component.",
+    "At distant mip levels, island boundaries remain free of unrelated color bleed; GLB inspection confirms the expected TEXCOORD_n per texture role."
+  ],
+  "sources": [
+    {
+      "id": "source.modeling-blender-cycles-baking",
+      "url": "https://docs.blender.org/manual/en/4.5/render/cycles/baking.html",
+      "title": "Blender 4.5 Manual — Cycles Baking",
+      "accessed_at": "2026-09-08",
+      "locator": "Selected to Active; Cage; Margin",
+      "scope": "Source-to-target projection controls, cage topology requirement, and bake margin around UV islands.",
+      "version": "Blender 4.5 LTS Manual, live HTML read 2026-09-08.",
+      "redistribution": "Link and independently authored summary only; source text and images are not bundled."
+    },
+    {
+      "id": "source.modeling-blender-gltf-export",
+      "url": "https://docs.blender.org/manual/en/4.5/addons/import_export/scene_gltf2.html",
+      "title": "Blender 4.5 Manual — glTF 2.0 Exporter",
+      "accessed_at": "2026-09-08",
+      "locator": "Meshes; GPU Instances; Include > Data > Scene Graph; Data > Mesh; Data > Shape Keys; Data > Armature; Data > Skinning; Animation",
+      "scope": "Blender glTF exporter behavior for evaluated meshes, triangulation and vertex splits, instancing, coordinate conversion, shape keys, armatures, skinning, and animation sampling.",
+      "version": "Blender 4.5 LTS Manual, live HTML read 2026-09-08.",
+      "redistribution": "Link and independently authored summary only; source text and images are not bundled."
+    },
+    {
+      "id": "source.modeling-blender-uv-editing",
+      "url": "https://docs.blender.org/manual/en/4.5/modeling/meshes/uv/editing.html",
+      "title": "Blender 4.5 Manual — UV Editing",
+      "accessed_at": "2026-09-08",
+      "locator": "Average Island Scale; Pack Islands; Minimize Stretch",
+      "scope": "UV island scale normalization, packing with a specified margin, and stretch reduction.",
+      "version": "Blender 4.5 LTS Manual, live HTML read 2026-09-08.",
+      "redistribution": "Link and independently authored summary only; source text and images are not bundled."
+    },
+    {
+      "id": "source.shared-depth-gltf-spec",
+      "url": "https://raw.githubusercontent.com/KhronosGroup/glTF/main/specification/2.0/Specification.adoc",
+      "title": "Khronos glTF 2.0 Specification (AsciiDoc source)",
+      "accessed_at": "2026-09-07",
+      "locator": "Coordinate System and Units; Geometry > Meshes; Geometry > Skins > Skinned Mesh Attributes; Materials > Metallic-Roughness Material; Materials > Double Sided; Materials > Point and Line Materials; Animations",
+      "scope": "Normative asset semantics for axes, units, mesh primitives, linear blend skinning and the metallic-roughness material model, together with the runtime interpretation the specification does prescribe for them, such as back-face culling and reversed back-face normals for double-sided materials. It does not guarantee image quality or physical accuracy, and it defines no application behavior beyond those requirements.",
+      "version": "main-branch AsciiDoc source of the glTF 2.0 Specification, retrieved 2026-09-07. The registry HTML mirror at registry.khronos.org returned HTTP 403 to this session's fetch tool, so the Khronos-published source file was read instead.",
+      "redistribution": "Specification text is published by Khronos under CC-BY 4.0; only independently written summaries are stored here, no specification text is bundled."
+    }
+  ],
+  "origin": "https://github.com/viettranx/3dviz-pro-max/blob/d077e0e68915c25be8e71d74684d3144fd1c2aca/skills/3dviz-pro-max/data/knowledge/geometry-profile/uv-atlas-bake-correspondence.json"
+}

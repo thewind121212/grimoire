@@ -1,0 +1,106 @@
+{
+  "not_for": [
+    "Certifying the photometric output of a real lamp or luminaire.",
+    "Claiming physical light transport accuracy from a renderer's parameter names alone."
+  ],
+  "negative_signals": [
+    "photometric measurement of a real luminaire",
+    "renderer-independent physical light transport proof"
+  ],
+  "known_limits": [
+    "Documentation pages are unversioned; the observed wording reflects the access date only, and light unit semantics have changed between releases of this library.",
+    "The fog source states an exponential-squared falloff and the density default in words; it prints no shading formula, so no formula is asserted here.",
+    "The directional-light page states an intensity default of 1 without naming a photometric unit; the lux-scaled reading used in authored defaults is a convention of this dataset, not a quotation.",
+    "Authored reusable guidance; no renderer run or measurement was performed for this record, and the numeric ranges are tuned starting points for ACESFilmic or AgX tone mapping at exposure 0.8-1.3."
+  ],
+  "claims": [
+    {
+      "id": "claim.three-directional-light-model-and-intensity",
+      "statement": "One widely used renderer documents its directional light as behaving as though it is infinitely far away with all produced rays parallel, computes its direction as pointing from the light's position to a separate target position whose position can only be changed once the target is added to the scene, and describes its intensity as the light's strength/intensity with a default of 1 without naming a photometric unit on that page.",
+      "scope": "Documented directional-light model and intensity default of one library as of the access date. It does not establish a photometric unit for that intensity, nor a solar-position model.",
+      "source_refs": [
+        {
+          "source_id": "source.shared-depth-three-directional-light",
+          "locator": "class description (infinitely far away, rays all parallel); direction from position to target; target must be added to the scene; intensity: The light's strength/intensity. Default is 1."
+        }
+      ]
+    },
+    {
+      "id": "claim.three-point-light-candela-decay-power",
+      "statement": "The same renderer documents its point light as emitted from a single point in all directions, its intensity as the light's strength/intensity measured in candela (cd) with a default of 1, its power as the luminous power of the light measured in lumens (lm) where changing power also changes intensity, and its decay as the amount the light dims along the distance of the light with a default of 2 that should not be changed in the context of physically-correct rendering.",
+      "scope": "Documented point-light parameters and units of one library as of the access date. It describes an idealised omnidirectional emitter, not a measured luminaire.",
+      "source_refs": [
+        {
+          "source_id": "source.lighting-three-point-light",
+          "locator": "class description (emitted from a single point in all directions); intensity: measured in candela (cd), Default is 1; power: luminous power measured in lumens (lm); decay: Default is 2"
+        }
+      ]
+    },
+    {
+      "id": "claim.three-fog-exp2-density-default",
+      "statement": "The same renderer documents FogExp2 as defining an exponential squared fog that gives a clear view near the camera and a faster than exponentially densening fog farther from the camera, with a density property that defines how fast the fog will grow dense and a default of 0.00025; the page states this falloff qualitatively and prints no shading formula.",
+      "scope": "Documented exponential-squared fog description and density default of one library as of the access date. No mathematical expression for the fog factor is quoted, because the page does not print one.",
+      "source_refs": [
+        {
+          "source_id": "source.lighting-three-fog-exp2",
+          "locator": "class description (exponential squared fog, clear view near the camera, faster than exponentially densening farther from the camera); density: Defines how fast the fog will grow dense. Default is 0.00025."
+        }
+      ]
+    }
+  ],
+  "record_kind": "factual",
+  "principles": [
+    "An intensity number is meaningless without the exposure it was viewed through. Publish the tone-mapping mode and exposure next to any intensity, or the number cannot be reused.",
+    "Different light types in this renderer carry different documented meanings: a point light's intensity is documented in candela and its falloff is governed by decay, while a directional light is an infinite-distance idealisation whose intensity the page states only as strength with a default of 1.",
+    "Decay is a physical-plausibility switch, not a taste control. With the documented default of 2 a practical light loses most of its effect within a couple of metres, so spacing and count carry a room, not one large number.",
+    "Fog density in a stylised scene is an art-direction value orders of magnitude above the documented default; treat it as authored atmosphere and say so, rather than implying a measured extinction coefficient.",
+    "Exposure is a global decision. Fixing one blown highlight by lowering exposure re-grades every light in the scene, so tune the ratios between lights first and the exposure last."
+  ],
+  "implementation": [
+    "Pair `renderer.toneMapping` and `renderer.toneMappingExposure` as a single declared decision at scene setup, and record both alongside the light values; exposure is the one global control that re-grades every light at once, so authored intensities are only portable when it travels with them.",
+    "Author intensities in the unit-bearing model: Directional and Hemisphere values behave as broad scene-scale illumination, Point and Spot values are documented in candela, and their `power` in lumens is the same quantity expressed differently, so set one of the two and let the other follow.",
+    "Keep `decay` at the documented default of 2 for practicals and reach the wanted spread with more, weaker lights at stated spacing rather than by flattening the falloff.",
+    "For a stylised look, set `FogExp2` density between about 0.01 and 0.08 and match the fog colour to the sky horizon band; the documented default of 0.00025 is a near-clear atmosphere and will not read as mood at diorama scale.",
+    "When reusing another record's numbers, first match its tone-mapping mode and exposure, then scale every light by one factor rather than editing lights individually.",
+    "Re-check every property name, unit and default against the installed release before shipping; documentation pages are unversioned and the light unit model changed across releases."
+  ],
+  "observable_checks": [
+    "The scene records a tone-mapping mode and an exposure value, and every lighting record it borrows numbers from names the same pair.",
+    "Setting exposure to 1.0 and back reproduces the same image, confirming exposure is applied once globally and not baked into individual intensities.",
+    "Halving a point light's distance from a surface raises that surface's illumination by roughly four times while decay is 2; a much flatter response means decay was changed.",
+    "Turning fog off and on changes only depth separation, not the exposure of the foreground subject."
+  ],
+  "sources": [
+    {
+      "id": "source.lighting-three-fog-exp2",
+      "url": "https://threejs.org/docs/pages/FogExp2.html",
+      "title": "Three.js documentation: FogExp2",
+      "accessed_at": "2026-09-08",
+      "locator": "class description (exponential squared fog, denser with distance from camera); constructor (color, density); density default 0.00025; isFogExp2",
+      "scope": "Documented exponential-squared fog parameters of one library. The page states the qualitative falloff and the density default; it does not print the shading formula.",
+      "version": "Unversioned official web documentation read 2026-09-08; verify against the installed package version before implementation.",
+      "redistribution": "Linked, not copied. Summaries are independently written."
+    },
+    {
+      "id": "source.lighting-three-point-light",
+      "url": "https://threejs.org/docs/pages/PointLight.html",
+      "title": "Three.js documentation: PointLight",
+      "accessed_at": "2026-09-08",
+      "locator": "constructor (color, intensity, distance, decay); intensity in candela, default 1; power in lumens; decay default 2; distance default 0; shadow",
+      "scope": "Documented point-light parameters and units of one library. Describes an idealised omnidirectional emitter, not a measured luminaire.",
+      "version": "Unversioned official web documentation read 2026-09-08; verify against the installed package version before implementation.",
+      "redistribution": "Linked, not copied. Summaries are independently written."
+    },
+    {
+      "id": "source.shared-depth-three-directional-light",
+      "url": "https://threejs.org/docs/pages/DirectionalLight.html",
+      "title": "Three.js documentation: DirectionalLight",
+      "accessed_at": "2026-09-07",
+      "locator": "class description (parallel rays); direction from position to target; target; shadow",
+      "scope": "Documented light model of one library. Describes a directional idealisation, not a solar-position model.",
+      "version": "Unversioned official web documentation read 2026-09-07; verify against the installed package version before implementation.",
+      "redistribution": "Linked, not copied. Summaries are independently written."
+    }
+  ],
+  "origin": "https://github.com/viettranx/3dviz-pro-max/blob/d077e0e68915c25be8e71d74684d3144fd1c2aca/skills/3dviz-pro-max/data/knowledge/tool-adapter/three-light-units-and-exposure.json"
+}

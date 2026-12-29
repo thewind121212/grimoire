@@ -26,6 +26,7 @@ node $L remove <id>                # moves it to removed/, nothing is deleted
 | "put the clock in the living room" | `use <scene> <id>`, then a slot in the plan (`auberst` skill), then build and look |
 
 - Only finished objects get in: baked, with a part list. An unfinished one is named and left out; say why.
+- `add` brings along the record of `ende`'s gate and the names of the real joints. "no record of ende's gate": it gets in, but every scene measures it (`inner.mjs`). `add` or `add-scene` again fetches the records for what is already there.
 - The same object made again replaces the older one. Scenes that already use it keep their own copy.
 - Before a new object is made, look here. Something close enough is offered with its picture, never used without saying so.
 - `list` with a word also names finished objects in older scenes that were never added: look there before making a new one. `missing <scene>` lists what a scene still has to give.

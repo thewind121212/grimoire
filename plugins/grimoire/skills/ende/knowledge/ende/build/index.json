@@ -1,0 +1,883 @@
+{
+  "knowledge.reasoning-real-unit-modelling": {
+    "revision": 1,
+    "kind": "reasoning-rule",
+    "title": "Model in real units when dimensions are claimed",
+    "phrases": [
+      "real dimensions",
+      "actual scale",
+      "kích thước thật",
+      "đơn vị cm"
+    ],
+    "summary": "Fix one unit convention, model to real dimensions, and check any geometry that carries a regulated or dimensional claim.",
+    "terms": [
+      "units convention",
+      "dimensional accuracy",
+      "code dimensions",
+      "units",
+      "dimensions",
+      "ramp slope",
+      "accessibility",
+      "stairs",
+      "scale consistency",
+      "correctness",
+      "architecture"
+    ]
+  },
+  "knowledge.reasoning-assembly-precedence-order": {
+    "revision": 1,
+    "kind": "reasoning-rule",
+    "title": "Derive assembly steps from a precedence graph",
+    "phrases": [
+      "assembly order",
+      "trình tự lắp",
+      "thứ tự lắp"
+    ],
+    "summary": "Model which parts must precede which, then present any step sequence as a topological order of that graph.",
+    "terms": [
+      "assembly order",
+      "precedence graph",
+      "topological order",
+      "assembly sequence",
+      "precedence",
+      "directed acyclic graph",
+      "service procedure",
+      "correctness",
+      "assembly",
+      "sequencing"
+    ]
+  },
+  "knowledge.reasoning-mating-feature-detail": {
+    "revision": 1,
+    "kind": "reasoning-rule",
+    "title": "Spend detail on the features that join parts",
+    "phrases": [
+      "mating features",
+      "how parts connect",
+      "attachment point",
+      "eyelet",
+      "strap ring",
+      "camera strap",
+      "khớp nối",
+      "mối ghép",
+      "khoen",
+      "dây đeo máy ảnh",
+      "ngàm khóa",
+      "handle",
+      "chair leg",
+      "table leg",
+      "tay cầm",
+      "quai cốc",
+      "chân ghế",
+      "chân bàn"
+    ],
+    "summary": "Model bosses, clips, seams, gaskets and joinery before adding surface ornament, because they explain how the object is made.",
+    "terms": [
+      "mating features",
+      "joinery detail",
+      "how parts connect",
+      "mating feature",
+      "fastener",
+      "seam",
+      "gasket",
+      "joinery",
+      "manufacturing detail",
+      "advisory",
+      "object-craft",
+      "product"
+    ]
+  },
+  "knowledge.reasoning-part-identity-and-variants": {
+    "revision": 1,
+    "kind": "reasoning-rule",
+    "title": "Give parts stable identities before configuring them",
+    "phrases": [
+      "part identity",
+      "part variants",
+      "biến thể linh kiện",
+      "tên bộ phận"
+    ],
+    "summary": "Model parts and options as data with stable identifiers, and treat meshes as one rendering of that data.",
+    "terms": [
+      "part identity",
+      "configurator variants",
+      "bill of materials",
+      "configurator",
+      "variant",
+      "compatibility",
+      "instances",
+      "advisory",
+      "product",
+      "data-model"
+    ]
+  },
+  "knowledge.reasoning-exploded-offset-is-display": {
+    "revision": 1,
+    "kind": "reasoning-rule",
+    "title": "Treat exploded offsets as display, not assembly state",
+    "phrases": [
+      "exploded offset",
+      "exploded view",
+      "hình tách rời"
+    ],
+    "summary": "Keep the assembled transform authoritative and apply separation as a derived display offset that can always be undone.",
+    "terms": [
+      "exploded view",
+      "display transform",
+      "assembly reset",
+      "assembly",
+      "reset",
+      "part identity",
+      "inspection",
+      "correctness",
+      "state"
+    ]
+  },
+  "knowledge.reasoning-joint-limit-in-model": {
+    "revision": 1,
+    "kind": "reasoning-rule",
+    "title": "Enforce joint limits in the model, not in the pose",
+    "phrases": [
+      "joint limits",
+      "hinge limits",
+      "giới hạn khớp",
+      "góc mở bản lề",
+      "hinge",
+      "bản lề"
+    ],
+    "summary": "Clamp articulation to the axes and ranges the joint actually permits before the pose reaches the renderer.",
+    "terms": [
+      "range of motion",
+      "hyperextension",
+      "joint clamping",
+      "joint limits",
+      "hinge joint",
+      "uniaxial",
+      "flexion",
+      "extension",
+      "correctness",
+      "biomechanics",
+      "articulation"
+    ]
+  },
+  "knowledge.reasoning-mesh-collider-functional-fidelity": {
+    "revision": 1,
+    "kind": "reasoning-rule",
+    "title": "Choose collider detail from functional contacts",
+    "phrases": [
+      "collider shape",
+      "collision mesh",
+      "hình va chạm"
+    ],
+    "summary": "Choose primitive, compound, convex or triangle-mesh collision geometry from the contacts, openings and support regions the experience promises, independently of decorative render detail and mass policy.",
+    "terms": [
+      "functional collider fidelity",
+      "render mesh versus collision proxy",
+      "preserve collision openings",
+      "collision proxy",
+      "compound collider",
+      "convex decomposition",
+      "triangle mesh collider",
+      "functional opening",
+      "support surface",
+      "contact silhouette",
+      "collider",
+      "functional-fidelity",
+      "blender",
+      "rapier",
+      "threejs"
+    ]
+  },
+  "knowledge.hard-surface-functional-assembly": {
+    "revision": 2,
+    "kind": "object-archetype",
+    "title": "Hard-surface functional assembly",
+    "phrases": [
+      "hard surface assembly",
+      "machined housing",
+      "espresso machine",
+      "máy pha",
+      "vỏ máy",
+      "cụm cơ khí"
+    ],
+    "summary": "Construct a hard-surface object as named shells, inserts, fasteners and mating interfaces whose visible boundaries explain assembly and service access.",
+    "terms": [
+      "serviceable hard-surface housing",
+      "replaceable panel assembly",
+      "fastened product enclosure",
+      "part boundary",
+      "mating lip",
+      "fastener boss",
+      "service panel",
+      "datum face",
+      "clearance gap",
+      "retaining feature",
+      "assembly hierarchy",
+      "hard-surface",
+      "assembly",
+      "fasteners",
+      "service-panel"
+    ]
+  },
+  "knowledge.hero-prop-detail-hierarchy": {
+    "revision": 2,
+    "kind": "object-archetype",
+    "title": "Hero prop detail hierarchy by camera evidence",
+    "phrases": [
+      "hero prop",
+      "focal object",
+      "chi tiết vật chính"
+    ],
+    "summary": "Allocate a hero prop's geometry and shading detail by what primary, secondary and tertiary features contribute at the nearest approved camera and across runtime distance levels.",
+    "terms": [
+      "primary secondary tertiary prop detail",
+      "camera-resolved hero asset",
+      "hero prop LOD hierarchy",
+      "primary silhouette",
+      "secondary construction",
+      "tertiary surface detail",
+      "nearest camera",
+      "projected size",
+      "LOD transition",
+      "hysteresis",
+      "detail budget",
+      "blockout versus finished form",
+      "secondary anatomy",
+      "material cannot repair shape",
+      "hero-prop",
+      "detail-hierarchy",
+      "camera",
+      "lod"
+    ]
+  },
+  "knowledge.hollow-vessel-liquid-cavity": {
+    "revision": 1,
+    "kind": "object-archetype",
+    "title": "Hollow vessel, rim and retained liquid volume",
+    "phrases": [
+      "hollow vessel",
+      "cup wall",
+      "bình rỗng",
+      "lòng cốc",
+      "thành ly",
+      "lòng bình"
+    ],
+    "summary": "Separate vessel wall, interior cavity, opening and liquid domain so fill and tilt interactions reveal a usable container rather than a capped solid.",
+    "terms": [
+      "cup interior and liquid surface",
+      "container cavity and fill level",
+      "hollow vessel",
+      "rim thickness",
+      "interior cavity",
+      "free surface",
+      "fill volume",
+      "hydrostatic pressure",
+      "spill threshold",
+      "hollow-vessel-liquid-cavity"
+    ]
+  },
+  "knowledge.deformable-prop-support-cage": {
+    "revision": 1,
+    "kind": "object-archetype",
+    "title": "Deformable prop with a construction-aware support cage",
+    "phrases": [
+      "padded cushion",
+      "soft bag",
+      "túi mềm",
+      "đệm ghế"
+    ],
+    "summary": "Organize a soft prop around a low-complexity cage, protected openings, attachment zones and thickness checks so expressive deformation does not silently destroy construction.",
+    "terms": [
+      "cage-deformed soft prop",
+      "mesh deform support envelope",
+      "deformation-safe opening and attachment",
+      "deformation cage",
+      "Mesh Deform bind",
+      "protected opening",
+      "attachment zone",
+      "wall thickness",
+      "cage normals",
+      "extreme pose",
+      "deformation mask",
+      "deformable-prop",
+      "support-cage",
+      "mesh-deform",
+      "attachments"
+    ]
+  },
+  "knowledge.framed-shelter": {
+    "revision": 2,
+    "kind": "object-archetype",
+    "title": "Framed shelter with readable assembly",
+    "phrases": [
+      "timber frame",
+      "framed shelter",
+      "khung nhà",
+      "khung gỗ"
+    ],
+    "summary": "Construct a shelter from foundation, posts, beams, roof and infill so support and enclosure can be inspected.",
+    "terms": [
+      "framed shelter",
+      "post and beam shelter",
+      "timber shelter framing",
+      "foundation",
+      "posts",
+      "beams",
+      "roof support",
+      "infill",
+      "structural frame",
+      "framed",
+      "shelter"
+    ]
+  },
+  "knowledge.tree-crown-root-architecture": {
+    "revision": 1,
+    "kind": "object-archetype",
+    "title": "Tree crown, branch junctions and site-specific roots",
+    "phrases": [
+      "tree roots",
+      "tree crown",
+      "tán cây",
+      "rễ cây"
+    ],
+    "summary": "Model a tree as a connected trunk, branch hierarchy, foliage distribution and independently chosen root architecture rather than mirrored cones above and below ground.",
+    "terms": [
+      "tree root and crown assembly",
+      "branch collar and root architecture",
+      "tree crown",
+      "trunk flare",
+      "branch junction",
+      "lateral root",
+      "taproot",
+      "tamarack",
+      "root collar",
+      "foliage cluster",
+      "tree-crown-root-architecture"
+    ]
+  },
+  "knowledge.masonry-arch-centering": {
+    "revision": 1,
+    "kind": "object-archetype",
+    "title": "Masonry arch units, springing supports and centering",
+    "phrases": [
+      "masonry arch",
+      "vòm gạch",
+      "vòm đá"
+    ],
+    "summary": "Construct a stone arch from discrete wedge-like units and distinguish temporary erection support from the finished opening.",
+    "terms": [
+      "stone arch construction assembly",
+      "voussoir arch and temporary centering",
+      "masonry arch",
+      "voussoir",
+      "intrados",
+      "extrados",
+      "springing",
+      "centering",
+      "abutment",
+      "arch ring",
+      "masonry-arch-centering"
+    ]
+  },
+  "knowledge.gear-mechanism": {
+    "revision": 1,
+    "kind": "object-archetype",
+    "title": "Gear mechanism with shafts and bearings",
+    "phrases": [
+      "gear mechanism",
+      "gear teeth",
+      "bánh răng"
+    ],
+    "summary": "Make a gear pair legible through hubs, shafts, pitch circles, teeth and bearing supports.",
+    "terms": [
+      "gear mechanism",
+      "gear",
+      "mechanism"
+    ]
+  },
+  "knowledge.ball-bearing-race-cage-assembly": {
+    "revision": 1,
+    "kind": "object-archetype",
+    "title": "Ball-bearing rings, raceways and cage",
+    "phrases": [
+      "ball bearing",
+      "vòng bi",
+      "ổ bi"
+    ],
+    "summary": "Expose a caged radial ball-bearing assembly with readable race grooves, ball spacing and optional cover layers.",
+    "terms": [
+      "ball bearing cutaway",
+      "bearing cage",
+      "inner outer raceway",
+      "rolling elements",
+      "bearing assembly"
+    ]
+  },
+  "knowledge.quarter-turn-ball-valve-cutaway": {
+    "revision": 1,
+    "kind": "object-archetype",
+    "title": "Quarter-turn ball valve with bore and seat cutaway",
+    "phrases": [
+      "ball valve",
+      "van bi"
+    ],
+    "summary": "Make a two-port ball-valve cutaway show how the handle, stem, bored ball and seat interfaces correspond at its end positions.",
+    "terms": [
+      "ball valve anatomy",
+      "quarter turn handle",
+      "valve seats",
+      "bored ball",
+      "stem seal",
+      "on off valve"
+    ]
+  },
+  "knowledge.zipper-tape-slider-closure": {
+    "revision": 1,
+    "kind": "object-archetype",
+    "title": "Zipper tapes, element rows and slider closure",
+    "phrases": [
+      "zipper",
+      "khóa kéo"
+    ],
+    "summary": "Build a readable zipper assembly whose slider, paired element rows and fabric attachment remain distinct in open and closed poses.",
+    "terms": [
+      "zipper construction",
+      "zipper teeth",
+      "slider channel",
+      "garment fastening",
+      "closure tape",
+      "zipper stops"
+    ]
+  },
+  "knowledge.watermill-drive-train": {
+    "revision": 1,
+    "kind": "object-archetype",
+    "title": "Watermill wheel, transmission and working load",
+    "phrases": [
+      "water wheel",
+      "watermill",
+      "guồng nước"
+    ],
+    "summary": "Connect a waterwheel to a readable transmission and working machine, keeping the water representation separate from the chosen drive model.",
+    "terms": [
+      "complete watermill mechanism",
+      "waterwheel shaft and millstone drive",
+      "waterwheel",
+      "millrace",
+      "sluice",
+      "shaft",
+      "bearing",
+      "belt drive",
+      "grain elevator",
+      "millstone",
+      "watermill-drive-train"
+    ]
+  },
+  "knowledge.shared-curve-tube-frames": {
+    "revision": 1,
+    "kind": "geometry-profile",
+    "title": "Curves and tubes with a continuous swept frame",
+    "phrases": [
+      "tube frame",
+      "swept cable",
+      "ống uốn",
+      "dây cong",
+      "ống cong"
+    ],
+    "summary": "Sweep a cross-section along a curve with a frame that stays continuous, and sample by arc length rather than by raw parameter.",
+    "terms": [
+      "tube along a curve",
+      "swept frame continuity",
+      "curve arc length sampling",
+      "space curve",
+      "arc length parameterization",
+      "Frenet frame",
+      "tangent normal binormal",
+      "rotation minimising frame",
+      "twist",
+      "inflection point",
+      "cross-section sweep",
+      "tube geometry",
+      "curve",
+      "tube",
+      "sweep",
+      "frame",
+      "arc-length"
+    ]
+  },
+  "knowledge.shared-indexed-manifold-mesh": {
+    "revision": 1,
+    "kind": "geometry-profile",
+    "title": "Indexed mesh with declared manifold intent",
+    "phrases": [
+      "manifold mesh",
+      "lưới kín"
+    ],
+    "summary": "Decide whether a mesh is a closed solid boundary or an open surface, then let vertex sharing, winding and normals follow that decision.",
+    "terms": [
+      "indexed triangle mesh",
+      "manifold mesh contract",
+      "shared vertices and winding",
+      "indexed mesh",
+      "vertex sharing",
+      "manifold edge",
+      "winding order",
+      "face normal",
+      "vertex normal",
+      "boundary edge",
+      "back-face culling",
+      "smoothing group",
+      "mesh",
+      "manifold",
+      "winding",
+      "normals",
+      "index-buffer"
+    ]
+  },
+  "knowledge.hard-surface-bevel-normal-contract": {
+    "revision": 1,
+    "kind": "geometry-profile",
+    "title": "Hard-surface bevel geometry and normal contract",
+    "phrases": [
+      "edge bevel",
+      "bevel",
+      "bo cạnh",
+      "vát mép"
+    ],
+    "summary": "Design bevels for visible highlight width, constrain overlap, and decide whether exported geometry normals or destination recomputation owns hard-surface shading.",
+    "terms": [
+      "bevel weighted normals handoff",
+      "hard edge highlight geometry",
+      "custom split normal decision",
+      "Bevel modifier",
+      "Clamp Overlap",
+      "Harden Normals",
+      "custom split normals",
+      "Face Strength",
+      "Weighted Normal",
+      "grazing highlight",
+      "edge radius",
+      "hard-surface",
+      "bevel",
+      "custom-normals",
+      "gltf"
+    ]
+  },
+  "knowledge.lod-screen-error-continuity": {
+    "revision": 2,
+    "kind": "geometry-profile",
+    "title": "LOD screen-error and transition continuity",
+    "phrases": [
+      "lod transition",
+      "đổi mức chi tiết"
+    ],
+    "summary": "Choose geometry levels by declared projected discrepancies and camera conditions; distinguish application error policy from a distance-based LOD switch.",
+    "terms": [
+      "projected LOD geometry error",
+      "LOD transition popping",
+      "LOD.update",
+      "camera zoom",
+      "projected landmark error",
+      "orthographic camera",
+      "visibility switch",
+      "semantic picking",
+      "lod",
+      "screen-error",
+      "silhouette",
+      "hysteresis"
+    ]
+  },
+  "knowledge.gltf-transform-pivot-handoff": {
+    "revision": 1,
+    "kind": "tool-adapter",
+    "title": "Local transform, unit, axis, origin and pivot handoff",
+    "phrases": [
+      "gltf pivot",
+      "pivot origin",
+      "tâm xoay"
+    ],
+    "summary": "Freeze one coordinate conversion and encode working pivots through node hierarchy so imported local transforms remain decomposable, measurable and animation-ready.",
+    "terms": [
+      "Blender origin to glTF pivot",
+      "Y-up meter transform handoff",
+      "nested pivot node",
+      "glTF Y up",
+      "metres",
+      "node TRS",
+      "matrix decomposition",
+      "Blender object origin",
+      "helper pivot node",
+      "matrixWorld",
+      "local versus world transform",
+      "transforms",
+      "pivot",
+      "origin",
+      "coordinate-system",
+      "units"
+    ]
+  },
+  "knowledge.blender-evaluated-mesh-handoff": {
+    "revision": 1,
+    "kind": "tool-adapter",
+    "title": "Evaluated Blender mesh as the runtime geometry contract",
+    "phrases": [
+      "evaluated mesh",
+      "apply modifiers",
+      "áp dụng modifier"
+    ],
+    "summary": "Treat Blender's editable base mesh and modifier stack as source data, then deliberately export either the evaluated result or an authored fallback that glTF can carry.",
+    "terms": [
+      "apply modifiers on glTF export",
+      "modifier stack handoff",
+      "evaluated mesh export",
+      "Apply Modifiers",
+      "evaluated dependency graph",
+      "modifier stack order",
+      "triangulation",
+      "vertex split",
+      "export mesh snapshot",
+      "base mesh versus evaluated mesh",
+      "blender",
+      "gltf",
+      "modifier-stack",
+      "evaluated-mesh"
+    ]
+  },
+  "knowledge.shared-gltf-asset-bridge": {
+    "revision": 1,
+    "kind": "output-profile",
+    "title": "Runtime asset bridge with a declared transport budget",
+    "phrases": [
+      "gltf handoff",
+      "export glb",
+      "xuất glb"
+    ],
+    "summary": "Decide what the asset format is expected to carry across the handoff and what has to be re-authored on the far side, before anything is exported.",
+    "terms": [
+      "glTF asset bridge",
+      "runtime asset handoff",
+      "what the format carries",
+      "asset format",
+      "coordinate convention",
+      "unit convention",
+      "node hierarchy",
+      "metallic roughness",
+      "skin export",
+      "animation channels",
+      "material extensions",
+      "runtime import",
+      "asset-exchange",
+      "gltf",
+      "handoff",
+      "transport-budget"
+    ]
+  },
+  "knowledge.gravity-contact": {
+    "revision": 1,
+    "kind": "physical-behavior",
+    "title": "Gravity and contact as an observable action",
+    "phrases": [
+      "support contact",
+      "ground contact",
+      "điểm tựa",
+      "tiếp đất"
+    ],
+    "summary": "Release a body onto a support with visible initial state, contact behavior and a reproducible reset.",
+    "terms": [
+      "gravity contact",
+      "gravity",
+      "contact"
+    ]
+  },
+  "knowledge.constrained-gear-motion": {
+    "revision": 1,
+    "kind": "physical-behavior",
+    "title": "Constrained gear motion from one driver",
+    "phrases": [
+      "gear ratio",
+      "tỉ số truyền"
+    ],
+    "summary": "Expose signed speed coupling and distinguish imposed gear kinematics from contact dynamics.",
+    "terms": [
+      "constrained gear motion",
+      "constrained",
+      "gear",
+      "motion"
+    ]
+  },
+  "knowledge.slider-crank-closure": {
+    "revision": 1,
+    "kind": "motion-profile",
+    "title": "Slider-crank branch closure and dead centers",
+    "phrases": [
+      "slider crank",
+      "tay quay con trượt"
+    ],
+    "summary": "Drive a piston from one crank angle while preserving rod length and the selected assembly branch.",
+    "terms": [
+      "slider crank",
+      "connecting rod",
+      "dead center",
+      "loop closure",
+      "slider-crank-closure"
+    ]
+  },
+  "knowledge.liquid-coverage-versus-flow": {
+    "revision": 1,
+    "kind": "physical-behavior",
+    "title": "Liquid coverage versus flowing volume",
+    "phrases": [
+      "liquid level",
+      "mực nước",
+      "mực cà phê"
+    ],
+    "summary": "Keep a still fill that takes the container's shape separate from a continuity flow with a volume rate, and never let a scrolling texture stand in for either.",
+    "terms": [
+      "fill fraction",
+      "hydrostatic pond",
+      "continuity flow",
+      "free surface",
+      "hydrostatic pressure",
+      "volume flow rate",
+      "equation of continuity",
+      "incompressible",
+      "liquid",
+      "coverage",
+      "flow"
+    ]
+  },
+  "knowledge.cloth-display-versus-simulation": {
+    "revision": 1,
+    "kind": "physical-behavior",
+    "title": "Cloth display motion versus mass-spring simulation",
+    "phrases": [
+      "draped cloth",
+      "khăn rủ",
+      "vải rủ"
+    ],
+    "summary": "Compare an authored textile display with a selected particle-spring example; other declared cloth formulations remain valid, and neither example establishes tested fabric properties.",
+    "terms": [
+      "waving flag display",
+      "structural shear flexion springs",
+      "super-elastic stretch",
+      "mass-spring cloth",
+      "structural spring",
+      "shear spring",
+      "flexion spring",
+      "super-elastic effect",
+      "pinned particle",
+      "cloth",
+      "display",
+      "mass-spring"
+    ]
+  },
+  "recipe.folding-desk-lamp": {
+    "revision": 1,
+    "kind": "recipe",
+    "title": "Folding desk lamp articulation",
+    "phrases": [
+      "folding desk lamp",
+      "đèn bàn gập"
+    ],
+    "summary": "Explore a designed lamp by moving its hinges within a declared motion envelope.",
+    "terms": [
+      "adjustable lamp",
+      "hinged product configurator",
+      "desk lamp",
+      "hinge",
+      "shade",
+      "base",
+      "cable routing"
+    ]
+  },
+  "recipe.flat-pack-assembly-sequence": {
+    "revision": 1,
+    "kind": "recipe",
+    "title": "Flat-pack furniture assembly sequence",
+    "phrases": [
+      "flat pack shelf",
+      "kệ lắp ghép"
+    ],
+    "summary": "Turn an assembly into an ordered, checkable sequence where each step consumes real parts from a visible inventory.",
+    "terms": [
+      "assembly instructions",
+      "fastener inventory",
+      "build order",
+      "assembly sequence",
+      "fastener",
+      "dowel",
+      "cam lock",
+      "panel",
+      "prerequisite",
+      "inventory",
+      "orientation",
+      "assembly",
+      "instructions",
+      "furniture"
+    ]
+  },
+  "recipe.modular-camera-rig": {
+    "revision": 1,
+    "kind": "recipe",
+    "title": "Modular camera rig compatibility",
+    "phrases": [
+      "camera cage",
+      "camera accessory rig",
+      "khung gá máy ảnh"
+    ],
+    "summary": "Create an invented accessory rig with explicit slot rules and reversible changes.",
+    "terms": [
+      "camera accessory assembly",
+      "product configuration slots",
+      "camera rig",
+      "mount slot",
+      "accessory",
+      "tripod plate",
+      "compatibility"
+    ]
+  },
+  "recipe.moulded-enclosure-draft": {
+    "revision": 1,
+    "kind": "recipe",
+    "title": "Moulded enclosure with draft, ribs and bosses",
+    "phrases": [
+      "moulded enclosure",
+      "vỏ nhựa đúc"
+    ],
+    "summary": "Model a plastic housing whose features carry the reasons they exist: pull direction, draft, wall thickness and stiffening.",
+    "terms": [
+      "draft angle",
+      "injection moulding",
+      "ribs and bosses",
+      "pull direction",
+      "parting line",
+      "wall thickness",
+      "rib",
+      "boss",
+      "sink mark",
+      "ejection",
+      "enclosure",
+      "moulding",
+      "design for manufacture"
+    ]
+  },
+  "recipe.portable-speaker-exploded": {
+    "revision": 1,
+    "kind": "recipe",
+    "title": "Portable speaker exploded assembly",
+    "phrases": [
+      "portable speaker",
+      "loa di động"
+    ],
+    "summary": "Explain the authored part hierarchy of a small speaker through reversible separation.",
+    "terms": [
+      "speaker teardown",
+      "exploded product view",
+      "speaker",
+      "grille",
+      "enclosure",
+      "driver",
+      "exploded assembly"
+    ]
+  }
+}

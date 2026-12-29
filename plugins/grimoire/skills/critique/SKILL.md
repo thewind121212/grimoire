@@ -18,6 +18,9 @@ Then **one question, only if `spec.md` does not answer it** ("beauty or speed"):
 **Layout is not judged.** Whoever brings a finished place, or asks for a review of one, has chosen where things stand. Speak of it only if asked, or if something is plainly broken: two things inside each other, a blocked way.
 
 ## 2. Measure and photograph
+For export comparisons, check source and reopened material channels first. Compare matched camera crops per renderer. Report any changes in pose, exposure or tone mapping that confound the comparison.
+Use compare(a,b,regions) from scripts/compare.mjs with decoded {width,height,data} RGBA frames and named [x,y,width,height] crops. It reports changes on jointly opaque pixels. Judge improvement visually and keep a background crop to estimate rendering noise.
+
 Into `<project>/review/critique/` (a GLB, library object or link: a folder beside the user's work). No finished build? Say so and stop.
 ```
 node $C/cost.mjs <what> <out>      # alone, nothing beside it: weight, speed, room left
@@ -27,6 +30,8 @@ node $C/page.mjs <address> <out>   # instead of views.mjs, for a link
 Objects: choose the key view so that the front shows, the close-up on the finest part; copy the user's photo in as `0photo.png` if there is one. Scenes: all places, the evening, and `moves.json`, how much moves by itself in each place.
 
 `cost.json` holds the **room**: what all advice together may add. A tenth more than now, less when the picture nearly takes 16.7 ms, nothing when it takes longer. That is why following the advice cannot make the page jump. In a place with reflections everything added is drawn several times; the room already allows for it.
+
+For print behind glass or an opening, include a straight view and the intended oblique view. Check overlap, parallax and reflected glare separately. For shiny surfaces compare the same crop under fixed exposure before blaming the finish. Distinguish studio additions from features reproduced by the delivered viewer.
 
 ## 3. Two fresh judges
 Asking for a critique is the user's yes to two agents. Start them together; neither knows of the other, who made it, or what you think. No agents: the user is the judge. Give each only this, with the marks for the kind:

@@ -12,7 +12,7 @@ This skill makes the **place**, `ende` makes the **things** in it. A thing is on
 Work from large to small and show the cheap version first: moving a table in the wireframe takes a second, later it means doing light and materials again.
 ```
 - [ ] 1 Ask, photos        - [ ] 2 Design, then 3 options     - [ ] 3 STRUCTURE, wireframe   - [ ] 4 User approves it
-- [ ] 5 Objects            - [ ] 6 Light, then materials      - [ ] 6b ALIVE       - [ ] 7 Final check - [ ] 8 Share
+- [ ] 5 Objects            - [ ] 6 Materials, then light      - [ ] 6b ALIVE       - [ ] 7 Final check - [ ] 8 Share
 ```
 **Correct is not enough: the place must be alive.** A room that matched its photo to 3 px was called "super bad, pale, no life". `node alive.mjs` (`references/alive.md`) decides, not you: until it says `ALIVE` the page carries a red DRAFT mark, and you must not call it ready, ask whether it is good enough, or offer to publish it.
 
@@ -35,6 +35,8 @@ Read `references/design.md` and `references/options.md`. One short message: the 
 **Name the moment**: four lines in `spec.md` under `moment:`: the view that must impress (it becomes `open`), the light that makes it, what the eye goes to first, one accent colour. Then the kind of place: *matt and crowded* (cafe, plants, soft sky) does with the usual light; *smooth, glossy or sunny* (stone, glass, big windows) needs `finish.sun`, `mirror` and `lens` from the first light round (`references/wow.md`).
 
 ## 3. Structure, then wireframe
+Use the [catalog](../ende/knowledge/README.md) for the current scene decision. Run `node <this skill>/../ende/knowledge/focus.mjs auberst layout "working clearance"` with the relevant relationship, or select an ID from this phase's menu. Use `inspect` for checks such as a door sweep. Keep object construction separate. For a built slot run `node <this skill>/../ende/knowledge/query.mjs auberst "chair" plan.json chair-1 45,81,54` with its actual ID and local dimensions in cm. Resolve overflows before placement. Record assumptions in the review. Check support, access, paths and ALIVE separately.
+
 **A place is rooms, walls, doors and floors, not boxes.** Read `references/structure.md` and write `structure.json` first: named rooms, walls of few thicknesses, every door joining two rooms, stairs that arrive somewhere. `node structure.mjs` must say `STRUCTURE OK`; `node structure.mjs overlay` lays it over the drawing. **Use beats the drawing:** a door that hits furniture or 60 cm beside a kitchen island is a fault even if the real house has it; such findings cannot be accepted, and a small real house gets a roomier version offered ("Use beats the drawing"). Show the user the 2D plan and the **empty** house; furniture comes after their yes.
 ```
 bash <this skill>/scripts/new.sh ~/Projects/<name>-scene      # existing spec.md, plan.json and photos stay
@@ -64,10 +66,19 @@ Name it in `put`, check, build, look: size beside its neighbours, right way roun
 
 More than about 6 kinds: `references/objects.md` (positions from the photo, agents, `gather.mjs`). Agents only if the user agreed.
 
-## 6. Light, then materials
-Read `references/blender.md` (light worked out by Cycles, real edges for the room pieces) and `references/colour.md` (three moods, proven materials) first.
+## 6. Materials, then light
 
-Light on the grey model, then the room, then objects in it.
+### 6.1 Materials
+Compare finishes under a fixed neutral reference light before adjusting the scene. Start with `references/colour.md`.
+
+Look up each large surface by its name (`focus.mjs auberst material "stone paving"`: paving, road, concrete, wooden floor) before choosing a scan, and use `auberst material` to check scene finish and colour consistency against the baked object. Keep the same camera and exposure when comparing finishes. Send geometry or UV changes back to Ende.
+
+**Materials go wrong most often.** Start from the proven values in `references/materials.md` and show the user a small sample beside the photo before all objects get theirs. Large surfaces get real photos (`references/surfaces.md`); do that before repairing single objects, it lifts them all.
+
+**A picture on a wall is wallpaper.** Walls, floors, frames and doors made by code get the seven layers of `references/layers.md`: scan, joints, a different cut for every board, varying gloss, use, corners, and the room mirrored in them. Name what is missing for each large surface before showing it.
+
+### 6.2 Lighting
+After the material check, read `references/blender.md`. Use `node <this skill>/../ende/knowledge/focus.mjs auberst light "reflection probe"` with the specific lighting question. Use [controlled views](references/light-check.md) to hold surfaces, camera and exposure fixed for the first comparison. Use a grey override to isolate the direction and shadows if needed, then restore the real surfaces. Check sky and practical lamps separately before combining them. Check a close view and the entrance for colour shifts and glare. Rebake after changing geometry, UVs, bounce colours or emitters.
 
 | | `page: live` | fixed places |
 |---|---|---|
@@ -75,10 +86,6 @@ Light on the grey model, then the room, then objects in it.
 | Look | `node shots.mjs`, `node visit.mjs` | `node look.mjs w1`, `node near.mjs w1`, `node around.mjs w1` |
 | Every round | `node guard.mjs shoot`, `node guard.mjs check` | - |
 | Read | `live.md`, `wow.md` | `finish.md` |
-
-**Materials go wrong most often.** Start from the proven values in `references/materials.md` and show the user a small sample beside the photo before all objects get theirs. Large surfaces get real photos (`references/surfaces.md`); do that before repairing single objects, it lifts them all.
-
-**A picture on a wall is wallpaper.** Walls, floors, frames and doors made by code get the seven layers of `references/layers.md`: scan, joints, a different cut for every board, varying gloss, use, corners, and the room mirrored in them. Name what is missing for each large surface before showing it.
 
 **Sample corner first**: finish the `moment` view completely: sun, reflections, real materials, plants, small things. Show it beside the photo **and** beside the user's own best scene, only when `alive.mjs` finds nothing missing in light, materials and first view; say yourself what is still weaker.
 

@@ -1,13 +1,15 @@
+import { fixedExposure } from './light-values.js'
 // The finished scene. All light was worked out beforehand (light.mjs), so the page only draws. ?still&cam=<id> gives one fixed picture
 import * as THREE from 'three'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import { assemble, room, walls, WIDE } from './assemble.js'
-import { hook } from './hooks.js'
+import { hook, wearFine } from './hooks.js'
 import { COVER, TIME } from './plan.js'
 import { finish, USUAL } from './surface.js'
 const $ = (s) => document.querySelector(s), data = JSON.parse($('#plan').textContent), { plan, light } = data, F = plan.finish ?? {}, WALL = walls(plan), box = room(plan), say = { wait: 'Đang mở…', full: 'Toàn màn hình', small: 'Thu nhỏ', forward: 'Tiến', back: 'Lùi', hint: 'Kéo để nhìn quanh', hintWalk: 'Kéo để nhìn quanh, phím W A S D để đi', ...plan.text }, q = new URLSearchParams(location.search), still = q.has('still'), num = (k, d) => (q.has(k) ? +q.get(k) : d)
 const power = num('power', still ? 2 : (() => { const g = document.createElement('canvas').getContext('webgl2'), e = g?.getExtension('WEBGL_debug_renderer_info'), n = e ? g.getParameter(e.UNMASKED_RENDERER_WEBGL) : ''; g?.getExtension('WEBGL_lose_context')?.loseContext(); return /swiftshader|llvmpipe|softpipe|basic render/i.test(n) ? 0 : /intel|mali|adreno|powervr|videocore/i.test(n) || matchMedia('(pointer: coarse)').matches || (navigator.hardwareConcurrency ?? 8) <= 4 || (navigator.deviceMemory ?? 8) <= 4 ? 1 : 2 })())
-const renderer = new THREE.WebGLRenderer({ canvas: $('#gl'), antialias: power > 0, powerPreference: 'high-performance', preserveDrawingBuffer: still || q.has('env') }); renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = num('exp', F.exposure ?? 1) * (light?.auto ?? 1)
+const locked = fixedExposure(q)
+const renderer = new THREE.WebGLRenderer({ canvas: $('#gl'), antialias: power > 0, powerPreference: 'high-performance', preserveDrawingBuffer: still || q.has('env') }); renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = locked ?? num('exp', F.exposure ?? 1) * (light?.auto ?? 1)
 let got = 0; $('#wait span').textContent = say.wait; const files = [...new Set(plan.slots.map((s) => s.put).filter(Boolean)), 'light', 'env'], take = async (n) => { const r = await fetch(n + '.bin?' + data.mark), b = r.ok ? await r.arrayBuffer() : null; $('#wait b').style.width = (100 * ++got) / files.length + '%'; return b }
 const [A, lit, env] = await Promise.all([assemble(data, take, power < 2), take('light'), take('env')])
 const scene = new THREE.Scene(); scene.background = new THREE.Color(q.has('holes') ? '#ff00ff' : F.background ?? TIME[plan.time]?.back ?? '#dfe6ea'); scene.add(A.scene)
@@ -16,7 +18,7 @@ const L = new THREE.DataTexture(lit && light ? new Uint8Array(lit) : new Uint8Ar
 // what shiny things reflect: the room itself, seen from its middle
 { const pm = new THREE.PMREMGenerator(renderer); if (env) { const b = new Uint8Array(env), f = new Float32Array(b.length); for (let i = 0; i < b.length; i++) f[i] = i % 4 === 3 ? 1 : (b[i] / 255) ** 2 * 24; const t = new THREE.DataTexture(f, 256, 128, THREE.RGBAFormat, THREE.FloatType); t.mapping = THREE.EquirectangularReflectionMapping; t.minFilter = t.magFilter = THREE.LinearFilter; t.needsUpdate = true; scene.environment = pm.fromEquirectangular(t).texture } else { const s = new THREE.Scene(); s.background = new THREE.Color('#777'); scene.environment = pm.fromScene(s).texture } }
 // baked light instead of lamps: rgb is the light on this side of a point, a the light on its back (leaves let some through)
-for (const m of A.lit) { const { start, count, plant, id } = m.userData, thin = m.material.userData.thin ?? 0, of = (o, d) => o?.[id] ?? o?.[m.userData.kind] ?? d, skin = q.has('plain') || m.userData.shell ? '' : finish((m.material = m.material.clone()), of(F.surface, USUAL[m.userData.kind])), calm = m.material.map ? of(F.calm, plant ? 0.4 : skin === 'cloth' ? 0.6 : 0) : 0, vary = m.userData.shell ? 0 : of(F.vary, plant ? 0.16 : 0.05), t = (m.material = m.material.clone()); t.userData = {}; { const k = F.tint?.[id] ?? F.tint?.[m.userData.kind]; if (k) t.color.multiply(new THREE.Color().setRGB(...k)) }; m.castShadow = m.receiveShadow = false
+for (const m of A.lit) { const fine = m.material.userData.fine; const { start, count, plant, id } = m.userData, thin = m.material.userData.thin ?? 0, of = (o, d) => o?.[id] ?? o?.[m.userData.kind] ?? d, skin = q.has('plain') || m.userData.shell ? '' : finish((m.material = m.material.clone()), of(F.surface, USUAL[m.userData.kind])), calm = m.material.map ? of(F.calm, plant ? 0.4 : skin === 'cloth' ? 0.6 : 0) : 0, vary = m.userData.shell ? 0 : of(F.vary, plant ? 0.16 : 0.05), t = (m.material = m.material.clone()); t.userData = {}; { const k = F.tint?.[id] ?? F.tint?.[m.userData.kind]; if (k) t.color.multiply(new THREE.Color().setRGB(...k)) }; m.castShadow = m.receiveShadow = false
   t.customProgramCacheKey = () => `baked${plant}${thin}_${calm}_${vary}_${skin}`; t.onBeforeCompile = (s) => { Object.assign(s.uniforms, { lightTex: { value: L }, lStart: { value: start }, lCount: { value: count } })
     s.vertexShader = s.vertexShader.replace('#include <common>', `#include <common>\nuniform highp sampler2D lightTex; uniform int lStart, lCount; varying vec4 vLit; varying vec3 vOwn;`).replace('#include <begin_vertex>', `#include <begin_vertex>\n{ int i = lStart + gl_InstanceID * lCount + gl_VertexID; vec4 l = texelFetch(lightTex, ivec2(i % ${WIDE}, i / ${WIDE}), 0); vLit = l * l * 4.; vLit *= pow(clamp(dot(vLit.rgb, vec3(.3, .6, .1)) / ${(light?.mean ?? 0.39).toFixed(3)}, .02, 1.6), ${(F.depth ?? 0.2).toFixed(2)}); float h = fract(sin(float(gl_InstanceID) * 12.99 + ${(id.length * 3.7 + id.charCodeAt(0)).toFixed(1)}) * 43758.5) - .5, k = fract(h * 91.7) - .5; vOwn = 1. + ${(+vary).toFixed(3)} * (h * vec3(1.) + k * vec3(.9, .1, -.6)); }`)
     if (plant) s.vertexShader = s.vertexShader.replace('#include <project_vertex>', `vec4 mvPosition = instanceMatrix * vec4(transformed, 1.); mvPosition.z = max(mvPosition.z, ${WALL.z.toFixed(1)} + .9 * fract(position.x * .37 + position.y * .21)); mvPosition.x = max(mvPosition.x, ${WALL.x.toFixed(1)}); mvPosition = viewMatrix * mvPosition; gl_Position = projectionMatrix * mvPosition;`)
@@ -30,7 +32,9 @@ irradiance = vec3(0.); iblIrradiance = PI * (here + ${(thin * 0.8).toFixed(3)} *
 #ifdef USE_CLEARCOAT
 clearcoatRadiance *= open;
 #endif
-}`) } }
+ }`) }
+  if (fine && !q.has('plain')) wearFine(t, fine)
+}
 const seen = new Set()
 for (const m of A.scene.children) if (m.userData.clear) { const g = m.material; if (g.userData.hook === 'onePass' && !m.userData.shell && !seen.has(g)) { seen.add(g); g.userData.haze *= F.glass?.haze ?? 0.45; g.userData.edge = Math.min(0.95, g.userData.edge * (F.glass?.edge ?? 1.6)); g.envMap = scene.environment; g.envMapIntensity *= F.glass?.shine ?? 1.5; // without a map of its own a material ignores envMapIntensity
   hook(g, 'onePass') } m.renderOrder = 5; if (m.userData.shell) m.renderOrder = 1 }
@@ -73,4 +77,5 @@ else { let grab = null, pinch = 0; const el = renderer.domElement, fingers = new
     if (later.length && t - sized > later[0]) { later.shift(); draw() } // after a new size a graphics card prepares its programs again and may leave things out meanwhile
     if (dirty) { if (used !== sharp) fit(sharp); dirty = finest = false; draw(); if (drawn === t - d) watch(d); drawn = t } else if (!finest && t - moved > 200) { finest = true; again = 5; if (used !== resting()) fit(resting()) }
     else if (again && !dirty) { again--; draw() } }) } // a resting picture is drawn a few times: one single drawing may miss things on some graphics cards
+if (locked !== null) document.body.dataset.fixedExposure = String(renderer.toneMappingExposure)
 document.body.dataset.ready = `${renderer.info.render.triangles} triangles, ${renderer.info.render.calls} draws`

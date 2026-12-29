@@ -1,0 +1,39 @@
+{
+  "not_for": [
+    "Scenes that must show every surface clearly, where losing half the frame is a fault.",
+    "Product or measurement work that needs even, shadow-free coverage."
+  ],
+  "negative_signals": [
+    "even documentary lighting",
+    "product catalogue shot"
+  ],
+  "known_limits": [
+    "Every number in this profile was tuned for AgX tone mapping at exposure 0.85; under a different tone-mapping curve or exposure the intensities and fog density must be re-derived, not copied.",
+    "The 8:1 ratio was tuned against AgX at exposure 0.85; under ACESFilmic the same lights read a stop flatter and the ratio must be re-derived.",
+    "No renderer run for this record; values are authored starting points."
+  ],
+  "record_kind": "creative",
+  "principles": [
+    "One source means one shadow set. The moment a second light casts, the look collapses into ordinary dramatic lighting.",
+    "The ratio is the style. Below about 8:1 the image reads as moody; at 8:1 and above it reads as noir.",
+    "Black level is a decision, not an accident. Shadow cores held at a few percent above zero keep shape information and stop the image looking like a rendering error.",
+    "Hard light comes from a small source. Narrow the cone and reduce the penumbra rather than raising the intensity.",
+    "What is hidden carries the composition. Choose which third of the subject is lit before choosing where the light goes."
+  ],
+  "implementation": [
+    "Use one SpotLight at about 900 cd with decay 2, a 28 deg cone and penumbra 0.15, positioned high and to one side (62 deg elevation, 300 deg azimuth).",
+    "Allow only a HemisphereLight at 0.1 as fill; anything more collapses the ratio, and no rim light is used.",
+    "Keep a dark gradient background rather than flat black so the frame still has a horizon and the subject silhouette has something to sit against.",
+    "Use AgX tone mapping at exposure 0.85: its shadow handling keeps the cores separable at this ratio where a steeper curve would crush them.",
+    "Add grain at 0.08, higher than any other profile here, because a nearly black frame shows banding first and grain hides it.",
+    "Check the black level by sampling the darkest region; if it reads zero, raise the hemisphere fill by 0.02 at a time rather than raising exposure."
+  ],
+  "observable_checks": [
+    "Exactly one shadow set is visible in frame; every shadow traces back to the same source.",
+    "A sampled neutral card in the key reads at least eight times the value of the same card in the fill.",
+    "The darkest pixel in frame is above zero, confirming the black level rule.",
+    "A grayscale screenshot still reads as a composition, since colour is contributing almost nothing here."
+  ],
+  "sources": [],
+  "origin": "https://github.com/viettranx/3dviz-pro-max/blob/d077e0e68915c25be8e71d74684d3144fd1c2aca/skills/3dviz-pro-max/data/knowledge/lighting-profile/lighting-mood-noir-hard-key.json"
+}

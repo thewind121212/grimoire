@@ -1,0 +1,49 @@
+{
+  "applies_when": [
+    "Straps, bags, seats, wraps of tools and cameras."
+  ],
+  "not_for": [
+    "Human skin: use flemme."
+  ],
+  "principles": [
+    "Full grain keeps pores and small irregularities. A pressed, corrected grain is even. Decide which one the photo shows before drawing the pattern.",
+    "The gloss changes more than the colour: hands and seats polish, folds and dry places stay dull."
+  ],
+  "implementation": [
+    "Grain cells about 0.5 to 1.5 mm on small goods; if the bumps can be counted from 1 m they are too large. Stretch the cells along a bend, never the same field on every panel.",
+    "Start near linear 0.060 0.010 0.007 for dark leather, roughness 0.37 where polished to 0.6 where dry. Vary roughness by at least 0.12 over one piece. Let the gloss change slowly, over 5 cm and more: small islands of dull leather look like mould.",
+    "Rub the convex edges: mix towards a paler, slightly redder tone by no more than 0.45 and break it up with two noises of different size. An even pale outline looks like paint.",
+    "Give a strap its thickness (2 to 3 mm), a rounded or painted cut edge, and stitches as short raised threads set into the leather, 3 to 4 mm long, a little inside the edge.",
+    "Folds belong to the shape: near a ring, a rivet or a seat corner. A picture of folds on a flat piece gives itself away at a low angle.",
+    "Suede has no gloss: roughness near 1, a soft nap as on felt with sheen about a third of its colour, no pores. Imitation leather has an even pressed grain, hardly any change of colour, and cracks or peels at the folds."
+  ],
+  "observable_checks": [
+    "Close view at a low light: grain breaks up the highlight and does not repeat within 10 cm.",
+    "Colour off: the piece must still read as leather from gloss, edge and folds.",
+    "Baked version beside the source: grain size and pale edges are the same."
+  ],
+  "known_limits": [
+    "Sizes and colours are starting values from one camera study and the colour notes of this skill, not measurements of a hide."
+  ],
+  "sources": [
+    {
+      "id": "source.leather-full-grain",
+      "type": "reference-example",
+      "title": "Full grain leather",
+      "url": "https://www.leather-dictionary.com/index.php/Full_grain_leather",
+      "scope": "Natural grain with pores is kept on full grain leather."
+    },
+    {
+      "id": "source.leather-corrected",
+      "type": "reference-example",
+      "title": "Corrected grain",
+      "url": "https://www.leather-dictionary.com/index.php/Corrected_grain",
+      "scope": "Sanded or buffed surface, usually with a pressed grain."
+    },
+    {
+      "type": "author-guidance",
+      "scope": "Working advice of this skill. No product data."
+    }
+  ],
+  "origin": "tools/knowledge/local.json"
+}

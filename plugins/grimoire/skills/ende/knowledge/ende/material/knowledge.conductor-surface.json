@@ -1,0 +1,46 @@
+{
+  "known_limits": [
+    "This is appearance guidance, not electrical conductivity or a measured alloy model.",
+    "Authored reusable guidance; no runtime artifact or improvement has been observed for this record."
+  ],
+  "claims": [
+    {
+      "id": "claim.knowledge-conductor-surface",
+      "statement": "MeshStandardMaterial uses metalness 1 for metallic surfaces and recommends an environment map.",
+      "scope": "Metallic-roughness rendering workflow.",
+      "source_refs": [
+        {
+          "source_id": "source.three-standard-material",
+          "locator": "metalness; envMap"
+        }
+      ]
+    }
+  ],
+  "record_kind": "mixed",
+  "principles": [
+    "Separate bare metal, paint and corrosion patches according to the intended construction.",
+    "A polished hub and rough rim can express handling and machining; these are art choices until measured."
+  ],
+  "implementation": [
+    "Start bare metal regions at metalness 1 and place broad bright and dark reflection features around the object.",
+    "Hold geometry and exposure constant while selecting finish. Avoid adding emission to compensate for an unreadable reflection.",
+    "Keep wear at plausible contact or handled edges and inspect its scale at the intended camera distance."
+  ],
+  "observable_checks": [
+    "Rotate the object under the fixed rig: reflections reveal the hub and rim rather than flattening them into one gray disc.",
+    "Painted and bare regions remain distinguishable without depending solely on hue."
+  ],
+  "sources": [
+    {
+      "id": "source.three-standard-material",
+      "url": "https://threejs.org/docs/pages/MeshStandardMaterial.html",
+      "title": "Three.js MeshStandardMaterial",
+      "accessed_at": "2026-09-07",
+      "locator": "metalness, roughness, normalMap, map",
+      "scope": "Rendering controls only; no mechanical properties.",
+      "version": "Unversioned official web documentation read 2026-09-07; verify against installed package before implementation.",
+      "redistribution": "Link and independently authored guidance only; source text, images and code are not bundled. No redistribution permission asserted."
+    }
+  ],
+  "origin": "https://github.com/viettranx/3dviz-pro-max/blob/d077e0e68915c25be8e71d74684d3144fd1c2aca/skills/3dviz-pro-max/data/knowledge/material-profile/conductor-surface.json"
+}

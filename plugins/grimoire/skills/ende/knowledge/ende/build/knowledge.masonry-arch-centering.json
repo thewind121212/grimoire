@@ -1,0 +1,54 @@
+{
+  "known_limits": [
+    "English Heritage source is an Over Bridge construction account; block geometry and sequence here are authored alternatives.",
+    "No masonry capacity, compression-only equilibrium, mortar behavior, seismic resistance or safety follows from this visual archetype.",
+    "Authored modeling guidance and prospective checks; no runtime artifact has been executed for this record."
+  ],
+  "claims": [
+    {
+      "id": "claim.object-depth-masonry-arch-centering",
+      "statement": "English Heritage records curved timber centring supporting the wedge-shaped stones during construction of Over Bridge.",
+      "scope": "Specific Over Bridge historical construction method; not a general structural guarantee.",
+      "source_refs": [
+        {
+          "source_id": "source.object-depth-heritage-over-bridge",
+          "locator": "Description, paragraph beginning Construction of the bridge involved: curved timber centring held wedge-shaped arch stones."
+        }
+      ]
+    }
+  ],
+  "record_kind": "mixed",
+  "principles": [
+    "The documented Over Bridge construction used curved timber centring to hold its wedge-shaped stones during erection. This supplies a concrete assembly precedent, not a universal construction sequence or sizing rule.",
+    "Treat the opening profile, arch-ring thickness, depth and block joints as independent authored dimensions. A surface texture alone cannot expose how discrete units meet.",
+    "Keep temporary centering distinct from permanent piers/abutments and surrounding infill. Do not make one decorative crown block a universal explanation of structural safety.",
+    "If stability is explored, declare the contact/gravity model and support restraints explicitly. A visually assembled arch and an equilibrated arch are different outcomes."
+  ],
+  "implementation": [
+    "Choose an authored semicircular example with positive inner radius, larger outer radius and finite extrusion depth. Partition its angular extent into adjacent unit intervals and retain shared joint planes, allowing a deliberate mortar gap or contact representation.",
+    "Name arch ring, crown unit if present, springing interfaces, side supports, backing/infill and temporary centering. Give the intrados and end faces actual geometry so a view through the opening does not reveal an unintentional hollow shell.",
+    "Build centering beneath the intrados as a separate removable assembly with its own footings/support points. In an erection storyboard, keep it visible until the declared completion step; this animation remains explanatory unless mechanics are solved.",
+    "Store assembled transforms and explode offsets separately. Material variation can reveal stone units and mortar joints, but random stone rotations should not silently destroy intended joint contact.",
+    "For a declared rigid-block experiment, let gravity, unilateral contacts, friction assumptions and restrained supports own block motion. For a diagram, use explanatory arrows instead and do not label them calculated thrust or stress.",
+    "Inspect isolated units, the rear face and a transverse slice. Reset returns the same blocks and centering to saved states; removing a unit in a static illustration should not imply a computed collapse response."
+  ],
+  "observable_checks": [
+    "Rotate to the back and underside: units have finite depth, shared joint boundaries and a continuous declared arch-ring profile.",
+    "The centering lift/removal control affects the temporary assembly only; permanent supports do not disappear with it.",
+    "The assembled-state view shows both springing interfaces reaching their supports, without a hidden floating torus behind decorative blocks.",
+    "If stability output is enabled, changing restraints or removing a block triggers the stated solver or an explicit unsupported-state message, not a canned success badge."
+  ],
+  "sources": [
+    {
+      "id": "source.object-depth-heritage-over-bridge",
+      "url": "https://www.english-heritage.org.uk/visit/places/over-bridge/history/",
+      "title": "English Heritage: History of Over Bridge",
+      "locator": "Description, paragraph beginning Construction of the bridge involved: curved timber centring held wedge-shaped arch stones.",
+      "scope": "Documented stone-arch construction method at Over Bridge; no universal keystone rule, structural sizing or stability proof.",
+      "accessed_at": "2026-09-07",
+      "version": "Unversioned institutional web page read 2026-09-07.",
+      "redistribution": "Link and original paraphrase only; no source images, assets or extended text redistributed."
+    }
+  ],
+  "origin": "https://github.com/viettranx/3dviz-pro-max/blob/d077e0e68915c25be8e71d74684d3144fd1c2aca/skills/3dviz-pro-max/data/knowledge/object-archetype/masonry-arch-centering.json"
+}

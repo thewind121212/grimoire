@@ -1,0 +1,22 @@
+{
+  "known_limits": [
+    "No manufacturing tolerances, involute accuracy, torque transfer or collision dynamics are established.",
+    "Authored reusable guidance; no runtime artifact or improvement has been observed for this record."
+  ],
+  "record_kind": "creative",
+  "principles": [
+    "Distinguish the visible tooth envelope from the ideal pitch circle used by the kinematic model.",
+    "Show what rotates together and what holds the axes fixed; an ornamental wheel is not a complete mechanism."
+  ],
+  "implementation": [
+    "Separate bearing housing, shaft, hub and rim meshes. Align each rotating group to its shaft axis.",
+    "Derive center spacing from declared pitch radii and retain a pitch-circle inspection overlay.",
+    "If no validated tooth generator is available, use honest schematic teeth or plain pitch wheels and label the limitation."
+  ],
+  "observable_checks": [
+    "A slow full-cycle inspection shows fixed shaft centers and coherent wheel-to-shaft attachment.",
+    "The contact-region view either shows meshing teeth without visible interference or clearly identifies schematic geometry."
+  ],
+  "sources": [],
+  "origin": "https://github.com/viettranx/3dviz-pro-max/blob/d077e0e68915c25be8e71d74684d3144fd1c2aca/skills/3dviz-pro-max/data/knowledge/object-archetype/gear-mechanism.json"
+}

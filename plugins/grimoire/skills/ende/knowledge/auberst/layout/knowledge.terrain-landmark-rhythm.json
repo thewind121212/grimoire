@@ -1,0 +1,21 @@
+{
+  "known_limits": [
+    "Authored interaction/presentation guidance; no new scientific claim, accessibility certification or runtime verification is asserted."
+  ],
+  "record_kind": "creative",
+  "principles": [
+    "Let terrain, routes and building purpose influence placement; a grid remains valid when it suits the setting.",
+    "Height variation should contribute to navigation or emphasis rather than create arbitrary obstacles."
+  ],
+  "implementation": [
+    "Block out major landforms and connected routes before adding small props.",
+    "Give important buildings distinct silhouettes, approaches and support transitions.",
+    "Frame at least one view where route continuity and vertical relationships are visible together."
+  ],
+  "observable_checks": [
+    "An overview communicates how the major places connect.",
+    "A close inspection shows roads and foundations meeting the intended terrain or supports."
+  ],
+  "sources": [],
+  "origin": "https://github.com/viettranx/3dviz-pro-max/blob/d077e0e68915c25be8e71d74684d3144fd1c2aca/skills/3dviz-pro-max/data/knowledge/composition-profile/terrain-landmark-rhythm.json"
+}

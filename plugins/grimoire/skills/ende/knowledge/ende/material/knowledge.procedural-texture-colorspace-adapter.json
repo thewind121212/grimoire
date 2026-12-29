@@ -1,0 +1,89 @@
+{
+  "applies_when": [
+    "A texture is generated or updated at runtime from a canvas, DataTexture or similar source.",
+    "Colour maps and data maps share an authoring path and could be mis-tagged."
+  ],
+  "not_for": [
+    "Display calibration or ICC workflows beyond Three.js sRGB/Linear-sRGB roles.",
+    "Claims that a correct colour space validates a physical BRDF."
+  ],
+  "negative_signals": [
+    "Using roughness pixels as friction.",
+    "Leaving colourSpace at the default NoColorSpace on a PNG-like colour canvas."
+  ],
+  "known_limits": [
+    "Three.js documents sRGB and Linear-sRGB roles for typical web output; wider display gamuts are noted as not the web default.",
+    "Authored reusable guidance; no runtime artifact has been observed for this record."
+  ],
+  "claims": [
+    {
+      "id": "claim.knowledge-procedural-texture-colorspace-adapter",
+      "statement": "Colour PNG or JPEG textures must be annotated SRGBColorSpace while non-colour textures such as roughness or normal maps use NoColorSpace; Texture.needsUpdate triggers a GPU upload; CanvasTexture sets needsUpdate true at construction because a canvas can be used for rendering immediately.",
+      "scope": "Three.js colour-management roles and texture upload flags; not a measured BRDF or friction model.",
+      "source_refs": [
+        {
+          "source_id": "source.shared-depth-three-color-management",
+          "locator": "Input color space: colour textures SRGBColorSpace, non-colour textures NoColorSpace"
+        },
+        {
+          "source_id": "source.knowledge-depth-three-texture",
+          "locator": "colorSpace default NoColorSpace; needsUpdate GPU upload; dimensions/format/type cannot change after first use"
+        },
+        {
+          "source_id": "source.knowledge-depth-three-canvas-texture",
+          "locator": "CanvasTexture sets Texture.needsUpdate true immediately"
+        }
+      ]
+    }
+  ],
+  "record_kind": "mixed",
+  "principles": [
+    "The working colour space is Linear-sRGB. Tag colour textures according to their actual encoding: SRGBColorSpace for sRGB colour pixels and LinearSRGBColorSpace for linear colour pixels. Non-colour normal or roughness data generally use NoColorSpace. CanvasTexture or DataTexture storage does not determine which meaning the pixels have.",
+    "needsUpdate is the upload contract. CanvasTexture sets it true once at construction; later canvas drawing still needs a fresh flag.",
+    "A procedural map is appearance or data. It does not become density, friction or temperature unless a separate model reads it as such and says so."
+  ],
+  "implementation": [
+    "Create CanvasTexture or DataTexture, set colorSpace from the pixel encoding and role before first use, and keep colour and non-colour sources distinct.",
+    "After drawing, set texture.needsUpdate = true. Do not change width, height, format or type in place; dispose and recreate instead.",
+    "Record renderer outputColorSpace with the test. Dispose textures when replacing a surface.",
+    "Never copy a colour canvas into a roughness slot without retagging NoColorSpace."
+  ],
+  "observable_checks": [
+    "A mid-grey sRGB colour canvas and the same bytes tagged NoColorSpace do not match under the same lighting.",
+    "Redrawing the canvas without needsUpdate leaves the previous GPU image; setting the flag shows the new drawing.",
+    "Changing a roughness canvas does not alter collider friction or mass."
+  ],
+  "sources": [
+    {
+      "id": "source.knowledge-depth-three-canvas-texture",
+      "url": "https://threejs.org/docs/pages/CanvasTexture.html",
+      "title": "Three.js documentation: CanvasTexture",
+      "accessed_at": "2026-09-07",
+      "locator": "CanvasTexture sets Texture.needsUpdate true immediately",
+      "scope": "Canvas-backed texture construction flag.",
+      "version": "Official primary passage independently accessed 2026-09-07; source version is the cited live document.",
+      "redistribution": "Link and independently authored summary only. No source text, images or meshes bundled; no asset redistribution rights asserted."
+    },
+    {
+      "id": "source.knowledge-depth-three-texture",
+      "url": "https://threejs.org/docs/pages/Texture.html",
+      "title": "Three.js documentation: Texture",
+      "accessed_at": "2026-09-07",
+      "locator": "colorSpace default NoColorSpace; needsUpdate GPU upload; dimensions/format/type cannot change after first use",
+      "scope": "Texture upload and colour-space annotation; not a BRDF derivation.",
+      "version": "Official primary passage independently accessed 2026-09-07; source version is the cited live document.",
+      "redistribution": "Link and independently authored summary only. No source text, images or meshes bundled; no asset redistribution rights asserted."
+    },
+    {
+      "id": "source.shared-depth-three-color-management",
+      "url": "https://threejs.org/manual/en/color-management.html",
+      "title": "Three.js manual: Color Management",
+      "accessed_at": "2026-09-07",
+      "locator": "working color space; output color space; Roles of color spaces > Input color space; Color textures (sRGB for PNG or JPEG, Linear-sRGB for formats such as OpenEXR); Non-color textures",
+      "scope": "Documented working/output colour-space model of one library, including that colour textures are annotated by their actual source encoding rather than always as sRGB. Not a colour-science derivation or display calibration.",
+      "version": "Unversioned official web documentation read 2026-09-07; verify against the installed package version before implementation.",
+      "redistribution": "Linked, not copied. Summaries are independently written."
+    }
+  ],
+  "origin": "https://github.com/viettranx/3dviz-pro-max/blob/d077e0e68915c25be8e71d74684d3144fd1c2aca/skills/3dviz-pro-max/data/knowledge/tool-adapter/procedural-texture-colorspace-adapter.json"
+}

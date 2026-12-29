@@ -1,0 +1,140 @@
+{
+  "not_for": [
+    "Order-independent transparency guarantees.",
+    "Optical simulation of dispersion, polarization or measured absorption."
+  ],
+  "negative_signals": [
+    "one transparency mode for every surface",
+    "assume triangle sorting is perfect",
+    "use opacity to represent solid refractive glass without review"
+  ],
+  "known_limits": [
+    "Three.js transparency is view/order dependent and target-GPU behavior must be inspected; no mode promises perfect arbitrary overlap.",
+    "Transmission support and glTF extensions depend on exporter, loader, material class and renderer version.",
+    "Authored reusable guidance; no transparency or transmission artifact was rendered for this record."
+  ],
+  "claims": [
+    {
+      "id": "claim.blender-three-gltf-alpha-modes",
+      "statement": "glTF 2.0 defines OPAQUE as ignoring alpha, MASK as fully opaque or transparent according to alphaCutoff, and BLEND as compositing with the background; its examples associate MASK with leaf or fence coverage and BLEND with materials such as gauze or fur.",
+      "scope": "glTF 2.0 core alpha coverage semantics; implementation-specific edge techniques and sorting remain outside the format guarantee.",
+      "source_refs": [
+        {
+          "source_id": "source.shared-depth-gltf-spec",
+          "locator": "Materials > Alpha Coverage"
+        }
+      ]
+    },
+    {
+      "id": "claim.blender-three-transmission-and-sorting",
+      "statement": "The ratified KHR_materials_transmission extension distinguishes thin-surface optical transmission from alpha coverage, keeps alphaMode OPAQUE when coverage is not used, retains specular reflection, and does not require a particular real-time ordering technique; Blender documents the corresponding export distinction, while Three.js documents alphaTest and alphaHash alternatives and the sorting limits of blended triangles.",
+      "scope": "Ratified glTF thin-surface transmission semantics plus current Blender and Three.js guidance; thick volume, exact refraction and renderer-layer support require separate version-specific testing.",
+      "source_refs": [
+        {
+          "source_id": "source.blender-three-khr-transmission",
+          "locator": "Limitations of Alpha as Coverage; Blend Mode; Implementation Notes"
+        },
+        {
+          "source_id": "source.modeling-blender-gltf-export",
+          "locator": "Transmission"
+        },
+        {
+          "source_id": "source.three-material-clipping",
+          "locator": "alphaHash; alphaTest; depthWrite; transparent"
+        },
+        {
+          "source_id": "source.blender-three-transparency",
+          "locator": "Depth-buffer and triangle-order discussion; alphaTest comparison; final trade-off guidance"
+        },
+        {
+          "source_id": "source.three-physical-material",
+          "locator": "transmission; thickness; attenuationDistance; ior"
+        }
+      ]
+    }
+  ],
+  "record_kind": "mixed",
+  "principles": [
+    "OPAQUE ignores coverage alpha; MASK makes a binary coverage decision at a cutoff; BLEND composites partial coverage. Choose by represented geometry before tuning edge softness.",
+    "Use transmission for a present solid surface that passes light and retains specular reflection, such as glass. Use alpha coverage for geometry that is missing or partially covers the pixel, such as foliage cards or gauze.",
+    "Blended transparency inherits depth and ordering limits. Splitting independently ordered layers, simplifying overlap or choosing MASK can be more reliable than disabling depth behavior globally.",
+    "Alpha hashing is a Three.js alternative with noise/grain and temporal-antialiasing implications, not a glTF alpha mode and not a universally equivalent substitute.",
+    "Separate transparent functional layers where possible: glass shell, decal, liquid and UI overlay should not share one material merely because all use alpha."
+  ],
+  "implementation": [
+    "Classify each Blender material as opaque coverage, binary cutout, blended partial coverage or transmissive solid. Connect alpha/transmission through exporter-recognized Principled arrangements and record any glTF extension.",
+    "For foliage, grilles and similar cutouts, begin with MASK/alphaTest and inspect edge aliasing at intended distances. Keep enough geometry separation to avoid coplanar depth conflicts.",
+    "For blended cloth, smoke-like cards or layered diagrams, minimize intersecting transparent geometry, split layers that need object-level sorting and set an explicit render order only when the view/state contract makes it stable.",
+    "For glass-like solids, use the supported transmission material path, give the mesh intentional thickness or a declared thin-wall approximation, and preserve environment/direct-light reflections. Keep decals as separate coverage geometry or a composed texture.",
+    "Record Three.js revision, renderer/backend, material class, alpha/depth settings and glTF extensions. Inspect front/back faces and overlapping objects from the full camera range."
+  ],
+  "observable_checks": [
+    "A cutout card shows stable holes with no unintended translucent fringe at the approved camera distances.",
+    "Two blended layers are inspected while orbiting and while their relative depth changes; any failure angle is recorded rather than hidden in one screenshot.",
+    "The transmissive solid retains a specular highlight and a readable boundary against the background, while an intentionally missing-coverage region does not behave like glass.",
+    "Reset restores material mode, cutoff, opacity, depth settings and layer order after any comparison control changes them."
+  ],
+  "sources": [
+    {
+      "id": "source.blender-three-khr-transmission",
+      "url": "https://github.com/KhronosGroup/glTF/blob/main/extensions/2.0/Khronos/KHR_materials_transmission/README.md",
+      "title": "Khronos glTF Extension: KHR_materials_transmission",
+      "accessed_at": "2026-09-08",
+      "locator": "Status; Limitations of Alpha as Coverage; Properties; Blend Mode; Implementation Notes",
+      "scope": "Ratified thin-surface transmission extension semantics and stated real-time rendering limitations; volumetric thickness belongs to KHR_materials_volume.",
+      "version": "main branch document accessed 2026-09-08; status Complete, Ratified",
+      "redistribution": "Link and paraphrased claims only; no specification content redistributed."
+    },
+    {
+      "id": "source.blender-three-transparency",
+      "url": "https://threejs.org/manual/en/transparency.html",
+      "title": "Three.js Manual: Transparency",
+      "accessed_at": "2026-09-08",
+      "locator": "Depth-buffer and triangle-order discussion; alphaTest comparison; final trade-off guidance",
+      "scope": "Three.js transparency sorting limitations and practical alpha-test alternative; illustrative guidance rather than a complete order-independent transparency algorithm.",
+      "version": "live documentation accessed 2026-09-08",
+      "redistribution": "Link and paraphrased claims only; no documentation content redistributed."
+    },
+    {
+      "id": "source.modeling-blender-gltf-export",
+      "url": "https://docs.blender.org/manual/en/4.5/addons/import_export/scene_gltf2.html",
+      "title": "Blender 4.5 Manual — glTF 2.0 Exporter",
+      "accessed_at": "2026-09-08",
+      "locator": "Meshes; GPU Instances; Include > Data > Scene Graph; Data > Mesh; Data > Shape Keys; Data > Armature; Data > Skinning; Animation",
+      "scope": "Blender glTF exporter behavior for evaluated meshes, triangulation and vertex splits, instancing, coordinate conversion, shape keys, armatures, skinning, and animation sampling.",
+      "version": "Blender 4.5 LTS Manual, live HTML read 2026-09-08.",
+      "redistribution": "Link and independently authored summary only; source text and images are not bundled."
+    },
+    {
+      "id": "source.shared-depth-gltf-spec",
+      "url": "https://raw.githubusercontent.com/KhronosGroup/glTF/main/specification/2.0/Specification.adoc",
+      "title": "Khronos glTF 2.0 Specification (AsciiDoc source)",
+      "accessed_at": "2026-09-07",
+      "locator": "Coordinate System and Units; Geometry > Meshes; Geometry > Skins > Skinned Mesh Attributes; Materials > Metallic-Roughness Material; Materials > Double Sided; Materials > Point and Line Materials; Animations",
+      "scope": "Normative asset semantics for axes, units, mesh primitives, linear blend skinning and the metallic-roughness material model, together with the runtime interpretation the specification does prescribe for them, such as back-face culling and reversed back-face normals for double-sided materials. It does not guarantee image quality or physical accuracy, and it defines no application behavior beyond those requirements.",
+      "version": "main-branch AsciiDoc source of the glTF 2.0 Specification, retrieved 2026-09-07. The registry HTML mirror at registry.khronos.org returned HTTP 403 to this session's fetch tool, so the Khronos-published source file was read instead.",
+      "redistribution": "Specification text is published by Khronos under CC-BY 4.0; only independently written summaries are stored here, no specification text is bundled."
+    },
+    {
+      "id": "source.three-material-clipping",
+      "url": "https://threejs.org/docs/pages/Material.html",
+      "title": "Three.js Material",
+      "accessed_at": "2026-09-07",
+      "locator": "clippingPlanes, clipShadows",
+      "scope": "WebGL local clipping configuration; not solid reconstruction.",
+      "version": "Unversioned official web documentation read 2026-09-07; verify against installed package before implementation.",
+      "redistribution": "Link and independently authored guidance only; source text, images and code are not bundled. No redistribution permission asserted."
+    },
+    {
+      "id": "source.three-physical-material",
+      "url": "https://threejs.org/docs/pages/MeshPhysicalMaterial.html",
+      "title": "Three.js MeshPhysicalMaterial",
+      "accessed_at": "2026-09-07",
+      "locator": "transmission, thickness, attenuationDistance, ior",
+      "scope": "Approximate optical shading and documented parameter spaces.",
+      "version": "Unversioned official web documentation read 2026-09-07; verify against installed package before implementation.",
+      "redistribution": "Link and independently authored guidance only; source text, images and code are not bundled. No redistribution permission asserted."
+    }
+  ],
+  "origin": "https://github.com/viettranx/3dviz-pro-max/blob/d077e0e68915c25be8e71d74684d3144fd1c2aca/skills/3dviz-pro-max/data/knowledge/material-profile/blender-three-transparency-boundaries.json"
+}

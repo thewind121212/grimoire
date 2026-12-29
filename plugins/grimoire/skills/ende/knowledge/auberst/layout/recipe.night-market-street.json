@@ -1,0 +1,44 @@
+{
+  "not_for": [
+    "Not a crowd dynamics or evacuation simulation.",
+    "Not a real place: signage, goods and architecture are invented."
+  ],
+  "negative_signals": [
+    "Not a crowd dynamics or evacuation simulation.",
+    "Not a real place: signage, goods and architecture are invented."
+  ],
+  "known_limits": [
+    "Signage and goods are invented: avoid reproducing real brands and trademarks. Ordinary writing systems and languages are welcome, and a legible invented business name is usually the better choice than illegible decoration.",
+    "Crowd behaviour is authored steering, not a validated pedestrian model.",
+    "Authored guidance only: no scene runtime, rendering or numerical calibration has been run for this recipe."
+  ],
+  "record_kind": "creative",
+  "example": [
+    {
+      "family": "Stall modules",
+      "structure": "Frame, counter, canopy and storage as separate parts with visible joints, plus goods arranged as stacks rather than as a texture.",
+      "material": "Worn timber and painted metal families with fabric awnings; keep material variation between stalls so repetition is not read as cloning.",
+      "articulation": "Awnings and hanging goods sway on a shared wind parameter with per-object phase."
+    },
+    {
+      "family": "Practical lights",
+      "structure": "Bulb, shade and cable modelled explicitly, with cables sagging between anchor points.",
+      "material": "Warm emissive bulbs with a distinct cooler signage family, so the two light types stay separable.",
+      "articulation": "Lamps swing gently and their light follows the fixture transform."
+    },
+    {
+      "family": "Crowd lanes",
+      "structure": "Simple pedestrians with readable silhouettes, carrying bags or food so their purpose is legible.",
+      "material": "Desaturated clothing palette with a few accent characters so the crowd supports rather than competes with the stalls.",
+      "articulation": "Feet are planted from travelled distance; heading follows resolved velocity."
+    }
+  ],
+  "observable_checks": [
+    "Every local artificial light reads as belonging to a visible fixture. Sky and moon ambience and a declared editorial fill remain legitimate art choices; what the rule forbids is an invisible lamp standing in for a stall fixture.",
+    "Pedestrians stay inside lane bounds and maintain a minimum spacing rather than overlapping.",
+    "A closed stall goes dark, which is this scene authored trading rule rather than a universal property of markets, and its queue follows the declared dispersal or reroute behaviour instead of standing at an unlit counter.",
+    "Lane capacity is checked at spawn and at junctions: agents queue or reroute when a lane is full instead of overlapping, and movement is swept so a crowded junction never resolves by interpenetration."
+  ],
+  "sources": [],
+  "origin": "https://github.com/viettranx/3dviz-pro-max/blob/d077e0e68915c25be8e71d74684d3144fd1c2aca/skills/3dviz-pro-max/data/recipes/night-market-street.json"
+}

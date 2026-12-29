@@ -1,0 +1,117 @@
+{
+  "applies_when": [
+    "A global environment looks stuck or spatially wrong inside rooms or vehicles.",
+    "Blender EEVEE probes inspire a Three.js runtime solution."
+  ],
+  "not_for": [
+    "Screen-space or ray-traced reflection implementation.",
+    "Global IBL and direct-shadow ownership already covered by the related record."
+  ],
+  "negative_signals": [
+    "Calling LightProbe a local specular reflection cubemap.",
+    "Assuming Blender probe influence/parallax objects export into a core Three.js scene."
+  ],
+  "known_limits": [
+    "Cubemap capture is exact only at its capture position; parallax and occlusion errors remain.",
+    "Current LightProbeGrid documentation is WebGLRenderer-only and describes diffuse irradiance, not specular reflection.",
+    "No probe bake, cube capture, renderer capability or visual comparison was run."
+  ],
+  "claims": [
+    {
+      "id": "claim.lighting-blender-local-probe",
+      "statement": "Blender EEVEE Sphere probes record incoming light at one location, have local sphere/box influence, and can use a separately fitted custom parallax volume.",
+      "scope": "Current Blender EEVEE authoring reference; no interchange claim.",
+      "source_refs": [
+        {
+          "source_id": "source.lighting-blender-probe-sphere",
+          "locator": "Overview; Influence volume; Custom Parallax"
+        }
+      ]
+    },
+    {
+      "id": "claim.lighting-three-cube-capture",
+      "statement": "Three.js CubeCamera captures surroundings from one 3D position into a cube render target usable as an environment map; its example hides the receiving object during update.",
+      "scope": "Current local cubemap mechanism, without volume blending or box projection guarantee.",
+      "source_refs": [
+        {
+          "source_id": "source.lighting-three-cube-camera",
+          "locator": "Class description, code example and update(renderer, scene)"
+        }
+      ]
+    },
+    {
+      "id": "claim.lighting-three-diffuse-probes",
+      "statement": "Three.js LightProbe stores spherical-harmonic irradiance for diffuse approximation and does not emit; the current LightProbeGrid addon provides position-dependent diffuse GI and is documented as WebGLRenderer-only.",
+      "scope": "Current Three.js diffuse probe APIs, distinct from local specular cubemaps.",
+      "source_refs": [
+        {
+          "source_id": "source.lighting-three-light-probe",
+          "locator": "Class description and irradiance property"
+        },
+        {
+          "source_id": "source.lighting-three-light-probe-grid",
+          "locator": "Description, addon import and backend note"
+        }
+      ]
+    }
+  ],
+  "record_kind": "mixed",
+  "principles": [
+    "A global environment is a broad directional approximation. Local specular capture requires a declared capture position, influence/blend rule and update policy; a diffuse LightProbe is a different representation.",
+    "Blender EEVEE Sphere probes have local influence and optional parallax volumes, but those authoring constructs are references unless an explicit adapter recreates them at runtime.",
+    "Box projection is capability gated. Do not claim it as an automatic core Three.js feature; record renderer backend, Three.js revision and the exact supported implementation or diagnose absence. No probe automatically supplies complete dynamic GI."
+  ],
+  "implementation": [
+    "In Blender, author probe-reference bounds around coherent spaces and capture neutral/chrome references; record which geometry and emitter state the probe saw.",
+    "In Three.js, choose global envMap, a positioned CubeCamera capture, diffuse LightProbe, or supported LightProbeGrid deliberately. Exclude the receiving hero from its own cubemap capture and update only on declared invalidation.",
+    "Visualize capture points and zone bounds; compare a chrome sphere and diffuse card at center, boundary and outside each zone."
+  ],
+  "observable_checks": [
+    "A translated chrome reference changes consistently between zones rather than reflecting one global position everywhere.",
+    "Diffuse LightProbe changes the diffuse card but is not presented as a specular cubemap; CubeCamera changes reflections at its capture point.",
+    "Unsupported box projection produces an explicit capability result. No capture recursively contains its receiving object, and static update policy shows stale state when deliberately invalidated."
+  ],
+  "sources": [
+    {
+      "id": "source.lighting-blender-probe-sphere",
+      "url": "https://docs.blender.org/manual/en/latest/render/eevee/light_probes/sphere.html",
+      "title": "Blender Manual — EEVEE Light Probe Sphere",
+      "accessed_at": "2026-09-08",
+      "locator": "Overview; Influence volume; Capture; Custom Parallax",
+      "scope": "Blender EEVEE local reflection capture, influence and parallax authoring; these probe objects are not asserted to transfer to Three.js.",
+      "version": "Live Blender 5.2 LTS English manual page actually read 2026-09-08; target-version behavior must be checked.",
+      "redistribution": "Link and independently authored paraphrase only."
+    },
+    {
+      "id": "source.lighting-three-cube-camera",
+      "url": "https://threejs.org/docs/pages/CubeCamera.html",
+      "title": "Three.js Docs — CubeCamera",
+      "accessed_at": "2026-09-08",
+      "locator": "Class description, example capture sequence and update(renderer, scene)",
+      "scope": "Positioned cubemap capture for realtime reflections; no volume blending, box projection or GI guarantee.",
+      "version": "Unversioned live Three.js documentation actually read 2026-09-08; verify installed revision/backend.",
+      "redistribution": "Link and independently authored paraphrase only."
+    },
+    {
+      "id": "source.lighting-three-light-probe",
+      "url": "https://threejs.org/docs/pages/LightProbe.html",
+      "title": "Three.js Docs — LightProbe",
+      "accessed_at": "2026-09-08",
+      "locator": "Class description and spherical-harmonic irradiance property",
+      "scope": "Diffuse irradiance approximation that does not emit; it is distinct from a local specular cubemap capture.",
+      "version": "Unversioned live Three.js documentation actually read 2026-09-08; verify installed revision.",
+      "redistribution": "Link and independently authored paraphrase only."
+    },
+    {
+      "id": "source.lighting-three-light-probe-grid",
+      "url": "https://threejs.org/docs/pages/LightProbeGrid.html",
+      "title": "Three.js Docs — LightProbeGrid",
+      "accessed_at": "2026-09-08",
+      "locator": "Class description, addon import and WebGLRenderer-only note",
+      "scope": "Current position-dependent diffuse irradiance-grid addon and backend limitation; no specular reflection or portable glTF representation.",
+      "version": "Unversioned live Three.js documentation actually read 2026-09-08; current page says WebGLRenderer only.",
+      "redistribution": "Link and independently authored paraphrase only."
+    }
+  ],
+  "origin": "https://github.com/viettranx/3dviz-pro-max/blob/d077e0e68915c25be8e71d74684d3144fd1c2aca/skills/3dviz-pro-max/data/knowledge/lighting-profile/local-reflection-probe-scope.json"
+}

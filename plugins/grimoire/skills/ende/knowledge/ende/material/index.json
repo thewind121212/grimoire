@@ -1,0 +1,832 @@
+{
+  "knowledge.material-wood-cut-grain": {
+    "revision": 1,
+    "kind": "material-profile",
+    "title": "Timber grain across long faces and cut ends",
+    "phrases": [
+      "wood",
+      "gỗ",
+      "timber",
+      "oak",
+      "acacia",
+      "vân gỗ",
+      "gỗ sồi",
+      "gỗ óc chó",
+      "thớ gỗ",
+      "đầu gỗ"
+    ],
+    "summary": "Keep grain tied to the timber member and distinguish a crosscut end from a longitudinal face.",
+    "terms": [
+      "wood end grain",
+      "timber cut-face orientation",
+      "wood",
+      "end grain",
+      "long grain",
+      "timber",
+      "radial cut",
+      "tangential cut",
+      "UV orientation"
+    ]
+  },
+  "knowledge.material-woven-cloth-direction": {
+    "revision": 1,
+    "kind": "material-profile",
+    "title": "Woven cloth with yarn direction and scale",
+    "phrases": [
+      "woven cloth",
+      "fabric",
+      "linen",
+      "vải",
+      "sợi vải",
+      "vải dệt",
+      "vải lanh",
+      "upholstery",
+      "vải bọc",
+      "khăn vải"
+    ],
+    "summary": "Connect weave orientation and yarn scale to cloth panels while keeping surface appearance distinct from drape mechanics.",
+    "terms": [
+      "cloth weave appearance",
+      "woven textile reflectance",
+      "cloth",
+      "woven fabric",
+      "warp",
+      "weft",
+      "yarn",
+      "weave",
+      "sheen"
+    ]
+  },
+  "knowledge.material-ceramic-body-glaze": {
+    "revision": 1,
+    "kind": "material-profile",
+    "title": "Ceramic body, glaze and decoration",
+    "phrases": [
+      "porcelain",
+      "ceramic",
+      "glazed pottery",
+      "gốm",
+      "sứ",
+      "men gốm"
+    ],
+    "summary": "Give a ceramic vessel readable wall thickness, body/glaze boundaries and decoration depth before adding glossy highlights.",
+    "terms": [
+      "glazed ceramic surface",
+      "ceramic glaze boundary",
+      "ceramic",
+      "glaze",
+      "underglaze",
+      "clay body",
+      "unglazed foot",
+      "vessel rim"
+    ]
+  },
+  "knowledge.material-oxidized-metal-layers": {
+    "revision": 1,
+    "kind": "material-profile",
+    "title": "Exposed metal and weathered surface layers",
+    "phrases": [
+      "oxidized metal",
+      "patina",
+      "rỉ sét",
+      "gỉ sét",
+      "đồng oxy hóa"
+    ],
+    "summary": "Distinguish exposed substrate, adherent weathering and raised flakes without treating every patch as the same metal finish.",
+    "terms": [
+      "oxidized metal finish",
+      "patina and bare metal layers",
+      "oxidized metal",
+      "patina",
+      "corrosion layer",
+      "bare metal",
+      "coating mask",
+      "flaking"
+    ]
+  },
+  "knowledge.material-porous-weathered-stone": {
+    "revision": 1,
+    "kind": "material-profile",
+    "title": "Stone pores, grain and weathered edges",
+    "phrases": [
+      "weathered stone",
+      "porous stone",
+      "đá phong hóa",
+      "đá xốp",
+      "stone",
+      "granite",
+      "rough stone",
+      "paving stone",
+      "đá granite",
+      "đá tự nhiên",
+      "đá lát",
+      "mặt đá",
+      "đá bồn cây"
+    ],
+    "summary": "Separate mineral-scale texture, visible pits, erosion and deposits so stone detail explains scale and exposure.",
+    "terms": [
+      "porous stone appearance",
+      "weathered masonry surface",
+      "stone",
+      "porosity",
+      "weathering",
+      "pitting",
+      "mineral grain",
+      "erosion"
+    ]
+  },
+  "knowledge.material-corrugated-board-edge": {
+    "revision": 1,
+    "kind": "material-profile",
+    "title": "Corrugated board liners, flute direction and cut edges",
+    "phrases": [
+      "corrugated cardboard",
+      "bìa carton",
+      "bìa sóng"
+    ],
+    "summary": "Make a corrugated panel read as liners around a fluted medium, especially where edges, folds and torn surfaces expose its construction.",
+    "terms": [
+      "corrugated cardboard",
+      "fluted board edge",
+      "paper liners",
+      "cardboard thickness",
+      "box crease"
+    ]
+  },
+  "knowledge.material-fdm-layer-seam": {
+    "revision": 1,
+    "kind": "material-profile",
+    "title": "FDM print layers and perimeter-start seams",
+    "phrases": [
+      "fdm print",
+      "đường lớp in 3d"
+    ],
+    "summary": "Separate layer stepping and perimeter-start marks from paint or random damage when depicting an extrusion-printed part.",
+    "terms": [
+      "FDM surface layers",
+      "FFF print seam",
+      "perimeter start",
+      "printed plastic texture",
+      "build direction",
+      "layer lines"
+    ]
+  },
+  "knowledge.material-composite-reinforcement-surface": {
+    "revision": 1,
+    "kind": "material-profile",
+    "title": "Composite reinforcement direction and laminate edge",
+    "phrases": [
+      "carbon fiber",
+      "fiberglass",
+      "sợi carbon",
+      "sợi thủy tinh"
+    ],
+    "summary": "Keep a composite surface pattern consistent with its declared reinforcement and show a separate authored laminate edge where layers are exposed.",
+    "terms": [
+      "carbon composite surface",
+      "unidirectional reinforcement",
+      "woven carbon fabric",
+      "laminate edge",
+      "fiber direction",
+      "resin coated weave"
+    ]
+  },
+  "knowledge.material-water-surface-cues": {
+    "revision": 1,
+    "kind": "material-profile",
+    "title": "Stylized water surface with independent flow cues",
+    "phrases": [
+      "water surface",
+      "liquid surface",
+      "mặt nước",
+      "bề mặt chất lỏng"
+    ],
+    "summary": "Establish water coverage and its light response independently of the animated marks used to suggest current.",
+    "terms": [
+      "persistent pond surface",
+      "water material and flow overlays",
+      "water",
+      "pond",
+      "stream",
+      "shoreline",
+      "surface coverage",
+      "flow cues",
+      "reflections"
+    ]
+  },
+  "knowledge.material-ice-snow-structure": {
+    "revision": 1,
+    "kind": "material-profile",
+    "title": "Solid ice and granular snow appearance",
+    "phrases": [
+      "ice cube",
+      "frozen ice",
+      "viên đá lạnh",
+      "đá viên"
+    ],
+    "summary": "Distinguish a continuous ice body from a snow covering through structure, boundaries and light response rather than one shared blue-white shader.",
+    "terms": [
+      "ice versus snow material",
+      "snow grain and ice volume",
+      "ice",
+      "snow",
+      "snow grains",
+      "scattering",
+      "frost",
+      "clear ice",
+      "snow covering"
+    ]
+  },
+  "knowledge.conductor-surface": {
+    "revision": 1,
+    "kind": "material-profile",
+    "title": "Conductor surface with intentional finish",
+    "phrases": [
+      "metal",
+      "stainless steel",
+      "polished brass",
+      "aluminum",
+      "aluminium",
+      "inox",
+      "nhôm",
+      "đồng thau",
+      "kim loại",
+      "thép",
+      "spun steel",
+      "turned metal",
+      "brushed metal",
+      "vân tiện",
+      "vân xước kim loại",
+      "chrome",
+      "brass",
+      "copper",
+      "steel",
+      "iron",
+      "sắt",
+      "mạ crom"
+    ],
+    "summary": "Make metal parts readable using finish zones and a reflected environment instead of a flat gray color.",
+    "terms": [
+      "conductor surface",
+      "conductor",
+      "surface"
+    ]
+  },
+  "knowledge.dielectric-surface": {
+    "revision": 1,
+    "kind": "material-profile",
+    "title": "Dielectric surface: wood, stone and painted parts",
+    "phrases": [
+      "dielectric",
+      "plastic",
+      "polymer",
+      "nhựa",
+      "phi kim",
+      "painted enamel",
+      "sơn men",
+      "concrete",
+      "cement",
+      "plaster",
+      "painted wall",
+      "bê tông",
+      "xi măng",
+      "thạch cao",
+      "tường sơn",
+      "vữa"
+    ],
+    "summary": "Author nonmetal surfaces through finish, grain direction and controlled highlight comparisons.",
+    "terms": [
+      "dielectric surface",
+      "dielectric",
+      "surface"
+    ]
+  },
+  "knowledge.transmissive-medium": {
+    "revision": 1,
+    "kind": "material-profile",
+    "title": "Transmissive pane or vessel",
+    "phrases": [
+      "glass",
+      "glassware",
+      "thủy tinh",
+      "kính trong",
+      "kính màu",
+      "kính bảo vệ",
+      "kính mặt số",
+      "cover glass",
+      "ly thủy tinh",
+      "cốc thủy tinh",
+      "chai thủy tinh"
+    ],
+    "summary": "Model transparent parts with inspectable boundaries and optical thickness assumptions.",
+    "terms": [
+      "transmissive medium",
+      "transmissive",
+      "medium"
+    ]
+  },
+  "knowledge.height-detail-representation-boundary": {
+    "revision": 1,
+    "kind": "material-profile",
+    "title": "Height detail representation boundary",
+    "phrases": [
+      "displacement map",
+      "bump map",
+      "height map",
+      "độ nổi bề mặt"
+    ],
+    "summary": "Assign height detail to baked shading, exported geometry, material displacement or renderer-specific parallax according to silhouette and interaction needs.",
+    "terms": [
+      "bump displacement parallax decision",
+      "Blender height to Three.js",
+      "Displace modifier",
+      "bumpMap",
+      "displacementMap",
+      "parallax mapping",
+      "vertex density",
+      "CPU BufferGeometry",
+      "collider boundary",
+      "height-map",
+      "displacement",
+      "bump",
+      "parallax"
+    ]
+  },
+  "knowledge.layered-decal-surface-handoff": {
+    "revision": 1,
+    "kind": "material-profile",
+    "title": "Layered decal surface handoff",
+    "phrases": [
+      "decal",
+      "printed label",
+      "nhãn in",
+      "tem dán",
+      "vạch chia",
+      "printed graduations"
+    ],
+    "summary": "Choose whether a localized mark is baked into portable texture roles, projected as runtime geometry, or reconstructed in a declared runtime shader.",
+    "terms": [
+      "decal bake versus runtime projection",
+      "layered normal roughness decal",
+      "UV Project modifier",
+      "DecalGeometry",
+      "receiver mesh",
+      "roughness overlay",
+      "normal overlay",
+      "z-fighting",
+      "grazing angle",
+      "decal",
+      "uv-projection",
+      "bake",
+      "runtime-mesh"
+    ]
+  },
+  "knowledge.blender-three-metalrough-orm-translation": {
+    "revision": 1,
+    "kind": "material-profile",
+    "title": "Metal-rough material and ORM channel translation",
+    "phrases": [
+      "orm map",
+      "packed roughness",
+      "đóng gói orm"
+    ],
+    "summary": "Translate the portable subset of Blender Principled materials into glTF metallic-roughness and Three.js PBR inputs without swapping packed channels or carrying unsupported shader layers by assumption.",
+    "terms": [
+      "Blender Principled to MeshStandardMaterial",
+      "ORM texture channels",
+      "occlusion roughness metalness packing",
+      "Principled BSDF",
+      "MeshStandardMaterial",
+      "baseColor",
+      "metallicFactor",
+      "roughnessFactor",
+      "metallicRoughnessTexture",
+      "ORM texture",
+      "occlusion R channel",
+      "roughness G channel",
+      "metalness B channel",
+      "metallic-roughness",
+      "orm",
+      "principled-bsdf",
+      "meshstandardmaterial",
+      "gltf"
+    ]
+  },
+  "knowledge.blender-three-tangent-normal-handoff": {
+    "revision": 1,
+    "kind": "tool-adapter",
+    "title": "Tangent-space normal bake and handedness handoff",
+    "phrases": [
+      "tangent normal",
+      "normal map",
+      "bản đồ pháp tuyến"
+    ],
+    "summary": "Bake and transport tangent-space normals with a fixed UV set, tangent convention and handedness sign so mirrored islands and seams do not invert lighting in Three.js.",
+    "terms": [
+      "green channel flipped normal map",
+      "MikkTSpace glTF tangent basis",
+      "mirrored UV normal seam",
+      "tangent-space normal map",
+      "TANGENT VEC4",
+      "tangent.w",
+      "bitangent sign",
+      "MikkTSpace",
+      "green channel",
+      "Normal Map node",
+      "mirrored UV island",
+      "UV seam",
+      "normalScale y",
+      "normal-map",
+      "tangent-space",
+      "mikktspace",
+      "handedness",
+      "uv-seams"
+    ]
+  },
+  "knowledge.blender-three-thick-volume-handoff": {
+    "revision": 1,
+    "kind": "material-profile",
+    "title": "Thick transmissive volume handoff",
+    "phrases": [
+      "thick glass",
+      "volume absorption",
+      "kính dày",
+      "thủy tinh dày"
+    ],
+    "summary": "Transport an intentionally closed Blender transmissive solid through glTF volume, transmission and IOR extensions into a Three.js physical material while preserving thickness units and attenuation meaning.",
+    "terms": [
+      "Blender volume absorption to glTF",
+      "KHR materials volume in Three.js",
+      "thickness attenuation IOR handoff",
+      "KHR_materials_volume",
+      "KHR_materials_transmission",
+      "KHR_materials_ior",
+      "thicknessFactor",
+      "thicknessTexture green channel",
+      "attenuationDistance",
+      "attenuationColor",
+      "MeshPhysicalMaterial thickness",
+      "volume absorption",
+      "closed manifold mesh",
+      "gltf",
+      "volume",
+      "transmission",
+      "thickness",
+      "attenuation",
+      "ior"
+    ]
+  },
+  "knowledge.blender-three-transparency-boundaries": {
+    "revision": 1,
+    "kind": "material-profile",
+    "title": "Alpha coverage, blending and transmission boundaries",
+    "phrases": [
+      "alpha blend",
+      "alpha mask",
+      "alpha mode",
+      "độ trong suốt"
+    ],
+    "summary": "Choose opaque, alpha mask, alpha blend or transmission from what the surface represents, then design geometry and sorting around the selected Three.js material path.",
+    "terms": [
+      "alpha mask versus transparent material",
+      "glass transmission versus opacity",
+      "Three.js transparent sorting",
+      "alphaMode OPAQUE",
+      "alphaMode MASK",
+      "alphaCutoff",
+      "alphaMode BLEND",
+      "alphaTest",
+      "alphaHash",
+      "transparent sorting",
+      "MeshPhysicalMaterial transmission",
+      "thickness",
+      "depthWrite",
+      "transparency",
+      "alpha-mask",
+      "alpha-blend",
+      "transmission",
+      "sorting",
+      "gltf"
+    ]
+  },
+  "knowledge.blender-three-procedural-shader-portability": {
+    "revision": 1,
+    "kind": "reasoning-rule",
+    "title": "Bake or reconstruct a Blender procedural shader",
+    "phrases": [
+      "procedural shader",
+      "procedural material",
+      "vật liệu thủ tục"
+    ],
+    "summary": "Choose texture baking, portable glTF parameters or a deliberate Three.js shader reconstruction according to which procedural behavior must remain editable or camera-dependent at runtime.",
+    "terms": [
+      "procedural material export decision",
+      "Blender nodes to Three custom shader",
+      "bake versus TSL",
+      "procedural shader",
+      "texture bake",
+      "UV bake",
+      "ShaderMaterial",
+      "RawShaderMaterial",
+      "NodeMaterial",
+      "TSL",
+      "WebGLRenderer",
+      "WebGPURenderer",
+      "uniform animation",
+      "shader-portability",
+      "baking",
+      "tsl",
+      "shader-material",
+      "gltf"
+    ]
+  },
+  "knowledge.gltf-material-extension-matrix": {
+    "revision": 1,
+    "kind": "tool-adapter",
+    "title": "glTF material extension matrix: Principled BSDF to MeshPhysicalMaterial",
+    "phrases": [
+      "gltf material",
+      "vật liệu gltf"
+    ],
+    "summary": "Map each Principled BSDF surface feature to its KHR_materials_* extension and the three.js MeshPhysicalMaterial property that receives it, and check each row against what the exporter and the loader actually list as supported.",
+    "terms": [
+      "KHR_materials extension mapping",
+      "Principled BSDF to MeshPhysicalMaterial",
+      "which glTF material extensions survive export",
+      "clearcoat sheen specular anisotropy iridescence handoff",
+      "KHR_materials_clearcoat",
+      "KHR_materials_sheen",
+      "KHR_materials_specular",
+      "KHR_materials_anisotropy",
+      "KHR_materials_emissive_strength",
+      "KHR_materials_iridescence",
+      "KHR_materials_variants",
+      "MeshPhysicalMaterial",
+      "Principled BSDF",
+      "clearcoatFactor",
+      "sheenColorFactor",
+      "specularFactor",
+      "anisotropyStrength",
+      "emissiveStrength",
+      "iridescenceIor",
+      "gltf",
+      "materials",
+      "blender",
+      "threejs",
+      "extensions"
+    ]
+  },
+  "knowledge.gltf-texture-transform-atlas-handoff": {
+    "revision": 1,
+    "kind": "tool-adapter",
+    "title": "glTF texture-transform and atlas handoff",
+    "phrases": [
+      "uv transform",
+      "texture rotation",
+      "xoay texture",
+      "xoay vân",
+      "kênh uv"
+    ],
+    "summary": "Carry per-texture UV selection and KHR_texture_transform into Three.js without confusing transform order, sampler wrap or mip padding.",
+    "terms": [
+      "KHR texture transform UV set",
+      "atlas offset rotation scale",
+      "KHR_texture_transform",
+      "textureInfo texCoord",
+      "texCoord override",
+      "offset rotation scale",
+      "Texture channel",
+      "wrapS wrapT",
+      "gltf",
+      "texture-transform",
+      "uv-set",
+      "atlas",
+      "mipmap"
+    ]
+  },
+  "knowledge.uv-atlas-bake-correspondence": {
+    "revision": 1,
+    "kind": "geometry-profile",
+    "title": "UV atlas and source-to-target bake correspondence",
+    "phrases": [
+      "uv atlas",
+      "bake atlas",
+      "đóng gói uv"
+    ],
+    "summary": "Make seams, UV-set roles, island scale, projection cage and padding explicit so a high-detail source bakes repeatably onto the exact low-detail mesh exported to glTF.",
+    "terms": [
+      "selected-to-active bake handoff",
+      "UV seam padding contract",
+      "texel density atlas",
+      "UV seams",
+      "Average Island Scale",
+      "Pack Islands margin",
+      "Selected to Active",
+      "bake cage",
+      "ray distance",
+      "UV0 UV1",
+      "texCoord index",
+      "mipmap padding",
+      "uv",
+      "texel-density",
+      "atlas",
+      "baking",
+      "gltf"
+    ]
+  },
+  "knowledge.uv-seam-and-density-inspection": {
+    "revision": 1,
+    "kind": "inspection-pattern",
+    "title": "UV seam and density inspection",
+    "phrases": [
+      "uv seams",
+      "texel density",
+      "đường nối uv",
+      "mật độ texel"
+    ],
+    "summary": "Inspect authored seams, island distortion, relative texel density and the actual runtime UV set or transform with a diagnostic texture that leaves production maps untouched.",
+    "terms": [
+      "checker texture UV audit",
+      "texel density diagnostic",
+      "UV island stretch inspection",
+      "UV seam",
+      "UV island",
+      "angle distortion",
+      "area distortion",
+      "texel density",
+      "checker texture",
+      "TEXCOORD set",
+      "texture transform",
+      "mip padding",
+      "uv",
+      "seams",
+      "texel-density",
+      "atlas"
+    ]
+  },
+  "knowledge.procedural-texture-colorspace-adapter": {
+    "revision": 1,
+    "kind": "tool-adapter",
+    "title": "Procedural texture and colour-space lifecycle",
+    "phrases": [
+      "srgb texture",
+      "texture color space",
+      "không gian màu texture"
+    ],
+    "summary": "Mark procedural colour data with a colour space, mark non-colour data as none, and upload with needsUpdate without treating those pixels as physical properties.",
+    "terms": [
+      "CanvasTexture needsUpdate",
+      "SRGBColorSpace map",
+      "NoColorSpace data",
+      "CanvasTexture",
+      "needsUpdate",
+      "SRGBColorSpace",
+      "LinearSRGBColorSpace",
+      "NoColorSpace",
+      "working colour space",
+      "texture",
+      "color-space",
+      "procedural"
+    ]
+  },
+  "knowledge.pbr-channel-isolation-inspection": {
+    "revision": 1,
+    "kind": "inspection-pattern",
+    "title": "PBR channel isolation inspection",
+    "phrases": [
+      "isolate channels",
+      "kiểm tra kênh pbr"
+    ],
+    "summary": "Inspect raw texture roles, packed channels, color-space meaning and full material response separately under a controlled lighting and display setup.",
+    "terms": [
+      "ORM channel diagnostic",
+      "base color roughness metallic isolation",
+      "material texture role audit",
+      "base color texture",
+      "metallic roughness texture",
+      "occlusion red channel",
+      "normal map",
+      "emissive texture",
+      "linear transfer",
+      "sRGB decode",
+      "material factor",
+      "pbr",
+      "material",
+      "orm",
+      "channel-isolation"
+    ]
+  },
+  "knowledge.surface-tier-defaults": {
+    "revision": 3,
+    "kind": "material-profile",
+    "title": "Surface tier T2 defaults: procedural grain, occlusion and imperfection numbers",
+    "phrases": [
+      "tile pitch",
+      "roughness range",
+      "roughness",
+      "normal strength",
+      "độ nhám",
+      "cỡ vân"
+    ],
+    "summary": "Authored starting numbers for building a kit at quality tier T2: grain frequency and tile pitch per material family, normal strength, roughness range, wear percentage, vertex-AO samples, radius and floor, ground-dirt height and decal density.",
+    "terms": [
+      "T2 surface defaults",
+      "procedural texture numbers",
+      "vertex AO settings",
+      "kit imperfection defaults",
+      "grain frequency and tile pitch",
+      "grain frequency",
+      "tile pitch",
+      "normal strength",
+      "roughness range",
+      "vertex ambient occlusion",
+      "ground dirt gradient",
+      "edge darkening",
+      "wear tint",
+      "decal density",
+      "hair strand direction",
+      "quality-tier",
+      "T2",
+      "procedural-texture",
+      "ambient-occlusion",
+      "imperfection",
+      "kit"
+    ]
+  },
+  "knowledge.three-pbr-adapter": {
+    "revision": 2,
+    "kind": "tool-adapter",
+    "title": "Three.js PBR material adapter",
+    "phrases": [
+      "physical material",
+      "pbr material",
+      "vật liệu pbr"
+    ],
+    "summary": "Choose Standard or Physical materials from the optical requirement, then inspect the result under controlled lighting.",
+    "terms": [
+      "three pbr adapter",
+      "three",
+      "pbr",
+      "adapter"
+    ]
+  },
+  "local.leather-grain-and-wear": {
+    "revision": 1,
+    "kind": "local-guidance",
+    "title": "Leather: grain, folds and touched places",
+    "phrases": [
+      "leather",
+      "full grain leather",
+      "leather strap",
+      "leather seat",
+      "da thuộc",
+      "da bò",
+      "bọc da",
+      "dây da",
+      "vân da",
+      "yên da"
+    ],
+    "summary": "Fine irregular grain, folds where the piece really bends, paler rubbed edges, smoother and shinier places where people touch it; stitches and cut edges in geometry.",
+    "terms": [
+      "leather",
+      "hide",
+      "strap",
+      "upholstery",
+      "grain",
+      "crease",
+      "stitching"
+    ]
+  },
+  "local.wear-edges-and-touch": {
+    "revision": 1,
+    "kind": "local-guidance",
+    "title": "Traces of use: edges, hands and dirt in corners",
+    "phrases": [
+      "wear",
+      "worn edges",
+      "edge wear",
+      "scratches",
+      "traces of use",
+      "used look",
+      "vết sờn",
+      "vết trầy",
+      "vết xước",
+      "dấu vết sử dụng",
+      "sờn cạnh",
+      "bám bẩn"
+    ],
+    "summary": "Wear follows a cause: rubbed convex edges, polish where hands go, dirt where nobody wipes. Four separate masks, each weak.",
+    "terms": [
+      "wear",
+      "worn",
+      "scratch",
+      "dirt",
+      "dust",
+      "stain",
+      "patina",
+      "aging",
+      "rubbed",
+      "touch"
+    ]
+  }
+}

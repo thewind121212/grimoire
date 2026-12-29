@@ -1,0 +1,88 @@
+{
+  "not_for": [
+    "Certifying a real building, local-code compliance or assistive-technology conformance without project-specific evaluation.",
+    "Large collection-management systems where the task is catalog search rather than spatial navigation and inspection.",
+    "A path-accurate mobility training simulation unless movement, controls and collision behavior are separately validated."
+  ],
+  "negative_signals": [
+    "generic orbit-only model viewer",
+    "automatic flythrough with no visitor choice",
+    "museum facade without an interior route",
+    "claim of accessibility based only on visual appearance"
+  ],
+  "known_limits": [
+    "The cited Smithsonian dimensions are institution-specific physical exhibition guidance and may be superseded by local requirements or a project accessibility brief.",
+    "WCAG criteria apply to the web interface; this authored recipe has not been tested with a keyboard, screen reader, switch device, magnifier, wheelchair user or other museum visitor.",
+    "A text description, named views and keyboard controls improve available paths but do not establish universal design or conformance.",
+    "No route solver, renderer, museum artifact, usability study or runtime interaction was executed for this draft."
+  ],
+  "claims": [
+    {
+      "id": "claim.experience-smithsonian-exhibit-route",
+      "statement": "The Smithsonian exhibition guideline calls for an accessible circulation route, gives 915 mm as its minimum one-way clear width and recommends 1525 mm even for one-way routes so a wheelchair user can stop at a case without blocking the route; it also gives an approximately 760 by 1220 mm clear floor space at viewing sides of cases and vitrines.",
+      "scope": "Smithsonian physical exhibition guidance used only as one declared layout preset. It is not a universal rule for virtual navigation, a substitute for local codes or visitor testing, or evidence that a rendered gallery is accessible.",
+      "source_refs": [
+        {
+          "source_id": "source.experience-smithsonian-accessible-exhibitions",
+          "locator": "Smithsonian Guidelines for Accessible Design, III Circulation Route, especially Figures 21-23 and the paragraphs on route width and case viewing floor space"
+        }
+      ]
+    },
+    {
+      "id": "claim.experience-wcag-keyboard-focus",
+      "statement": "For web content, WCAG 2.2 requires functionality to be operable through a keyboard interface except for path-dependent input, requires a visible keyboard-focus indicator, and requires that merely receiving focus not initiate a change of context.",
+      "scope": "Normative web-interface criteria relevant to labeled controls around a 3D view. The recipe does not claim WCAG conformance, and free camera motion may still use pointer gestures when equivalent task outcomes are available through controls.",
+      "source_refs": [
+        {
+          "source_id": "source.experience-wcag22-controls",
+          "locator": "Success Criteria 2.1.1 Keyboard, 2.4.7 Focus Visible, and 3.2.1 On Focus"
+        }
+      ]
+    }
+  ],
+  "record_kind": "mixed",
+  "example": [
+    {
+      "family": "Display case and mount",
+      "structure": "Separate plinth, support mount, transparent enclosure, frame, opening seam and label rail so the protected object and the case do not merge into one block.",
+      "material": "Use restrained glass transmission and reflections with enough edge/frame contrast to reveal the enclosure; keep the artifact readable through the case.",
+      "articulation": "Inspection may hide or ghost the enclosure as an explicitly labeled presentation mode; it does not imply opening or removing a real conservation case."
+    },
+    {
+      "family": "Orientation landmark",
+      "structure": "Build a recognizable whole-room feature with a silhouette visible at route height and a corresponding icon or name in the landmark list.",
+      "material": "Differentiate it through form, texture and value as well as hue so it remains useful under varied lighting and color perception."
+    }
+  ],
+  "observable_checks": [
+    "Every landmark exposed as reachable has a valid route or an explicit unavailable reason; a decorative line is not route evidence.",
+    "Selected exhibit identity survives overview, travel, inspection, alternate content and return; mesh replacement cannot select a neighbor by array index.",
+    "Keyboard focus is visible and does not itself navigate, open an exhibit or move the camera; activation causes the declared action.",
+    "Pointer and labeled-control paths reach the same essential landmarks and exhibit states, though free-form orbit trajectories need not match.",
+    "Leaving inspection restores the saved route view and preserves route position; reset restores the complete entrance snapshot.",
+    "Any clearance overlay names its source or venue preset, units and scope; changing the preset recomputes the route envelope rather than relabeling unchanged geometry."
+  ],
+  "sources": [
+    {
+      "id": "source.experience-smithsonian-accessible-exhibitions",
+      "url": "https://www.sifacilities.si.edu/sites/default/files/Files/Accessibility/accessible-exhibition-design1.pdf",
+      "title": "Smithsonian Guidelines for Accessible Exhibition Design",
+      "accessed_at": "2026-09-07",
+      "locator": "Smithsonian Guidelines for Accessible Design, III Circulation Route, especially Figures 21-23 and the paragraphs on route width and case viewing floor space",
+      "scope": "Smithsonian physical exhibition guidance for accessible circulation-route width, entrances and clear floor space at exhibit cases. Used as an institution-specific preset, not universal virtual-navigation guidance.",
+      "version": "Smithsonian Accessibility Program PDF available from the Office of Visitor Accessibility resource page; read 2026-09-07",
+      "redistribution": "Official Smithsonian PDF linked; only compact paraphrases and dimensions needed to identify the guidance are retained."
+    },
+    {
+      "id": "source.experience-wcag22-controls",
+      "url": "https://www.w3.org/TR/2024/REC-WCAG22-20241212/",
+      "title": "Web Content Accessibility Guidelines (WCAG) 2.2",
+      "accessed_at": "2026-09-07",
+      "locator": "Success Criteria 2.1.1 Keyboard, 2.4.7 Focus Visible, and 3.2.1 On Focus",
+      "scope": "Normative web-content requirements for keyboard-operable functionality, visible keyboard focus and predictable focus behavior. No conformance evaluation is implied.",
+      "version": "W3C Recommendation 12 December 2024",
+      "redistribution": "W3C Recommendation linked; requirements are independently summarized."
+    }
+  ],
+  "origin": "https://github.com/viettranx/3dviz-pro-max/blob/d077e0e68915c25be8e71d74684d3144fd1c2aca/skills/3dviz-pro-max/data/recipes/museum-route-object-inspection.json"
+}

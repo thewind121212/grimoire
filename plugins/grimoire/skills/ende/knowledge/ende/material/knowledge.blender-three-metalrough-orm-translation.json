@@ -1,0 +1,111 @@
+{
+  "not_for": [
+    "Treating arbitrary Blender node graphs as portable glTF materials.",
+    "Photometric validation of measured real-world materials."
+  ],
+  "negative_signals": [
+    "specular-glossiness workflow",
+    "measured spectral conductor fit",
+    "copy every Blender shader node to glTF"
+  ],
+  "known_limits": [
+    "Principled BSDF and Three.js PBR materials are related authoring models, not guaranteed identical implementations.",
+    "Image compression, mip generation and texture precision can alter packed data and require target-device inspection.",
+    "Authored reusable guidance; no material was exported or rendered for this record."
+  ],
+  "claims": [
+    {
+      "id": "claim.blender-three-orm-channels",
+      "statement": "glTF 2.0 samples metallic values from blue and roughness from green in a linear metallic-roughness texture, and samples occlusion from red in a linear occlusion texture; Blender's exporter documentation describes the recognized node arrangements and can combine compatible channels during export.",
+      "scope": "glTF 2.0 core channel semantics and current Blender exporter behavior; ORM is shorthand for image reuse across the two specified texture roles.",
+      "source_refs": [
+        {
+          "source_id": "source.shared-depth-gltf-spec",
+          "locator": "Materials > Metallic-Roughness Material; Additional Textures"
+        },
+        {
+          "source_id": "source.modeling-blender-gltf-export",
+          "locator": "Exported Materials; Metallic and Roughness; Occlusion"
+        }
+      ]
+    },
+    {
+      "id": "claim.blender-three-principled-standard-semantics",
+      "statement": "Blender Principled documents metallic as a blend between dielectric and metallic base behavior and roughness as microfacet roughness, while Three.js MeshStandardMaterial documents a metallic-roughness workflow whose metalness and roughness maps multiply their scalar properties.",
+      "scope": "High-level parameter semantics in current Blender and Three.js documentation; this does not establish pixel identity between implementations.",
+      "source_refs": [
+        {
+          "source_id": "source.blender-three-principled",
+          "locator": "Inputs: Roughness; Metallic"
+        },
+        {
+          "source_id": "source.three-standard-material",
+          "locator": "Opening description; metalness; metalnessMap; roughness; roughnessMap"
+        }
+      ]
+    }
+  ],
+  "record_kind": "mixed",
+  "principles": [
+    "Translate meanings before values: base color, metalness and roughness form the portable core; Blender-specific layers remain authoring features unless a supported glTF extension or a deliberate bake carries them.",
+    "For the common ORM convention, occlusion occupies red, roughness green and metalness blue. Core glTF formally defines occlusion separately and metallic-roughness as G/B; sharing one image is a packing optimization, not a new combined material property.",
+    "Material factors multiply sampled channels. A factor left at zero can erase a valid map, and a factor left at one does not prove that source and destination BRDFs are identical.",
+    "Judge consequences on geometry: metal/dielectric boundaries change reflected versus diffuse color, roughness changes reflection width, and occlusion darkens indirect-light creases rather than painting every shadow."
+  ],
+  "implementation": [
+    "Author a Blender Principled baseline using Base Color, Metallic and Roughness with image nodes connected in the arrangement recognized by the glTF exporter. Label any extra coat, sheen, anisotropy or transmission feature with its required extension or fallback.",
+    "Pack only linear data into ORM: AO to R, roughness to G and metalness to B. Keep the texture Non-Color in Blender. Connect the metallic-roughness inputs in the exporter-recognized arrangement and connect the same image to occlusion when intended.",
+    "After GLTFLoader creates the Three.js material, inspect the actual material class, maps and scalar factors rather than rebuilding a second material from filenames. Record whether MeshStandardMaterial or MeshPhysicalMaterial is responsible for each extension feature.",
+    "Use a diagnostic sphere or beveled block containing a dielectric patch, bare-metal patch, roughness steps and a recessed groove. Keep environment and exposure fixed through export comparisons.",
+    "If unsupported Blender nodes affect the approved look, choose explicitly among baking their observable contribution, approximating them with supported parameters, or reconstructing a custom runtime shader; retain the source material for later edits."
+  ],
+  "observable_checks": [
+    "The bare-metal patch reflects the environment with base-color tint while the adjacent dielectric retains a diffuse component; neither boundary shifts after export.",
+    "Roughness steps preserve their narrow-to-broad highlight ordering, revealing a G/B channel swap immediately.",
+    "The recessed groove responds to indirect occlusion without the exposed top surface becoming uniformly dirty or dark.",
+    "The exported glTF and loaded Three.js material inventory names every extension or fallback used; no appearance feature depends on an unrecorded Blender-only node."
+  ],
+  "sources": [
+    {
+      "id": "source.blender-three-principled",
+      "url": "https://docs.blender.org/manual/en/latest/render/shader_nodes/shader/principled.html",
+      "title": "Blender Manual: Principled BSDF",
+      "accessed_at": "2026-09-08",
+      "locator": "Layers; Inputs: Base Color, Roughness, Metallic, IOR, Alpha, Normal",
+      "scope": "Current Blender Principled BSDF parameter meanings and layer model; not a promise that every Principled input maps to core glTF or Three.js.",
+      "version": "latest documentation channel accessed 2026-09-08",
+      "redistribution": "Link and paraphrased claims only; no manual content redistributed."
+    },
+    {
+      "id": "source.modeling-blender-gltf-export",
+      "url": "https://docs.blender.org/manual/en/4.5/addons/import_export/scene_gltf2.html",
+      "title": "Blender 4.5 Manual — glTF 2.0 Exporter",
+      "accessed_at": "2026-09-08",
+      "locator": "Meshes; GPU Instances; Include > Data > Scene Graph; Data > Mesh; Data > Shape Keys; Data > Armature; Data > Skinning; Animation",
+      "scope": "Blender glTF exporter behavior for evaluated meshes, triangulation and vertex splits, instancing, coordinate conversion, shape keys, armatures, skinning, and animation sampling.",
+      "version": "Blender 4.5 LTS Manual, live HTML read 2026-09-08.",
+      "redistribution": "Link and independently authored summary only; source text and images are not bundled."
+    },
+    {
+      "id": "source.shared-depth-gltf-spec",
+      "url": "https://raw.githubusercontent.com/KhronosGroup/glTF/main/specification/2.0/Specification.adoc",
+      "title": "Khronos glTF 2.0 Specification (AsciiDoc source)",
+      "accessed_at": "2026-09-07",
+      "locator": "Coordinate System and Units; Geometry > Meshes; Geometry > Skins > Skinned Mesh Attributes; Materials > Metallic-Roughness Material; Materials > Double Sided; Materials > Point and Line Materials; Animations",
+      "scope": "Normative asset semantics for axes, units, mesh primitives, linear blend skinning and the metallic-roughness material model, together with the runtime interpretation the specification does prescribe for them, such as back-face culling and reversed back-face normals for double-sided materials. It does not guarantee image quality or physical accuracy, and it defines no application behavior beyond those requirements.",
+      "version": "main-branch AsciiDoc source of the glTF 2.0 Specification, retrieved 2026-09-07. The registry HTML mirror at registry.khronos.org returned HTTP 403 to this session's fetch tool, so the Khronos-published source file was read instead.",
+      "redistribution": "Specification text is published by Khronos under CC-BY 4.0; only independently written summaries are stored here, no specification text is bundled."
+    },
+    {
+      "id": "source.three-standard-material",
+      "url": "https://threejs.org/docs/pages/MeshStandardMaterial.html",
+      "title": "Three.js MeshStandardMaterial",
+      "accessed_at": "2026-09-07",
+      "locator": "metalness, roughness, normalMap, map",
+      "scope": "Rendering controls only; no mechanical properties.",
+      "version": "Unversioned official web documentation read 2026-09-07; verify against installed package before implementation.",
+      "redistribution": "Link and independently authored guidance only; source text, images and code are not bundled. No redistribution permission asserted."
+    }
+  ],
+  "origin": "https://github.com/viettranx/3dviz-pro-max/blob/d077e0e68915c25be8e71d74684d3144fd1c2aca/skills/3dviz-pro-max/data/knowledge/material-profile/blender-three-metalrough-orm-translation.json"
+}

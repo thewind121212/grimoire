@@ -1,0 +1,46 @@
+{
+  "known_limits": [
+    "Visibility isolation does not prove structural or physical correctness and may conceal environment contacts.",
+    "Authored reusable guidance; no runtime artifact or improvement has been observed for this record."
+  ],
+  "claims": [
+    {
+      "id": "claim.knowledge-object-isolation",
+      "statement": "Object3D layers can filter camera visibility and ray-intersection tests.",
+      "scope": "Visibility/picking mechanism; the inspection workflow is authored.",
+      "source_refs": [
+        {
+          "source_id": "source.three-object3d",
+          "locator": "layers"
+        }
+      ]
+    }
+  ],
+  "record_kind": "mixed",
+  "principles": [
+    "Inspection is an alternate presentation of the selected object, not evidence that the object is correct.",
+    "Retain a compact orientation cue or return view so a detail still has a place in the whole."
+  ],
+  "implementation": [
+    "Save camera target, distance and scene visibility before isolating a stable object ID. Fit the entire assembly including open-door or extended-limb bounds.",
+    "Offer part selection and a neutral backdrop; keep active lighting changes explicit so material comparisons remain meaningful.",
+    "If using layers, configure both camera and picking filters. Include lights and helpers intentionally rather than assuming they follow the selected mesh."
+  ],
+  "observable_checks": [
+    "Select a small object in the overview, isolate it, select an internal part and return; identity and camera context remain coherent.",
+    "Isolation does not advance a paused simulation or reset its state unexpectedly."
+  ],
+  "sources": [
+    {
+      "id": "source.three-object3d",
+      "url": "https://threejs.org/docs/pages/Object3D.html",
+      "title": "Three.js Object3D",
+      "accessed_at": "2026-09-07",
+      "locator": "children, matrix, matrixWorld, layers",
+      "scope": "Transform hierarchy and visibility selection.",
+      "version": "Unversioned official web documentation read 2026-09-07; verify against installed package before implementation.",
+      "redistribution": "Link and independently authored guidance only; source text, images and code are not bundled. No redistribution permission asserted."
+    }
+  ],
+  "origin": "https://github.com/viettranx/3dviz-pro-max/blob/d077e0e68915c25be8e71d74684d3144fd1c2aca/skills/3dviz-pro-max/data/knowledge/inspection-pattern/object-isolation.json"
+}

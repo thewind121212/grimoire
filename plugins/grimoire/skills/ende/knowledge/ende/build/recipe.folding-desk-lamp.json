@@ -1,0 +1,28 @@
+{
+  "known_limits": [
+    "No stability, spring torque, thermal, electrical or manufacturing certification.",
+    "Authored recipe only; runtime and rendered geometry checks have not run."
+  ],
+  "record_kind": "creative",
+  "example": [
+    {
+      "family": "Base and arms",
+      "structure": "Model base shell, hinge clevises, arm links and visible axle caps.",
+      "material": "Powder-coated metal with polymer hinge caps.",
+      "articulation": "Axes pass through actual pin centers; each link has one parent."
+    },
+    {
+      "family": "Shade and cable",
+      "structure": "Use a hollow shade with diffuser recess; show a slack cable guide around hinges.",
+      "material": "Satin shade and frosted diffuser; dark flexible-looking cable.",
+      "articulation": "Shade rotates at its neck; cable is an authored curve, not tension solved."
+    }
+  ],
+  "observable_checks": [
+    "A rejected angle leaves the last valid pose unchanged.",
+    "Links preserve dimensions during folding.",
+    "Shade and base envelopes must not intersect in accepted presets."
+  ],
+  "sources": [],
+  "origin": "https://github.com/viettranx/3dviz-pro-max/blob/d077e0e68915c25be8e71d74684d3144fd1c2aca/skills/3dviz-pro-max/data/recipes/folding-desk-lamp.json"
+}

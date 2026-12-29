@@ -1,0 +1,31 @@
+{
+  "known_limits": [
+    "Concept design, not structural analysis, permit documentation or code-compliance evaluation.",
+    "Authored recipe only; runtime and rendered geometry checks have not run."
+  ],
+  "record_kind": "creative",
+  "example": [
+    {
+      "family": "Building shell",
+      "structure": "Give slabs thickness, walls actual door/window openings and roof parapet edges.",
+      "material": "Light plaster, concrete-looking slab edges and darker roof finish."
+    },
+    {
+      "family": "Courtyard and circulation",
+      "structure": "Lay out a central open court, doors, sheltered walkway and clear room names.",
+      "material": "Stone paving with timber-looking threshold details."
+    },
+    {
+      "family": "Section cap",
+      "structure": "Generate or clearly distinguish a section fill at exposed solids.",
+      "material": "Flat section hatch or warm neutral cap."
+    }
+  ],
+  "observable_checks": [
+    "Sectioning changes visibility, never room dimensions.",
+    "Openings align across wall thickness and frames.",
+    "Room labels derive from stable room IDs."
+  ],
+  "sources": [],
+  "origin": "https://github.com/viettranx/3dviz-pro-max/blob/d077e0e68915c25be8e71d74684d3144fd1c2aca/skills/3dviz-pro-max/data/recipes/courtyard-house-cutaway.json"
+}

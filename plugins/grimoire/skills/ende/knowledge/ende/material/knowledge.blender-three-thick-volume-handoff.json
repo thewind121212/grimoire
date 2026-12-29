@@ -1,0 +1,113 @@
+{
+  "not_for": [
+    "Open surfaces, cutout foliage or gauze whose transparency is coverage.",
+    "Participating-media scattering, dispersion or nested-volume certification."
+  ],
+  "negative_signals": [
+    "general explanation of glass",
+    "open foliage card",
+    "alpha blend for missing coverage",
+    "scattering medium simulation"
+  ],
+  "known_limits": [
+    "KHR_materials_volume specifies a homogeneous absorbing medium and excludes scattering; the thickness texture is a lossy real-time approximation.",
+    "Nested transparent layers, scene-object refraction and backend support remain renderer-specific and require runtime inspection.",
+    "No material constants are claimed as measured values, and no Blender export or Three.js render was run for this record."
+  ],
+  "claims": [
+    {
+      "id": "claim.blender-three-volume-extension-contract",
+      "statement": "The ratified KHR_materials_volume extension requires a transmissive extension to take effect, defines nonzero thickness as a volume boundary around a homogeneous medium on a closed manifold mesh, stores thickness texture values in green multiplied by thicknessFactor, expresses thickness in mesh coordinate space and attenuationDistance in world space, and excludes scattering.",
+      "scope": "KHR_materials_volume extension contract for homogeneous absorbing media; implementation notes do not guarantee a specific raster refraction algorithm.",
+      "source_refs": [
+        {
+          "source_id": "source.blender-three-khr-volume",
+          "locator": "Status; Dependencies; Overview; Properties; Thickness Texture; Attenuation"
+        }
+      ]
+    },
+    {
+      "id": "claim.blender-three-volume-runtime-parameters",
+      "statement": "KHR_materials_ior defines a material IOR with default 1.5 and states that it affects refraction with KHR_materials_volume; current Three.js MeshPhysicalMaterial exposes ior, thickness/thicknessMap, attenuationColor, attenuationDistance and transmission, with the thickness map sampled from green and treated as non-color data.",
+      "scope": "Ratified glTF extension parameters and current Three.js MeshPhysicalMaterial API; actual GLTFLoader mapping and renderer/backend output require version-specific runtime verification.",
+      "source_refs": [
+        {
+          "source_id": "source.blender-three-khr-ior",
+          "locator": "Status; Overview; Extending Materials; Interaction with other extensions"
+        },
+        {
+          "source_id": "source.three-physical-material",
+          "locator": "ior; thickness; thicknessMap; transmission; attenuationColor; attenuationDistance"
+        },
+        {
+          "source_id": "source.modeling-blender-gltf-export",
+          "locator": "Transmission; Volume"
+        }
+      ]
+    }
+  ],
+  "record_kind": "mixed",
+  "principles": [
+    "Volume is an extension contract layered on transmission: nonzero thickness changes a thin surface into a boundary around a homogeneous medium, so the authoring mesh must close that medium.",
+    "Keep scale explicit. glTF thickness is expressed in mesh coordinate space and follows node transforms, while attenuation distance is expressed in world-space units; an accidental scale change alters the apparent absorption path.",
+    "Base color tints the boundary response; attenuation color and distance describe color change along travel through the medium. Do not tune them as interchangeable color pickers.",
+    "IOR controls dielectric reflection and volume refraction through its extension. It is a material input, not proof that the runtime resolves every overlapping or nested refractive surface.",
+    "This record transports parameters and states observable consequences. General optics and artistic glass-lighting choices remain in the linked material and lighting profiles."
+  ],
+  "implementation": [
+    "In Blender, use a closed, consistently oriented mesh for the volumetric region. Connect transmission and supported volume absorption through the glTF exporter arrangements; record Blender version, export extensions and object scale.",
+    "Choose thicknessFactor in mesh-coordinate units and, when thickness varies, supply a Non-Color thickness texture in its specified green channel. Keep a simple constant-thickness wedge beside the production mesh for diagnosis.",
+    "Export KHR_materials_transmission with KHR_materials_volume and KHR_materials_ior when nondefault IOR is intended. Inspect extensionsUsed and the actual material JSON rather than assuming the viewport node graph was transported.",
+    "After GLTFLoader, inspect the MeshPhysicalMaterial transmission, thickness/thicknessMap, attenuationColor, attenuationDistance and ior values. Record Three.js revision and renderer/backend; test support on every claimed target.",
+    "Provide an explicit fallback state: thin transmissive surface, opaque stylized shell or disabled feature notice. Do not silently substitute low-opacity blending for an unsupported thick-volume claim."
+  ],
+  "observable_checks": [
+    "A fixture using a baked thicknessMap or separate stepped materials with explicit thickness values shows stronger attenuation at larger declared thickness while equal-thickness regions remain consistent under fixed lighting; geometry alone is not treated as proof of the raster thickness estimate.",
+    "Uniformly scaling the asset and its declared world relationship produces the expected documented change or is compensated by an explicitly revised attenuation distance; no hidden unit conversion occurs.",
+    "Setting thickness to zero selects the declared thin-wall comparison and removes the path-length-dependent volume effect without changing alpha coverage.",
+    "The loaded material inventory and glTF JSON show transmission and volume extensions and values. KHR_materials_ior is present when a nondefault IOR is intended; when omitted, the inspection records the extension default of 1.5. Unsupported backends are recorded as unavailable rather than passed."
+  ],
+  "sources": [
+    {
+      "id": "source.blender-three-khr-ior",
+      "url": "https://github.com/KhronosGroup/glTF/blob/main/extensions/2.0/Khronos/KHR_materials_ior/README.md",
+      "title": "Khronos glTF Extension: KHR_materials_ior",
+      "accessed_at": "2026-09-08",
+      "locator": "Status; Overview; Extending Materials; Interaction with other extensions",
+      "scope": "Ratified glTF index-of-refraction parameter and its interaction with transmission and volume; measured material identification is outside scope.",
+      "version": "main branch document accessed 2026-09-08; status Complete, Ratified",
+      "redistribution": "Link and paraphrased claims only; no specification content redistributed."
+    },
+    {
+      "id": "source.blender-three-khr-volume",
+      "url": "https://github.com/KhronosGroup/glTF/blob/main/extensions/2.0/Khronos/KHR_materials_volume/README.md",
+      "title": "Khronos glTF Extension: KHR_materials_volume",
+      "accessed_at": "2026-09-08",
+      "locator": "Status; Dependencies; Overview; Properties; Thickness Texture; Attenuation; Base Color and Absorption",
+      "scope": "Ratified homogeneous-volume extension semantics, thickness transport and attenuation parameters; scattering and renderer-specific refraction algorithms are outside the extension contract.",
+      "version": "main branch document accessed 2026-09-08; status Complete, Ratified",
+      "redistribution": "Link and paraphrased claims only; no specification content redistributed."
+    },
+    {
+      "id": "source.modeling-blender-gltf-export",
+      "url": "https://docs.blender.org/manual/en/4.5/addons/import_export/scene_gltf2.html",
+      "title": "Blender 4.5 Manual — glTF 2.0 Exporter",
+      "accessed_at": "2026-09-08",
+      "locator": "Meshes; GPU Instances; Include > Data > Scene Graph; Data > Mesh; Data > Shape Keys; Data > Armature; Data > Skinning; Animation",
+      "scope": "Blender glTF exporter behavior for evaluated meshes, triangulation and vertex splits, instancing, coordinate conversion, shape keys, armatures, skinning, and animation sampling.",
+      "version": "Blender 4.5 LTS Manual, live HTML read 2026-09-08.",
+      "redistribution": "Link and independently authored summary only; source text and images are not bundled."
+    },
+    {
+      "id": "source.three-physical-material",
+      "url": "https://threejs.org/docs/pages/MeshPhysicalMaterial.html",
+      "title": "Three.js MeshPhysicalMaterial",
+      "accessed_at": "2026-09-07",
+      "locator": "transmission, thickness, attenuationDistance, ior",
+      "scope": "Approximate optical shading and documented parameter spaces.",
+      "version": "Unversioned official web documentation read 2026-09-07; verify against installed package before implementation.",
+      "redistribution": "Link and independently authored guidance only; source text, images and code are not bundled. No redistribution permission asserted."
+    }
+  ],
+  "origin": "https://github.com/viettranx/3dviz-pro-max/blob/d077e0e68915c25be8e71d74684d3144fd1c2aca/skills/3dviz-pro-max/data/knowledge/material-profile/blender-three-thick-volume-handoff.json"
+}

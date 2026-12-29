@@ -32,6 +32,7 @@ This is a beta version.
 | Command | Function |
 |---|---|
 | `/grimoire:build` | Makes one object or one place. It finds the correct type from your request. |
+| `/grimoire:flemme` | Makes a realistic person: face, hair, body, clothes and movement. It also needs Blender, Python 3 and gcc. |
 | `/grimoire:critique` | Gives advice to improve an object or a place. It measures the speed. It does not change your files. |
 | `/grimoire:library` | Shows all finished objects on one page. You can use an object again in a new place. |
 
@@ -62,4 +63,6 @@ Grimoire keeps finished objects in `~/.grimoire/library`. To move them to a diff
 ## Credits
 
 - Surface photos: [Poly Haven](https://polyhaven.com), CC0.
+- Base head and bodies: [Blender Studio Human Base Meshes](https://www.blender.org/download/demo-files/), CC0.
+- Part of the knowledge cards and the search method: [3dviz-pro-max](https://github.com/viettranx/3dviz-pro-max), MIT. The license is in `plugins/grimoire/skills/ende/knowledge/LICENSE-3dviz.txt`.
 - Some work methods: [ECC](https://github.com/affaan-m/ECC), MIT.

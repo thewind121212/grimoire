@@ -1,0 +1,47 @@
+{
+  "known_limits": [
+    "No melt solver, thermal insulation value, snow density, avalanche stability or safe walking criterion is supplied.",
+    "Authored modeling and inspection guidance; no runtime artifact or improvement has been observed for this record."
+  ],
+  "claims": [
+    {
+      "id": "claim.material-depth-ice-snow-structure",
+      "statement": "NSIDC describes snow as packed ice crystals; scattering near the surface and preferential absorption over longer paths through snow or ice contribute to white and blue appearances.",
+      "scope": "Qualitative snow/ice optics; no fixed hue, thickness threshold or optical coefficients.",
+      "source_refs": [
+        {
+          "source_id": "source.material-depth-snow-optics",
+          "locator": "How snow forms, opening paragraph; The colors of snow, paragraphs 1-4"
+        }
+      ]
+    }
+  ],
+  "record_kind": "mixed",
+  "principles": [
+    "Choose whether the subject is clear ice, cloudy ice, crust or loose snow; color alone cannot encode these distinctions reliably. Use sourced optics narrowly and author the scale/style explicitly.",
+    "A snow cover has a footprint and thickness separate from the underlying ice or terrain. Its optical treatment does not establish support strength, slipperiness or melting behavior."
+  ],
+  "implementation": [
+    "Model the ice body with enough thickness and edge shape to make transmission or an opaque approximation intelligible. Give snow an explicit accumulation contour instead of recoloring the ice mesh everywhere.",
+    "Separate large snow forms, resolved clumps and unresolved grain. Reserve individual geometry for close grains or silhouette detail; inspect fine sparkle/noise under a moving light rather than assuming more contrast means more snow.",
+    "Compare the two regions with one broad light and a darker background reference. Choose roughness and internal-scattering cues independently; avoid requiring all ice to be blue or all snow to be perfectly white."
+  ],
+  "observable_checks": [
+    "At the chosen camera distance, snow cover boundaries and ice thickness remain legible when colors are temporarily similar.",
+    "An underside inspection does not reveal the snow cap painted through the whole ice volume unless that is intentional.",
+    "Changing the light does not turn every patch into identical emissive white; colored lighting and authored tint remain distinguishable from the material model."
+  ],
+  "sources": [
+    {
+      "id": "source.material-depth-snow-optics",
+      "url": "https://nsidc.org/learn/parts-cryosphere/snow/science-snow",
+      "title": "Science of Snow — National Snow and Ice Data Center",
+      "version": "Web reference accessed 2026-09-07",
+      "accessed_at": "2026-09-07",
+      "locator": "How snow forms, opening paragraph; The colors of snow, paragraphs 1-4",
+      "scope": "Packed ice crystals, scattering and preferential absorption can produce white or blue appearance; no universal tint or snow density.",
+      "redistribution": "Metadata and original paraphrase only; no source text or images bundled."
+    }
+  ],
+  "origin": "https://github.com/viettranx/3dviz-pro-max/blob/d077e0e68915c25be8e71d74684d3144fd1c2aca/skills/3dviz-pro-max/data/knowledge/material-profile/material-ice-snow-structure.json"
+}

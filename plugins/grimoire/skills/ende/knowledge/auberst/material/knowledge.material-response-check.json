@@ -1,0 +1,24 @@
+{
+  "known_limits": [
+    "No universal roughness value or objective realism score is prescribed; art direction can deliberately simplify response.",
+    "Authored reusable guidance; no runtime artifact or improvement has been observed for this record."
+  ],
+  "record_kind": "creative",
+  "principles": [
+    "Judge materials on the target object and a simple reference sample; geometry can hide or exaggerate a finish.",
+    "Keep a written distinction between authored appearance, source-backed shader semantics and measured physical properties."
+  ],
+  "implementation": [
+    "Save the light rig, environment, exposure and camera distance. Capture front and grazing views with a neutral reference.",
+    "Compare dielectric, bare metal and transmissive parts using the relevant material profiles. Change only one setting at a time.",
+    "Record unreadable reflections, lost silhouettes, transparency artifacts and scale-inconsistent texture detail with the view that reveals them.",
+    "For a depicted filled pond, first hide animated flow cues and isolate water/terrain to locate missing, buried or masked base coverage. Then restore the intended light rig and compare overview and oblique views for broad highlights that erase water readability; fix the diagnosed geometry, material or light interaction rather than assuming every white patch is missing water."
+  ],
+  "observable_checks": [
+    "A viewer can distinguish the intended material roles without relying on labels alone.",
+    "A repeated baseline produces the same visual comparison; inconclusive differences are reported as inconclusive.",
+    "When water level and footprint are meant to stay fixed, coverage remains legible with flow cues hidden or authored flow stopped. Record separately whether a failed view shows occlusion, missing geometry, transparency artifacts or unreadable highlights; an inconclusive diagnosis stays inconclusive."
+  ],
+  "sources": [],
+  "origin": "https://github.com/viettranx/3dviz-pro-max/blob/d077e0e68915c25be8e71d74684d3144fd1c2aca/skills/3dviz-pro-max/data/knowledge/validation-profile/material-response-check.json"
+}

@@ -32,7 +32,7 @@ Triangles for one object. Halve them when the weakest device is a phone. Twenty 
 
 | Use | Near | Middle | Far |
 |---|---|---|---|
-| Alone on a page | 300,000 | - | - |
+| Alone on a page | no fixed number: `speed.sh` decides | - | - |
 | Scene, 2 to 30 copies | 150,000 | 50,000 | 10,000 |
 | Scene, more than 30 copies | 80,000 | 25,000 | 5,000 |
 

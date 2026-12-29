@@ -1,0 +1,50 @@
+{
+  "applies_when": [
+    "Floors, decks and stairs of boards."
+  ],
+  "not_for": [
+    "Furniture and wall panels: use the wood cards of ende."
+  ],
+  "principles": [
+    "Every board is another cut of the scan. One scan stretched over the floor is wallpaper.",
+    "Gloss tells where people walk, colour hardly does."
+  ],
+  "implementation": [
+    "Board width from the photo. Below about 7.5 cm it counts as strip, above as plank; 12 to 20 cm suits most cafes and homes.",
+    "Ends of neighbouring rows lie apart by at least two board widths, 15 to 20 cm for narrow strips. No steps, no H pattern.",
+    "Joint 0.5 to 1.2 mm with a bevel of 1 to 3 mm; 2 mm and more only in old floors and decks.",
+    "The oak floor of a finished house (assets/materials/wooden-house-skin.js, wood): boards 15 cm wide and 190 long, joint 1.2 mm, bevel 3 mm, shade per board 0.22, roughness 0.46 with 0.45 variation, polished ways 0.1, dust 0.12. Start there.",
+    "The grain runs along the board; at a door or step the direction changes with the timber."
+  ],
+  "observable_checks": [
+    "Straight down over 3 x 3 m: no two boards with the same knot.",
+    "Along the floor to the window: the shine breaks at every joint.",
+    "Joints do not flicker from 8 m away."
+  ],
+  "known_limits": [
+    "One finished house used the oak recipe; a blind judge has not marked it. The spacing of the ends comes from the linked guides."
+  ],
+  "sources": [
+    {
+      "id": "source.floor-wide",
+      "type": "reference-example",
+      "title": "Installing Wide Plank Floors",
+      "url": "https://hardwoodfloorsmag.com/installing-wide-plank-floors/",
+      "scope": "Ends at least twice the board width apart."
+    },
+    {
+      "id": "source.floor-strip",
+      "type": "reference-example",
+      "title": "Installing Hardwood Strip Flooring",
+      "url": "https://www.jlconline.com/how-to/interiors/installing-hardwood-strip-flooring_o/?o=2",
+      "scope": "6 to 8 inches between ends for strip."
+    },
+    {
+      "id": "source.wooden-house-skin",
+      "type": "project-format",
+      "title": "Recipe of a finished wooden house",
+      "scope": "Board, joint, bevel, shade and gloss of its oak floor."
+    }
+  ],
+  "origin": "tools/knowledge/local.json"
+}

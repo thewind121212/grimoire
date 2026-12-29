@@ -1,0 +1,1979 @@
+{
+ "leather": [
+  "leather"
+ ],
+ "da thuộc": [
+  "leather"
+ ],
+ "da bò": [
+  "leather"
+ ],
+ "đồ da": [
+  "leather"
+ ],
+ "bọc da": [
+  "leather"
+ ],
+ "dây da": [
+  "leather"
+ ],
+ "da thật": [
+  "leather"
+ ],
+ "da lộn": [
+  "leather"
+ ],
+ "suede": [
+  "leather"
+ ],
+ "da mặt": [
+  "skin"
+ ],
+ "da người": [
+  "skin"
+ ],
+ "da tay": [
+  "skin"
+ ],
+ "skin": [
+  "skin"
+ ],
+ "vai áo": [],
+ "vừa khít": [],
+ "cà phê đá": [],
+ "cà phê sữa đá": [],
+ "cafe đá": [],
+ "đồng hồ": [],
+ "bàn tay": [],
+ "áo da báo": [],
+ "đá": [
+  "stone"
+ ],
+ "đá lát": [
+  "paving",
+  "stone",
+  "slab"
+ ],
+ "lát đá": [
+  "paving",
+  "stone",
+  "slab"
+ ],
+ "gạch lát": [
+  "paving",
+  "stone",
+  "slab"
+ ],
+ "vỉa hè": [
+  "paving",
+  "stone",
+  "slab"
+ ],
+ "sân đá": [
+  "paving",
+  "stone",
+  "slab"
+ ],
+ "sidewalk": [
+  "paving",
+  "stone",
+  "slab"
+ ],
+ "pavement": [
+  "paving",
+  "stone",
+  "slab"
+ ],
+ "cobblestone": [
+  "paving",
+  "stone",
+  "slab"
+ ],
+ "flagstone": [
+  "paving",
+  "stone",
+  "slab"
+ ],
+ "gạch vỉa hè": [
+  "paving",
+  "stone",
+  "slab"
+ ],
+ "đá viên": [
+  "ice"
+ ],
+ "nước đá": [
+  "ice"
+ ],
+ "trà đá": [
+  "ice"
+ ],
+ "đá lạnh": [
+  "ice"
+ ],
+ "ice": [
+  "ice"
+ ],
+ "đường": [
+  "asphalt",
+  "road"
+ ],
+ "mặt đường": [
+  "asphalt",
+  "road"
+ ],
+ "con đường": [
+  "asphalt",
+  "road"
+ ],
+ "đường nhựa": [
+  "asphalt",
+  "road"
+ ],
+ "đường phố": [
+  "asphalt",
+  "road"
+ ],
+ "road": [
+  "asphalt",
+  "road"
+ ],
+ "street": [
+  "asphalt",
+  "road"
+ ],
+ "tarmac": [
+  "asphalt",
+  "road"
+ ],
+ "nhựa đường": [
+  "asphalt",
+  "road"
+ ],
+ "bê tông": [
+  "concrete",
+  "cement"
+ ],
+ "concrete": [
+  "concrete",
+  "cement"
+ ],
+ "cement": [
+  "concrete",
+  "cement"
+ ],
+ "xi măng": [
+  "concrete",
+  "cement"
+ ],
+ "nhựa": [
+  "plastic",
+  "dielectric"
+ ],
+ "vinyl": [
+  "plastic",
+  "dielectric"
+ ],
+ "gỗ": [
+  "wood"
+ ],
+ "wood": [
+  "wood"
+ ],
+ "wooden": [
+  "wood"
+ ],
+ "sàn gỗ": [
+  "wood",
+  "floor",
+  "board"
+ ],
+ "ván sàn": [
+  "wood",
+  "floor",
+  "board"
+ ],
+ "parquet": [
+  "wood",
+  "floor",
+  "board"
+ ],
+ "hardwood floor": [
+  "wood",
+  "floor",
+  "board"
+ ],
+ "floorboards": [
+  "wood",
+  "floor",
+  "board"
+ ],
+ "wood floor": [
+  "wood",
+  "floor",
+  "board"
+ ],
+ "gạch": [
+  "tile",
+  "ceramic",
+  "slab",
+  "joint"
+ ],
+ "gạch men": [
+  "tile",
+  "ceramic",
+  "slab",
+  "joint"
+ ],
+ "tile": [
+  "tile",
+  "ceramic",
+  "slab",
+  "joint"
+ ],
+ "tiles": [
+  "tile",
+  "ceramic",
+  "slab",
+  "joint"
+ ],
+ "sờn": [
+  "wear",
+  "worn",
+  "scratch"
+ ],
+ "mòn": [
+  "wear",
+  "worn",
+  "scratch"
+ ],
+ "trầy": [
+  "wear",
+  "worn",
+  "scratch"
+ ],
+ "xước": [
+  "wear",
+  "worn",
+  "scratch"
+ ],
+ "cũ kỹ": [
+  "wear",
+  "worn",
+  "scratch"
+ ],
+ "cũ": [
+  "wear",
+  "worn",
+  "scratch"
+ ],
+ "vết xước": [
+  "wear",
+  "worn",
+  "scratch"
+ ],
+ "vết sờn": [
+  "wear",
+  "worn",
+  "scratch"
+ ],
+ "bạc màu": [
+  "wear",
+  "worn",
+  "scratch"
+ ],
+ "wear": [
+  "wear",
+  "worn",
+  "scratch"
+ ],
+ "worn": [
+  "wear",
+  "worn",
+  "scratch"
+ ],
+ "scratch": [
+  "wear",
+  "worn",
+  "scratch"
+ ],
+ "scratches": [
+  "wear",
+  "worn",
+  "scratch"
+ ],
+ "scuffed": [
+  "wear",
+  "worn",
+  "scratch"
+ ],
+ "aged": [
+  "wear",
+  "worn",
+  "scratch"
+ ],
+ "vintage": [
+  "wear",
+  "worn",
+  "scratch"
+ ],
+ "old": [
+  "wear",
+  "worn",
+  "scratch"
+ ],
+ "used look": [
+  "wear",
+  "worn",
+  "scratch"
+ ],
+ "bụi": [
+  "dirt",
+  "stain",
+  "wear"
+ ],
+ "bẩn": [
+  "dirt",
+  "stain",
+  "wear"
+ ],
+ "vết bẩn": [
+  "dirt",
+  "stain",
+  "wear"
+ ],
+ "dirt": [
+  "dirt",
+  "stain",
+  "wear"
+ ],
+ "dirty": [
+  "dirt",
+  "stain",
+  "wear"
+ ],
+ "dust": [
+  "dirt",
+  "stain",
+  "wear"
+ ],
+ "dusty": [
+  "dirt",
+  "stain",
+  "wear"
+ ],
+ "stain": [
+  "dirt",
+  "stain",
+  "wear"
+ ],
+ "stains": [
+  "dirt",
+  "stain",
+  "wear"
+ ],
+ "ố": [
+  "dirt",
+  "stain",
+  "wear"
+ ],
+ "gỉ": [
+  "oxidized",
+  "rust"
+ ],
+ "rỉ": [
+  "oxidized",
+  "rust"
+ ],
+ "rust": [
+  "oxidized",
+  "rust"
+ ],
+ "rusty": [
+  "oxidized",
+  "rust"
+ ],
+ "nước": [
+  "water",
+  "wet"
+ ],
+ "water": [
+  "water",
+  "wet"
+ ],
+ "ướt": [
+  "water",
+  "wet"
+ ],
+ "wet": [
+  "water",
+  "wet"
+ ],
+ "puddle": [
+  "water",
+  "wet"
+ ],
+ "vũng nước": [
+  "water",
+  "wet"
+ ],
+ "sau mưa": [
+  "water",
+  "wet"
+ ],
+ "rain": [
+  "water",
+  "wet"
+ ],
+ "sơn": [
+  "painted",
+  "coating",
+  "dielectric"
+ ],
+ "paint": [
+  "painted",
+  "coating",
+  "dielectric"
+ ],
+ "painted": [
+  "painted",
+  "coating",
+  "dielectric"
+ ],
+ "varnish": [
+  "painted",
+  "coating",
+  "dielectric"
+ ],
+ "lacquer": [
+  "painted",
+  "coating",
+  "dielectric"
+ ],
+ "vecni": [
+  "painted",
+  "coating",
+  "dielectric"
+ ],
+ "bóng loáng": [
+  "roughness",
+  "response"
+ ],
+ "độ bóng": [
+  "roughness",
+  "response"
+ ],
+ "độ nhám": [
+  "roughness",
+  "response"
+ ],
+ "nhám": [
+  "roughness",
+  "response"
+ ],
+ "gloss": [
+  "roughness",
+  "response"
+ ],
+ "glossy": [
+  "roughness",
+  "response"
+ ],
+ "shiny": [
+  "roughness",
+  "response"
+ ],
+ "matte": [
+  "roughness",
+  "response"
+ ],
+ "roughness": [
+  "roughness",
+  "response"
+ ],
+ "satin": [
+  "roughness",
+  "response"
+ ],
+ "kính": [
+  "glass",
+  "transmissive"
+ ],
+ "glass": [
+  "glass",
+  "transmissive"
+ ],
+ "crystal": [
+  "glass",
+  "transmissive"
+ ],
+ "pha lê": [
+  "glass",
+  "transmissive"
+ ],
+ "transparent": [
+  "glass",
+  "transmissive"
+ ],
+ "trong suốt": [
+  "glass",
+  "transmissive"
+ ],
+ "vải": [
+  "cloth",
+  "woven",
+  "fabric"
+ ],
+ "cloth": [
+  "cloth",
+  "woven",
+  "fabric"
+ ],
+ "textile": [
+  "cloth",
+  "woven",
+  "fabric"
+ ],
+ "cotton": [
+  "cloth",
+  "woven",
+  "fabric"
+ ],
+ "wool": [
+  "cloth",
+  "woven",
+  "fabric"
+ ],
+ "len": [
+  "cloth",
+  "woven",
+  "fabric"
+ ],
+ "velvet": [
+  "cloth",
+  "woven",
+  "fabric"
+ ],
+ "nhung": [
+  "cloth",
+  "woven",
+  "fabric"
+ ],
+ "curtain": [
+  "cloth",
+  "woven",
+  "fabric"
+ ],
+ "rèm": [
+  "cloth",
+  "woven",
+  "fabric"
+ ],
+ "sofa": [
+  "cloth",
+  "woven",
+  "fabric"
+ ],
+ "cushion": [
+  "cloth",
+  "woven",
+  "fabric"
+ ],
+ "gối": [
+  "cloth",
+  "woven",
+  "fabric"
+ ],
+ "kim loại": [
+  "metal",
+  "conductor"
+ ],
+ "gold": [
+  "metal",
+  "conductor"
+ ],
+ "vàng kim": [
+  "metal",
+  "conductor"
+ ],
+ "silver": [
+  "metal",
+  "conductor"
+ ],
+ "bạc": [
+  "metal",
+  "conductor"
+ ],
+ "bronze": [
+  "metal",
+  "conductor"
+ ],
+ "foil": [
+  "metal",
+  "conductor"
+ ],
+ "gốm": [
+  "ceramic",
+  "glaze"
+ ],
+ "sứ": [
+  "ceramic",
+  "glaze"
+ ],
+ "clay": [
+  "ceramic",
+  "glaze"
+ ],
+ "đất nung": [
+  "ceramic",
+  "glaze"
+ ],
+ "terracotta": [
+  "ceramic",
+  "glaze"
+ ],
+ "pottery": [
+  "ceramic",
+  "glaze"
+ ],
+ "giấy": [
+  "corrugated",
+  "cardboard",
+  "board"
+ ],
+ "paper": [
+  "corrugated",
+  "cardboard",
+  "board"
+ ],
+ "cardboard": [
+  "corrugated",
+  "cardboard",
+  "board"
+ ],
+ "hộp giấy": [
+  "corrugated",
+  "cardboard",
+  "board"
+ ],
+ "chữ in": [
+  "decal",
+  "label"
+ ],
+ "logo": [
+  "decal",
+  "label"
+ ],
+ "nhãn": [
+  "decal",
+  "label"
+ ],
+ "label": [
+  "decal",
+  "label"
+ ],
+ "sticker": [
+  "decal",
+  "label"
+ ],
+ "chữ": [
+  "decal",
+  "label"
+ ],
+ "text": [
+  "decal",
+  "label"
+ ],
+ "bị lặp": [
+  "repeat",
+  "footprint",
+  "tile"
+ ],
+ "lặp lại": [
+  "repeat",
+  "footprint",
+  "tile"
+ ],
+ "hoa văn lặp": [
+  "repeat",
+  "footprint",
+  "tile"
+ ],
+ "repeating": [
+  "repeat",
+  "footprint",
+  "tile"
+ ],
+ "repeat": [
+  "repeat",
+  "footprint",
+  "tile"
+ ],
+ "repetition": [
+  "repeat",
+  "footprint",
+  "tile"
+ ],
+ "tiling": [
+  "repeat",
+  "footprint",
+  "tile"
+ ],
+ "bị mờ": [
+  "footprint",
+  "texel",
+  "density"
+ ],
+ "mờ": [
+  "footprint",
+  "texel",
+  "density"
+ ],
+ "blurry": [
+  "footprint",
+  "texel",
+  "density"
+ ],
+ "blurred": [
+  "footprint",
+  "texel",
+  "density"
+ ],
+ "nhoè": [
+  "footprint",
+  "texel",
+  "density"
+ ],
+ "lấp lánh": [
+  "footprint",
+  "texel",
+  "density"
+ ],
+ "shimmer": [
+  "footprint",
+  "texel",
+  "density"
+ ],
+ "moire": [
+  "footprint",
+  "texel",
+  "density"
+ ],
+ "lệch màu": [
+  "parity",
+  "color"
+ ],
+ "sai màu": [
+  "parity",
+  "color"
+ ],
+ "khác màu": [
+  "parity",
+  "color"
+ ],
+ "colour consistency": [
+  "parity",
+  "color"
+ ],
+ "color consistency": [
+  "parity",
+  "color"
+ ],
+ "consistent colour": [
+  "parity",
+  "color"
+ ],
+ "wrong colour": [
+  "parity",
+  "color"
+ ],
+ "giả": [
+  "wear",
+  "response",
+  "roughness"
+ ],
+ "như nhựa": [
+  "wear",
+  "response",
+  "roughness"
+ ],
+ "trông giả": [
+  "wear",
+  "response",
+  "roughness"
+ ],
+ "looks fake": [
+  "wear",
+  "response",
+  "roughness"
+ ],
+ "plasticky": [
+  "wear",
+  "response",
+  "roughness"
+ ],
+ "too clean": [
+  "wear",
+  "response",
+  "roughness"
+ ],
+ "quá sạch": [
+  "wear",
+  "response",
+  "roughness"
+ ],
+ "bóng": [
+  "shadow"
+ ],
+ "bóng đổ": [
+  "shadow"
+ ],
+ "đổ bóng": [
+  "shadow"
+ ],
+ "shadow": [
+  "shadow"
+ ],
+ "shadows": [
+  "shadow"
+ ],
+ "bóng tiếp xúc": [
+  "shadow",
+  "ownership",
+  "contact"
+ ],
+ "contact shadow": [
+  "shadow",
+  "ownership",
+  "contact"
+ ],
+ "ambient occlusion": [
+  "shadow",
+  "ownership",
+  "contact"
+ ],
+ "lơ lửng": [
+  "shadow",
+  "ownership",
+  "contact"
+ ],
+ "nắng": [
+  "sun",
+  "daylight",
+  "outdoor"
+ ],
+ "mặt trời": [
+  "sun",
+  "daylight",
+  "outdoor"
+ ],
+ "sun": [
+  "sun",
+  "daylight",
+  "outdoor"
+ ],
+ "sunny": [
+  "sun",
+  "daylight",
+  "outdoor"
+ ],
+ "sunlight": [
+  "sun",
+  "daylight",
+  "outdoor"
+ ],
+ "sunshine": [
+  "sun",
+  "daylight",
+  "outdoor"
+ ],
+ "outdoor": [
+  "sun",
+  "daylight",
+  "outdoor"
+ ],
+ "outdoors": [
+  "sun",
+  "daylight",
+  "outdoor"
+ ],
+ "ngoài trời": [
+  "sun",
+  "daylight",
+  "outdoor"
+ ],
+ "buổi tối": [
+  "night",
+  "lantern",
+  "practical",
+  "lamp"
+ ],
+ "ban đêm": [
+  "night",
+  "lantern",
+  "practical",
+  "lamp"
+ ],
+ "tối": [
+  "night",
+  "lantern",
+  "practical",
+  "lamp"
+ ],
+ "đêm": [
+  "night",
+  "lantern",
+  "practical",
+  "lamp"
+ ],
+ "evening": [
+  "night",
+  "lantern",
+  "practical",
+  "lamp"
+ ],
+ "night": [
+  "night",
+  "lantern",
+  "practical",
+  "lamp"
+ ],
+ "nighttime": [
+  "night",
+  "lantern",
+  "practical",
+  "lamp"
+ ],
+ "dark": [
+  "night",
+  "lantern",
+  "practical",
+  "lamp"
+ ],
+ "chiều tối": [
+  "dusk",
+  "sunset",
+  "golden"
+ ],
+ "chiều": [
+  "dusk",
+  "sunset",
+  "golden"
+ ],
+ "xế chiều": [
+  "dusk",
+  "sunset",
+  "golden"
+ ],
+ "dusk": [
+  "dusk",
+  "sunset",
+  "golden"
+ ],
+ "twilight": [
+  "dusk",
+  "sunset",
+  "golden"
+ ],
+ "blue hour": [
+  "dusk",
+  "sunset",
+  "golden"
+ ],
+ "sundown": [
+  "dusk",
+  "sunset",
+  "golden"
+ ],
+ "buổi sáng": [
+  "dawn",
+  "cool"
+ ],
+ "sáng sớm": [
+  "dawn",
+  "cool"
+ ],
+ "morning": [
+  "dawn",
+  "cool"
+ ],
+ "dawn": [
+  "dawn",
+  "cool"
+ ],
+ "sunrise": [
+  "dawn",
+  "cool"
+ ],
+ "early morning": [
+  "dawn",
+  "cool"
+ ],
+ "trưa": [
+  "sun",
+  "daylight"
+ ],
+ "noon": [
+  "sun",
+  "daylight"
+ ],
+ "midday": [
+  "sun",
+  "daylight"
+ ],
+ "ban ngày": [
+  "sun",
+  "daylight"
+ ],
+ "daytime": [
+  "sun",
+  "daylight"
+ ],
+ "u ám": [
+  "overcast",
+  "soft"
+ ],
+ "cloudy": [
+  "overcast",
+  "soft"
+ ],
+ "clouds": [
+  "overcast",
+  "soft"
+ ],
+ "mây": [
+  "overcast",
+  "soft"
+ ],
+ "overcast sky": [
+  "overcast",
+  "soft"
+ ],
+ "soft light": [
+  "overcast",
+  "soft"
+ ],
+ "đèn": [
+  "lamp",
+  "practical",
+  "emissive"
+ ],
+ "bulb": [
+  "lamp",
+  "practical",
+  "emissive"
+ ],
+ "bulbs": [
+  "lamp",
+  "practical",
+  "emissive"
+ ],
+ "lamps": [
+  "lamp",
+  "practical",
+  "emissive"
+ ],
+ "candle": [
+  "lamp",
+  "practical",
+  "emissive"
+ ],
+ "nến": [
+  "lamp",
+  "practical",
+  "emissive"
+ ],
+ "neon": [
+  "lamp",
+  "practical",
+  "emissive"
+ ],
+ "led": [
+  "lamp",
+  "practical",
+  "emissive"
+ ],
+ "spotlight": [
+  "lamp",
+  "practical",
+  "emissive"
+ ],
+ "đèn chùm": [
+  "lamp",
+  "practical",
+  "emissive"
+ ],
+ "chandelier": [
+  "lamp",
+  "practical",
+  "emissive"
+ ],
+ "string lights": [
+  "lamp",
+  "practical",
+  "emissive"
+ ],
+ "đèn dây": [
+  "lamp",
+  "practical",
+  "emissive"
+ ],
+ "chói": [
+  "exposure",
+  "highlight",
+  "glare"
+ ],
+ "lóa": [
+  "exposure",
+  "highlight",
+  "glare"
+ ],
+ "glare": [
+  "exposure",
+  "highlight",
+  "glare"
+ ],
+ "dazzle": [
+  "exposure",
+  "highlight",
+  "glare"
+ ],
+ "quá sáng": [
+  "exposure",
+  "highlight",
+  "glare"
+ ],
+ "overexposed": [
+  "exposure",
+  "highlight",
+  "glare"
+ ],
+ "too bright": [
+  "exposure",
+  "highlight",
+  "glare"
+ ],
+ "blown out": [
+  "exposure",
+  "highlight",
+  "glare"
+ ],
+ "bị cháy": [
+  "exposure",
+  "highlight",
+  "glare"
+ ],
+ "quá tối": [
+  "exposure",
+  "intensity"
+ ],
+ "too dark": [
+  "exposure",
+  "intensity"
+ ],
+ "thiếu sáng": [
+  "exposure",
+  "intensity"
+ ],
+ "underexposed": [
+  "exposure",
+  "intensity"
+ ],
+ "phản chiếu": [
+  "reflection",
+  "probe"
+ ],
+ "phản xạ": [
+  "reflection",
+  "probe"
+ ],
+ "reflection": [
+  "reflection",
+  "probe"
+ ],
+ "reflections": [
+  "reflection",
+  "probe"
+ ],
+ "mirror": [
+  "reflection",
+  "probe"
+ ],
+ "gương": [
+  "reflection",
+  "probe"
+ ],
+ "hdri": [
+  "environment",
+  "ibl"
+ ],
+ "hdr": [
+  "environment",
+  "ibl"
+ ],
+ "sky light": [
+  "environment",
+  "ibl"
+ ],
+ "skybox": [
+  "environment",
+  "ibl"
+ ],
+ "bầu trời": [
+  "environment",
+  "ibl"
+ ],
+ "baked light": [
+  "lightmap",
+  "baked"
+ ],
+ "bake light": [
+  "lightmap",
+  "baked"
+ ],
+ "baked": [
+  "lightmap",
+  "baked"
+ ],
+ "nướng ánh sáng": [
+  "lightmap",
+  "baked"
+ ],
+ "lightbake": [
+  "lightmap",
+  "baked"
+ ],
+ "light leak": [
+  "shadow",
+  "volume",
+  "map"
+ ],
+ "light leaks": [
+  "shadow",
+  "volume",
+  "map"
+ ],
+ "lọt sáng": [
+  "shadow",
+  "volume",
+  "map"
+ ],
+ "rò sáng": [
+  "shadow",
+  "volume",
+  "map"
+ ],
+ "peter panning": [
+  "shadow",
+  "volume",
+  "map"
+ ],
+ "ấm cúng": [
+  "warm",
+  "lantern",
+  "golden"
+ ],
+ "cozy": [
+  "warm",
+  "lantern",
+  "golden"
+ ],
+ "cosy": [
+  "warm",
+  "lantern",
+  "golden"
+ ],
+ "warm light": [
+  "warm",
+  "lantern",
+  "golden"
+ ],
+ "ánh sáng ấm": [
+  "warm",
+  "lantern",
+  "golden"
+ ],
+ "moody": [
+  "noir",
+  "key",
+  "dark"
+ ],
+ "kịch tính": [
+  "noir",
+  "key",
+  "dark"
+ ],
+ "dramatic": [
+  "noir",
+  "key",
+  "dark"
+ ],
+ "low key": [
+  "noir",
+  "key",
+  "dark"
+ ],
+ "haze": [
+  "fog",
+  "shaft"
+ ],
+ "khói": [
+  "fog",
+  "shaft"
+ ],
+ "smoke": [
+  "fog",
+  "shaft"
+ ],
+ "mist": [
+  "fog",
+  "shaft"
+ ],
+ "god ray": [
+  "fog",
+  "shaft"
+ ],
+ "nhấp nháy": [
+  "flicker",
+  "stability"
+ ],
+ "flicker": [
+  "flicker",
+  "stability"
+ ],
+ "flickering": [
+  "flicker",
+  "stability"
+ ],
+ "cửa sổ": [
+  "window",
+  "daylight"
+ ],
+ "window": [
+  "window",
+  "daylight"
+ ],
+ "windows": [
+  "window",
+  "daylight"
+ ],
+ "skylight": [
+  "window",
+  "daylight"
+ ],
+ "bạc màu ảnh": [
+  "tone",
+  "mapping",
+  "exposure"
+ ],
+ "washed out": [
+  "tone",
+  "mapping",
+  "exposure"
+ ],
+ "nhợt nhạt": [
+  "tone",
+  "mapping",
+  "exposure"
+ ],
+ "contrast": [
+  "tone",
+  "mapping",
+  "exposure"
+ ],
+ "dây đeo": [
+  "strap",
+  "mating"
+ ],
+ "quai": [
+  "strap",
+  "mating"
+ ],
+ "strap": [
+  "strap",
+  "mating"
+ ],
+ "belt": [
+  "strap",
+  "mating"
+ ],
+ "buckle": [
+  "strap",
+  "mating"
+ ],
+ "khóa cài": [
+  "strap",
+  "mating"
+ ],
+ "ốc": [
+  "fastener",
+  "mating",
+  "assembly"
+ ],
+ "vít": [
+  "fastener",
+  "mating",
+  "assembly"
+ ],
+ "screw": [
+  "fastener",
+  "mating",
+  "assembly"
+ ],
+ "screws": [
+  "fastener",
+  "mating",
+  "assembly"
+ ],
+ "bolt": [
+  "fastener",
+  "mating",
+  "assembly"
+ ],
+ "bolts": [
+  "fastener",
+  "mating",
+  "assembly"
+ ],
+ "bu lông": [
+  "fastener",
+  "mating",
+  "assembly"
+ ],
+ "đinh": [
+  "fastener",
+  "mating",
+  "assembly"
+ ],
+ "bánh răng": [
+  "gear"
+ ],
+ "gears": [
+  "gear"
+ ],
+ "khóa kéo": [
+  "zipper"
+ ],
+ "zip": [
+  "zipper"
+ ],
+ "lối đi": [
+  "clearance",
+  "traversable",
+  "path"
+ ],
+ "walkway": [
+  "clearance",
+  "traversable",
+  "path"
+ ],
+ "passage": [
+  "clearance",
+  "traversable",
+  "path"
+ ],
+ "đi lại": [
+  "clearance",
+  "traversable",
+  "path"
+ ],
+ "chật": [
+  "clearance",
+  "envelope",
+  "spacing"
+ ],
+ "quá chật": [
+  "clearance",
+  "envelope",
+  "spacing"
+ ],
+ "cramped": [
+  "clearance",
+  "envelope",
+  "spacing"
+ ],
+ "crowded": [
+  "clearance",
+  "envelope",
+  "spacing"
+ ],
+ "spacing": [
+  "clearance",
+  "envelope",
+  "spacing"
+ ],
+ "khoảng cách": [
+  "clearance",
+  "envelope",
+  "spacing"
+ ],
+ "lơ lửng trên": [
+  "contact",
+  "support",
+  "gravity"
+ ],
+ "floating": [
+  "contact",
+  "support",
+  "gravity"
+ ],
+ "bay lơ lửng": [
+  "contact",
+  "support",
+  "gravity"
+ ],
+ "xuyên nhau": [
+  "collision",
+  "clearance",
+  "contact",
+  "interpenetration"
+ ],
+ "xuyên qua": [
+  "collision",
+  "clearance",
+  "contact",
+  "interpenetration"
+ ],
+ "đâm xuyên": [
+  "collision",
+  "clearance",
+  "contact",
+  "interpenetration"
+ ],
+ "clipping": [
+  "collision",
+  "clearance",
+  "contact",
+  "interpenetration"
+ ],
+ "intersect": [
+  "collision",
+  "clearance",
+  "contact",
+  "interpenetration"
+ ],
+ "overlapping": [
+  "collision",
+  "clearance",
+  "contact",
+  "interpenetration"
+ ],
+ "overlap": [
+  "collision",
+  "clearance",
+  "contact",
+  "interpenetration"
+ ],
+ "nắng chiều": [
+  "dusk",
+  "sunset",
+  "golden"
+ ],
+ "sáp": [
+  "translucent",
+  "transmissive"
+ ],
+ "wax": [
+  "translucent",
+  "transmissive"
+ ],
+ "candle wax": [
+  "translucent",
+  "transmissive"
+ ],
+ "túi da": [
+  "leather"
+ ],
+ "giày da": [
+  "leather"
+ ],
+ "áo da": [
+  "leather"
+ ],
+ "ví da": [
+  "leather"
+ ],
+ "sofa da": [
+  "leather"
+ ],
+ "nệm da": [
+  "leather"
+ ],
+ "da nâu": [
+  "leather"
+ ],
+ "da đen": [
+  "leather"
+ ],
+ "bao da": [
+  "leather"
+ ],
+ "ghế đá": [
+  "stone"
+ ],
+ "bàn đá": [
+  "stone"
+ ],
+ "tối ưu": [],
+ "tối đa": [],
+ "tối thiểu": [],
+ "chiều cao": [],
+ "chiều rộng": [],
+ "chiều sâu": [],
+ "chiều dài": [],
+ "chiều ngang": [],
+ "hai chiều": [],
+ "một chiều": [],
+ "chiều nay": [],
+ "đường ống": [],
+ "đường kính": [],
+ "đường viền": [],
+ "đường chân trời": [],
+ "đường nét": [],
+ "đường cong": [],
+ "đường mòn": [],
+ "đường may": [],
+ "đường thẳng": [],
+ "chữ nhật": [],
+ "bụi cây": [],
+ "bụi hoa": [],
+ "bụi cỏ": [],
+ "bạc hà": [],
+ "gương mặt": [],
+ "kính mắt": [],
+ "bóng bay": [],
+ "quả bóng": [],
+ "bóng chuyền": [],
+ "ốc sên": [],
+ "đinh lăng": [],
+ "quai hàm": [],
+ "nước ngoài": [],
+ "nước mắt": [],
+ "sứ giả": [],
+ "đại sứ": [],
+ "quả vải": [],
+ "trái vải": [],
+ "đà lạt": [],
+ "sơn trà": [],
+ "len lỏi": [],
+ "men bia": [],
+ "đèn đỏ giao thông": [],
+ "da trời": [],
+ "xanh da trời": [],
+ "da cam": [],
+ "màu da cam": [],
+ "cao su": [],
+ "trà sữa đá": [],
+ "nước cam đá": [],
+ "cafe sữa đá": [],
+ "nước mía đá": [],
+ "soda đá": [],
+ "nước chanh đá": [],
+ "led to": [],
+ "key lime": [],
+ "stone cold": [],
+ "party time": [],
+ "board meeting": [],
+ "cool idea": [],
+ "old man": [],
+ "road to success": [],
+ "ao cuoi": [],
+ "ao dai": [],
+ "áo cưới": [],
+ "áo dài": [],
+ "ao cá": [],
+ "gọi điện": [],
+ "ghế mây": [
+  "woven"
+ ],
+ "mây tre": [
+  "woven"
+ ],
+ "giỏ mây": [
+  "woven"
+ ],
+ "đan mây": [
+  "woven"
+ ],
+ "wicker": [
+  "woven"
+ ],
+ "rattan": [
+  "woven"
+ ],
+ "da": [
+  "leather"
+ ],
+ "ghế da": [
+  "leather"
+ ],
+ "làn da": [
+  "skin"
+ ],
+ "da dẻ": [
+  "skin"
+ ],
+ "nước da": [
+  "skin"
+ ],
+ "màu da": [
+  "skin"
+ ],
+ "da em bé": [
+  "skin"
+ ],
+ "nubuck": [
+  "leather"
+ ],
+ "da giả": [
+  "leather"
+ ],
+ "giả da": [
+  "leather"
+ ],
+ "simili": [
+  "leather"
+ ],
+ "faux leather": [
+  "leather"
+ ],
+ "fake leather": [
+  "leather"
+ ],
+ "vegan leather": [
+  "leather"
+ ],
+ "by day": [
+  "sun",
+  "daylight"
+ ],
+ "sunny day": [
+  "sun",
+  "daylight"
+ ],
+ "marble": [
+  "stone",
+  "slab"
+ ],
+ "cẩm thạch": [
+  "stone",
+  "slab"
+ ],
+ "đá cẩm thạch": [
+  "stone",
+  "slab"
+ ],
+ "terrazzo": [
+  "stone",
+  "slab"
+ ],
+ "đá hoa cương": [
+  "stone",
+  "slab"
+ ],
+ "đá mài": [
+  "stone",
+  "slab"
+ ],
+ "repeats": [
+  "repeat",
+  "footprint",
+  "tile"
+ ],
+ "pattern repeats": [
+  "repeat",
+  "footprint",
+  "tile"
+ ],
+ "lặp hoa văn": [
+  "repeat",
+  "footprint",
+  "tile"
+ ],
+ "thép không gỉ": [
+  "metal",
+  "conductor",
+  "steel"
+ ],
+ "thép không rỉ": [
+  "metal",
+  "conductor",
+  "steel"
+ ],
+ "thép": [
+  "metal",
+  "conductor",
+  "steel"
+ ],
+ "ghế nhung": [
+  "cloth",
+  "woven",
+  "fabric"
+ ],
+ "bọc nhung": [
+  "cloth",
+  "woven",
+  "fabric"
+ ],
+ "đồ gỗ": [
+  "wood"
+ ],
+ "gỗ cũ": [
+  "wood"
+ ],
+ "ssao": [
+  "shadow",
+  "ownership",
+  "contact"
+ ],
+ "ao map": [
+  "shadow",
+  "ownership",
+  "contact"
+ ],
+ "đường ống nước": [],
+ "ống nước": [],
+ "cây hoa sứ": [],
+ "bông sứ": [],
+ "đi đá bóng": [],
+ "chơi đá bóng": [],
+ "sân đá bóng": [],
+ "quả bóng đá": [],
+ "sân bóng đá": [],
+ "trận bóng đá": [],
+ "warm up the engine": [],
+ "ly bia đá": [],
+ "uống bia đá": [],
+ "cà phê muối đá": [],
+ "bạc xỉu đá": [],
+ "bạc xỉu": [],
+ "tối giản": [],
+ "tối màu": [],
+ "màu tối": [],
+ "nước sơn": [
+  "painted",
+  "coating",
+  "dielectric"
+ ],
+ "hồ nước": [
+  "water"
+ ],
+ "after bake": [
+  "parity",
+  "color"
+ ],
+ "after baking": [
+  "parity",
+  "color"
+ ],
+ "sau bake": [
+  "parity",
+  "color"
+ ],
+ "sau khi bake": [
+  "parity",
+  "color"
+ ],
+ "sau khi nướng": [
+  "parity",
+  "color"
+ ],
+ "bát sứ": [
+  "ceramic",
+  "glaze"
+ ],
+ "chén sứ": [
+  "ceramic",
+  "glaze"
+ ],
+ "cốc sứ": [
+  "ceramic",
+  "glaze"
+ ],
+ "ly sứ": [
+  "ceramic",
+  "glaze"
+ ],
+ "đĩa sứ": [
+  "ceramic",
+  "glaze"
+ ],
+ "bình sứ": [
+  "ceramic",
+  "glaze"
+ ],
+ "lọ sứ": [
+  "ceramic",
+  "glaze"
+ ],
+ "tách sứ": [
+  "ceramic",
+  "glaze"
+ ],
+ "bóng đèn": [
+  "lamp",
+  "practical",
+  "emissive"
+ ],
+ "bố trí bàn": [
+  "furniture",
+  "layout"
+ ],
+ "sắp xếp bàn": [
+  "furniture",
+  "layout"
+ ],
+ "bố trí bàn ghế": [
+  "furniture",
+  "layout"
+ ],
+ "kê bàn ghế": [
+  "furniture",
+  "layout"
+ ],
+ "số tam giác": [
+  "triangle",
+  "runtime",
+  "cost"
+ ],
+ "nhiều tam giác": [
+  "triangle",
+  "runtime",
+  "cost"
+ ],
+ "triangle count": [
+  "triangle",
+  "runtime",
+  "cost"
+ ],
+ "polygon count": [
+  "triangle",
+  "runtime",
+  "cost"
+ ],
+ "triangles": [
+  "triangle",
+  "runtime",
+  "cost"
+ ],
+ "polygons": [
+  "triangle",
+  "runtime",
+  "cost"
+ ],
+ "backrest": [
+  "mating",
+  "join",
+  "attachment"
+ ],
+ "seat": [
+  "mating",
+  "join",
+  "attachment"
+ ],
+ "tựa lưng": [
+  "mating",
+  "join",
+  "attachment"
+ ]
+}

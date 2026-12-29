@@ -1,0 +1,39 @@
+{
+  "not_for": [
+    "Scenes that must stay clear-air, where visible beams read as a fault.",
+    "Any claim about real atmospheric scattering coefficients, which needs a sourced optical model."
+  ],
+  "negative_signals": [
+    "clear-air product shot",
+    "measured atmospheric scattering"
+  ],
+  "known_limits": [
+    "Every number in this profile was tuned for ACESFilmic tone mapping at exposure 0.95; under a different tone-mapping curve or exposure the intensities and fog density must be re-derived, not copied.",
+    "Volumetric appearance here is an authored screen-space or mesh approximation, not a scattering simulation; a physically based volumetric integrator will not match these numbers.",
+    "No renderer run for this record; values are authored starting points."
+  ],
+  "record_kind": "creative",
+  "principles": [
+    "A shaft is only visible where something occludes the light. The occluder pattern is therefore part of the lighting design, not scenery placed afterwards.",
+    "Fog density and beam contrast trade against each other. Past roughly 0.08 the far field disappears before the beams become any more legible.",
+    "The beams must land somewhere. A shaft that crosses the frame without producing a bright patch on a floor or a wall reads as a graphic overlay.",
+    "A low key produces long shafts that travel across the frame; a high key produces short vertical ones. The azimuth choice is a composition decision made before any density is tuned.",
+    "Dust motes drifting inside the beam are what separate a volumetric effect from a painted gradient."
+  ],
+  "implementation": [
+    "Declare the key direction once at 12 deg elevation and 110 deg azimuth, and place the openings in the occluder so the shafts cross the composition rather than run parallel to the camera.",
+    "Drive the visible cone with a SpotLight aligned to the same direction; in a candela model with decay 2 a shaft source at 8-12 m needs several hundred cd, which is why its value is far above the directional key's.",
+    "Build the visible volume either as a screen-space radial blur seeded at the light position or as a cone mesh with an additive, depth-soft material; keep the choice explicit because the two behave differently at grazing camera angles.",
+    "Set FogExp2 to 0.06 in a slightly warm grey so the shaft colour and the ambient haze belong to the same source.",
+    "Add 200-400 slow drifting motes confined to the shaft volume at 0.02-0.06 m/s so the beams have interior motion.",
+    "Keep exposure at 0.95; the shafts are the brightest element and a higher exposure blooms them into a single white mass."
+  ],
+  "observable_checks": [
+    "Turning the fog off leaves a normally lit scene, confirming the shafts come from the volume and not from an emissive mesh.",
+    "Each visible shaft terminates in a brighter patch on a receiving surface, and that patch moves when the key azimuth is changed.",
+    "A grayscale screenshot shows the shafts as the highest-value elements, with the diffuse scene at least one stop lower.",
+    "Removing the occluder removes the shafts entirely."
+  ],
+  "sources": [],
+  "origin": "https://github.com/viettranx/3dviz-pro-max/blob/d077e0e68915c25be8e71d74684d3144fd1c2aca/skills/3dviz-pro-max/data/knowledge/lighting-profile/lighting-mood-fog-shafts.json"
+}

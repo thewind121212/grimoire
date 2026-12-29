@@ -1,0 +1,99 @@
+{
+  "applies_when": [
+    "A glTF uses multiple UV sets, atlas regions or KHR_texture_transform."
+  ],
+  "not_for": [
+    "Creating the unique unwrap.",
+    "Virtual texturing outside glTF textureInfo."
+  ],
+  "negative_signals": [
+    "always force AO to uv2",
+    "one padding value for every mip"
+  ],
+  "known_limits": [
+    "No fixed universal gutter.",
+    "Texture.channel behavior is revision-specific.",
+    "No export, import or mip inspection ran."
+  ],
+  "claims": [
+    {
+      "id": "claim.craft-khr-texture-transform",
+      "statement": "KHR_texture_transform adds offset, rotation and scale, applies translation times rotation times scale, and lets extension texCoord override base textureInfo texCoord; it states wrap/range conditions and a fallback UV strategy.",
+      "scope": "Ratified glTF extension; padding remains authored.",
+      "source_refs": [
+        {
+          "source_id": "source.craft-khr-texture-transform",
+          "locator": "Status; Overview; affine transform example; glTF Schema Updates; compatibility implementation note"
+        }
+      ]
+    },
+    {
+      "id": "claim.craft-three-texture-transform-runtime",
+      "statement": "Current GLTFLoader lists KHR_texture_transform support, while Texture documents channel-based UV selection, UV transform properties, filters, mipmaps and wrap controls.",
+      "scope": "Live docs accessed 2026-09-08; imported values require installed-revision inspection.",
+      "source_refs": [
+        {
+          "source_id": "source.modeling-three-gltf-loader",
+          "locator": "Extension support list: KHR_texture_transform"
+        },
+        {
+          "source_id": "source.knowledge-depth-three-texture",
+          "locator": "channel; matrix; matrixAutoUpdate; offset; repeat; rotation; minFilter; magFilter; mipmaps; wrapS; wrapT"
+        }
+      ]
+    }
+  ],
+  "record_kind": "mixed",
+  "principles": [
+    "Resolve base texCoord plus extension override separately from UV transformation.",
+    "Preserve transform order and origin instead of visually retuning imported values.",
+    "Atlas transforms do not create gutters; filtering, mips, compression and wrap can sample neighbours.",
+    "Texture channel naming is revision-specific; do not impose a universal legacy uv2 rule."
+  ],
+  "implementation": [
+    "Author named UV roles and documented gutters; inspect exported JSON.",
+    "Record texture index, base/override texCoord, offset, rotation, scale and sampler; confirm TEXCOORD_n exists.",
+    "Inspect loaded Texture.channel, matrix properties, wrap and filters before overriding.",
+    "Package post-transform fallback UVs, require the extension, or deliberately share texCoord as the specification permits.",
+    "Test numbered asymmetric cells and contrasting gutters through intended mips."
+  ],
+  "observable_checks": [
+    "GLB and loaded texture agree on UV attribute, transform and sampler.",
+    "A rotated override fixture retains orientation and bounds.",
+    "No neighbouring cell bleeds across declared mip/filter/compression conditions.",
+    "Reset restores imported channel and transform without accumulation."
+  ],
+  "sources": [
+    {
+      "id": "source.craft-khr-texture-transform",
+      "url": "https://github.com/KhronosGroup/glTF/blob/main/extensions/2.0/Khronos/KHR_texture_transform/README.md",
+      "title": "Khronos glTF Extension — KHR_texture_transform",
+      "accessed_at": "2026-09-08",
+      "locator": "Status; Overview; affine transform example; glTF Schema Updates; compatibility implementation note",
+      "scope": "Ratified UV transform values, order, texCoord override, sampler/range condition and fallback UV guidance.",
+      "version": "Khronos glTF main-branch extension document accessed 2026-09-08; status Complete, Ratified.",
+      "redistribution": "Link and paraphrased claims only; specification text is not bundled."
+    },
+    {
+      "id": "source.knowledge-depth-three-texture",
+      "url": "https://threejs.org/docs/pages/Texture.html",
+      "title": "Three.js documentation: Texture",
+      "accessed_at": "2026-09-07",
+      "locator": "colorSpace default NoColorSpace; needsUpdate GPU upload; dimensions/format/type cannot change after first use",
+      "scope": "Texture upload and colour-space annotation; not a BRDF derivation.",
+      "version": "Official primary passage independently accessed 2026-09-07; source version is the cited live document.",
+      "redistribution": "Link and independently authored summary only. No source text, images or meshes bundled; no asset redistribution rights asserted."
+    },
+    {
+      "id": "source.modeling-three-gltf-loader",
+      "url": "https://threejs.org/docs/pages/GLTFLoader.html",
+      "title": "Three.js GLTFLoader",
+      "accessed_at": "2026-09-08",
+      "locator": "Description; Extensions; load result scene and animations",
+      "scope": "Documented loader result and built-in support for EXT_mesh_gpu_instancing.",
+      "version": "Unversioned official documentation read 2026-09-08; verify against the installed Three.js version.",
+      "redistribution": "Link and independently authored summary only; documentation is not bundled."
+    }
+  ],
+  "origin": "https://github.com/viettranx/3dviz-pro-max/blob/d077e0e68915c25be8e71d74684d3144fd1c2aca/skills/3dviz-pro-max/data/knowledge/tool-adapter/gltf-texture-transform-atlas-handoff.json"
+}

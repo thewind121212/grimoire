@@ -1,0 +1,476 @@
+{
+  "knowledge.reasoning-clearance-envelopes": {
+    "revision": 1,
+    "kind": "reasoning-rule",
+    "title": "Model clearances as geometry, not as impressions",
+    "phrases": [
+      "maneuvering space",
+      "working clearance",
+      "counter clearance",
+      "khoảng thao tác",
+      "quầy pha chế",
+      "đặt máy pha"
+    ],
+    "summary": "Represent required free space as explicit volumes and test furniture and equipment against them.",
+    "terms": [
+      "circulation clearance",
+      "turning space",
+      "furniture layout check",
+      "clearance",
+      "circulation",
+      "door swing",
+      "layout",
+      "accessibility",
+      "correctness",
+      "architecture"
+    ]
+  },
+  "knowledge.reasoning-world-scale-and-traversal": {
+    "revision": 1,
+    "kind": "reasoning-rule",
+    "title": "Choose the viewing scale before building the world",
+    "phrases": [
+      "walking scale",
+      "eye height",
+      "tầm mắt"
+    ],
+    "summary": "Settle whether the viewer holds the world or stands inside it, because that choice sets units, detail, camera range and collision needs.",
+    "terms": [
+      "diorama or walkable",
+      "traversal scale",
+      "world scale decision",
+      "scale",
+      "diorama",
+      "first person",
+      "orbit camera",
+      "level of detail",
+      "traversal",
+      "advisory",
+      "camera"
+    ]
+  },
+  "knowledge.reasoning-interior-visibility": {
+    "revision": 1,
+    "kind": "reasoning-rule",
+    "title": "Make the buried part of a spatial puzzle visible",
+    "phrases": [
+      "interior sightline",
+      "blocked view",
+      "khuất tầm nhìn"
+    ],
+    "summary": "Give the player a way to see interior and hidden cells, because a three-dimensional puzzle hides most of its own state.",
+    "terms": [
+      "occlusion",
+      "ghosting",
+      "layer view",
+      "interior",
+      "layer slice",
+      "visibility",
+      "spatial reasoning",
+      "advisory",
+      "puzzle",
+      "presentation"
+    ]
+  },
+  "knowledge.reasoning-service-layer-coordination": {
+    "revision": 1,
+    "kind": "reasoning-rule",
+    "title": "Coordinate building systems in one coordinate model",
+    "phrases": [
+      "service routing",
+      "service layers",
+      "đường ống kỹ thuật"
+    ],
+    "summary": "Keep structure and each service system in one shared coordinate model, and detect clashes geometrically rather than visually.",
+    "terms": [
+      "MEP layers",
+      "clash detection",
+      "system coordination",
+      "building services",
+      "MEP",
+      "layers",
+      "coordination",
+      "ceiling void",
+      "correctness",
+      "architecture",
+      "systems"
+    ]
+  },
+  "knowledge.reasoning-terrain-height-authority": {
+    "revision": 2,
+    "kind": "reasoning-rule",
+    "title": "One elevation function owns ground contact",
+    "phrases": [
+      "terrain height",
+      "cao độ sân",
+      "cao độ địa hình"
+    ],
+    "summary": "Use the rendered terrain authority for ground placement, with explicit water levels and separate support surface identities in the same coordinate frame.",
+    "terms": [
+      "terrain height authority",
+      "single height field",
+      "grounding placement",
+      "pond water level and shoreline",
+      "terrain",
+      "height field",
+      "ground contact",
+      "scatter placement",
+      "displacement",
+      "walkable surface",
+      "pond",
+      "shoreline",
+      "water surface coverage",
+      "basin floor",
+      "water level",
+      "correctness",
+      "placement"
+    ]
+  },
+  "knowledge.reasoning-settlement-function-variation": {
+    "revision": 1,
+    "kind": "reasoning-rule",
+    "title": "Vary buildings by what happens inside them",
+    "phrases": [
+      "settlement layout",
+      "bố cục cụm nhà"
+    ],
+    "summary": "Differentiate structures by their program, materials and site rather than by random size and rotation jitter.",
+    "terms": [
+      "functional variation",
+      "building program",
+      "village differentiation",
+      "village",
+      "settlement",
+      "silhouette",
+      "variation",
+      "vernacular",
+      "advisory",
+      "environment",
+      "object-craft"
+    ]
+  },
+  "knowledge.navigable-density-rest-areas": {
+    "revision": 1,
+    "kind": "composition-profile",
+    "title": "Navigable density with visual rest areas",
+    "phrases": [
+      "visual density",
+      "rest areas",
+      "mật độ bố trí",
+      "chỗ nghỉ"
+    ],
+    "summary": "Organize a dense scene into readable clusters, low-demand rest views and bounded navigation targets so exploration reveals detail without trapping the camera or erasing hierarchy.",
+    "terms": [
+      "dense scene breathing room",
+      "camera navigation rest zones",
+      "inspectable clutter composition",
+      "navigable density",
+      "visual rest area",
+      "camera target bounds",
+      "dense scene hierarchy",
+      "orientation recovery",
+      "density",
+      "navigation",
+      "rest-area"
+    ]
+  },
+  "knowledge.hero-and-context": {
+    "revision": 1,
+    "kind": "composition-profile",
+    "title": "Hero object with supporting context",
+    "phrases": [
+      "focal point",
+      "hero composition",
+      "điểm nhấn",
+      "chủ thể chính"
+    ],
+    "summary": "Give an important object enough visual space to communicate its construction without losing its role in the scene.",
+    "terms": [
+      "hero object",
+      "detail hierarchy",
+      "close-up framing",
+      "hero-and-context"
+    ]
+  },
+  "knowledge.terrain-landmark-rhythm": {
+    "revision": 1,
+    "kind": "composition-profile",
+    "title": "Terrain and landmark rhythm",
+    "phrases": [
+      "landscape landmarks",
+      "mốc cảnh quan"
+    ],
+    "summary": "Compose varied elevations and routes around a readable hierarchy of landmarks.",
+    "terms": [
+      "organic village layout",
+      "terrain elevation",
+      "landmark hierarchy",
+      "terrain-landmark-rhythm"
+    ]
+  },
+  "knowledge.environmental-story-clue-layers": {
+    "revision": 1,
+    "kind": "theme-profile",
+    "title": "Layer environmental story clues by scale and reveal",
+    "phrases": [
+      "lived in",
+      "human traces",
+      "dấu vết sinh hoạt",
+      "dấu vết sử dụng"
+    ],
+    "summary": "Stage fictional story evidence as large spatial consequence, mid-scale activity traces and close inspection details whose reveal state stays coherent.",
+    "terms": [
+      "environmental storytelling layers",
+      "spatial story clue hierarchy",
+      "inspectable scene clues",
+      "story clue",
+      "spatial consequence",
+      "activity trace",
+      "inspection detail",
+      "reveal order",
+      "narrative state",
+      "reset",
+      "environmental-storytelling",
+      "story-clues",
+      "reveal-state"
+    ]
+  },
+  "knowledge.modular-theme-variation-without-cloning": {
+    "revision": 1,
+    "kind": "theme-profile",
+    "title": "Modular theme variation without cloning",
+    "phrases": [
+      "repeated props",
+      "repeated furniture",
+      "đồ vật lặp"
+    ],
+    "summary": "Create coherent variation from compatible modules, role-driven proportions, local story state and deterministic choices instead of scattering identical clones or random decoration.",
+    "terms": [
+      "deterministic themed variants",
+      "modular kit storytelling",
+      "variation grammar without repetition",
+      "module socket",
+      "variant family",
+      "deterministic seed",
+      "role-based variation",
+      "silhouette rhythm",
+      "shared identity",
+      "layout constraint",
+      "modular-variation",
+      "deterministic-seed",
+      "environment-kit"
+    ]
+  },
+  "knowledge.three-instanced-scenery-adapter": {
+    "revision": 2,
+    "kind": "tool-adapter",
+    "title": "Instanced mesh for repeated scenery",
+    "phrases": [
+      "instanced scenery",
+      "instancedmesh",
+      "lặp nhiều cây"
+    ],
+    "summary": "Draw many copies of one geometry through instance matrices, and keep those matrices from pretending each copy is a simulated body.",
+    "terms": [
+      "InstancedMesh setMatrixAt",
+      "instanceMatrix needsUpdate",
+      "repeated props",
+      "InstancedMesh",
+      "instanceMatrix",
+      "setMatrixAt",
+      "setColorAt",
+      "draw calls",
+      "repeated scenery",
+      "three",
+      "instancing",
+      "scenery"
+    ]
+  },
+  "knowledge.camera-authored-viewpoints-and-reset": {
+    "revision": 1,
+    "kind": "presentation-profile",
+    "title": "Named viewpoints, a rest pose and one honest reset",
+    "phrases": [
+      "saved viewpoint",
+      "reset view",
+      "góc nhìn mở đầu",
+      "góc nhìn mặc định"
+    ],
+    "summary": "Author four named views - overview, hero, close-up, mid-motion - park the scene on a three-quarter rest pose rather than a dead-centre eye-level one, and make reset return the camera without touching scene state.",
+    "terms": [
+      "camera presets",
+      "reset view",
+      "establishing shot",
+      "named views",
+      "camera viewpoints",
+      "rest pose",
+      "three-quarter view",
+      "field of view",
+      "overview framing",
+      "close-up view",
+      "mid-motion view",
+      "home camera",
+      "camera",
+      "viewpoints",
+      "camera-presets",
+      "reset-view",
+      "establishing-shot",
+      "field-of-view"
+    ]
+  },
+  "knowledge.camera-orbit-follow-rig": {
+    "revision": 1,
+    "kind": "composition-profile",
+    "title": "Orbit rig that follows a moving subject until the user takes over",
+    "phrases": [
+      "follow camera",
+      "orbit camera",
+      "camera bám theo"
+    ],
+    "summary": "Orbit the camera around a subject with damping and clamped limits, tween focus over 0.9 s, keep following a moving character, and hand control back the moment the user drags.",
+    "terms": [
+      "third-person camera",
+      "follow cam",
+      "chase camera",
+      "orbit camera",
+      "follow camera",
+      "camera rig",
+      "camera behind character",
+      "polar angle clamp",
+      "orbit damping",
+      "focus tween",
+      "reset pose",
+      "home view",
+      "dolly distance",
+      "camera",
+      "orbit",
+      "follow",
+      "third-person",
+      "camera-rig",
+      "orbitcontrols"
+    ]
+  },
+  "recipe.studio-furniture-layout": {
+    "revision": 1,
+    "kind": "recipe",
+    "title": "Studio furniture layout and clearance",
+    "phrases": [
+      "furniture layout",
+      "place furniture",
+      "bố trí nội thất",
+      "bố trí bàn ghế",
+      "seating",
+      "table layout",
+      "seating layout",
+      "bàn ghế",
+      "xếp bàn ghế",
+      "bố trí chỗ ngồi"
+    ],
+    "summary": "Arrange furniture in a measured authored room with visible footprint and door-sweep checks.",
+    "terms": [
+      "interior arrangement",
+      "room layout editor",
+      "studio room",
+      "furniture footprint",
+      "door swing",
+      "clearance",
+      "layout"
+    ]
+  },
+  "recipe.stair-flight-geometry": {
+    "revision": 1,
+    "kind": "recipe",
+    "title": "Stair flight geometry and handrail height",
+    "phrases": [
+      "stair flight",
+      "cầu thang"
+    ],
+    "summary": "Generate a stair from riser and tread dimensions and check it against published provisions instead of eyeballing it.",
+    "terms": [
+      "stair riser and tread",
+      "handrail height",
+      "flight geometry",
+      "riser height",
+      "tread depth",
+      "stair flight",
+      "handrail",
+      "nosing",
+      "landing",
+      "floor to floor",
+      "headroom",
+      "stairs",
+      "circulation",
+      "dimensions"
+    ]
+  },
+  "recipe.museum-route-object-inspection": {
+    "revision": 1,
+    "kind": "recipe",
+    "title": "Accessible museum route and object inspection",
+    "phrases": [
+      "visitor route",
+      "tuyến tham quan"
+    ],
+    "summary": "Build a navigable gallery whose route, landmarks and exhibit inspection stay connected, with equivalent controls for essential spatial actions and venue-specific clearance assumptions kept explicit.",
+    "terms": [
+      "museum exhibit navigation",
+      "accessible virtual gallery",
+      "inspectable exhibition route",
+      "museum circulation route",
+      "exhibit station",
+      "gallery landmark",
+      "accessible spatial controls",
+      "object inspection",
+      "return view",
+      "museum",
+      "exhibition",
+      "accessible-navigation",
+      "object-inspection",
+      "spatial-orientation"
+    ]
+  },
+  "recipe.night-market-street": {
+    "revision": 1,
+    "kind": "recipe",
+    "title": "Night market street with layered light",
+    "phrases": [
+      "night market",
+      "chợ đêm"
+    ],
+    "summary": "Build a dense street where the lighting is made of many small owned sources and the crowd flows along readable lanes.",
+    "terms": [
+      "night market",
+      "street scene",
+      "practical lights",
+      "stall",
+      "practical light",
+      "awning",
+      "crowd flow",
+      "signage",
+      "street furniture",
+      "atmosphere",
+      "street",
+      "night",
+      "market"
+    ]
+  },
+  "recipe.courtyard-house-cutaway": {
+    "revision": 1,
+    "kind": "recipe",
+    "title": "Courtyard house cutaway",
+    "phrases": [
+      "courtyard house",
+      "nhà sân trong"
+    ],
+    "summary": "Reveal a fictional courtyard dwelling while keeping room boundaries and levels legible.",
+    "terms": [
+      "house sectional model",
+      "architectural dollhouse",
+      "courtyard",
+      "floor slab",
+      "wall opening",
+      "section plane",
+      "room boundary"
+    ]
+  }
+}

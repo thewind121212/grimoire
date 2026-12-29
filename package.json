@@ -1,0 +1,24 @@
+{
+  "name": "grimoire",
+  "version": "1.0.0",
+  "description": "Grimoire is a plugin for Claude Code. It makes 3D objects and 3D places for web pages from photos or from a text description.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/thewind121212/grimoire.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/thewind121212/grimoire/issues"
+  },
+  "homepage": "https://github.com/thewind121212/grimoire#readme",
+  "dependencies": {
+    "playwright-core": "^1.66.1"
+  }
+}

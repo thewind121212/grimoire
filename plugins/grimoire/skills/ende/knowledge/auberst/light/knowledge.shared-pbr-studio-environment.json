@@ -1,0 +1,86 @@
+{
+  "not_for": [
+    "Views where colour carries data and any shading would corrupt the reading.",
+    "Outdoor scenes whose whole point is a directional sun and sky."
+  ],
+  "negative_signals": [
+    "quantitative colour encoding must not be shaded",
+    "flat diagram with no lighting"
+  ],
+  "known_limits": [
+    "Using a physically based material model and an environment does not make a render photometrically accurate; brightness units, exposure and display transform all remain open decisions.",
+    "The scene-level environment behaviour cited here is documented for one renderer and does not describe how other engines resolve material-level and scene-level environments.",
+    "Authored reusable guidance; no runtime artifact or rendered result has been observed for this record."
+  ],
+  "claims": [
+    {
+      "id": "claim.shared-scene-environment-scope",
+      "statement": "In one widely used renderer a scene-level environment map is applied to all physical materials in the scene but does not overwrite an environment map already assigned on a material, environment intensity and rotation affect only that environment, and background blurriness and background intensity affect only the visible background rather than the lighting.",
+      "scope": "Documented scene properties of one library as of the access date. They describe where environment lighting is resolved and what the background controls do not affect; they make no photometric claim.",
+      "source_refs": [
+        {
+          "source_id": "source.shared-depth-three-scene",
+          "locator": "environment; environmentIntensity; environmentRotation; backgroundBlurriness; backgroundIntensity"
+        }
+      ]
+    },
+    {
+      "id": "claim.shared-metallic-basecolor-meaning",
+      "statement": "In the glTF 2.0 metallic-roughness model the base colour is interpreted differently by metalness: for a metal it is the measured reflectance at normal incidence, while for a non-metal it is the reflected diffuse colour and a fixed linear value of four percent is used for normal-incidence reflectance, which cannot be specified separately.",
+      "scope": "Normative material-model text of the glTF 2.0 specification, read from the Khronos specification source. It defines how one parameter set is interpreted; it does not assert that any authored value matches a measured material.",
+      "source_refs": [
+        {
+          "source_id": "source.shared-depth-gltf-spec",
+          "locator": "Materials > Metallic-Roughness Material"
+        }
+      ]
+    }
+  ],
+  "record_kind": "mixed",
+  "principles": [
+    "In a metallic-roughness workflow the environment is the main light source for reflective materials. A metal with nothing around it to reflect has almost nothing to show, which is why isolated metal renders as dull grey.",
+    "The environment is a light, not a backdrop. Deciding what the object reflects is a lighting decision even when the environment is never visible behind the object.",
+    "Discrete lights should have a stated job: a highlight the environment cannot place, a separation rim, or a shadow that grounds the object. A light without a job usually flattens the result.",
+    "Roughness is what turns a light into a shape. A narrow highlight reads as polish, a broad one reads as satin, and reading the difference requires an environment with real variation rather than a uniform grey dome.",
+    "The same environment applied to every object in a comparison is what makes the comparison fair. Changing the environment between variants changes the conclusion."
+  ],
+  "implementation": [
+    "Choose the environment first and state what it represents: a soft box array, an interior, an open sky. Give it real large-scale variation, since a perfectly uniform environment removes the reflections that read as material.",
+    "Apply the environment at the scene level so all physically based materials receive it consistently, and be aware that a material carrying its own explicit environment map will not be overridden by the scene-level setting.",
+    "Control environment brightness through its own intensity, and control the visible backdrop separately, so the lighting can be adjusted without changing what the viewer sees behind the object.",
+    "Rotate the environment to place its bright regions where the object needs a highlight; this is usually a faster and more reversible control than moving several discrete lights.",
+    "Add at most a small number of named discrete lights, each with a written purpose, and check whether removing each one changes anything the record cares about.",
+    "Give the object light from below by a named mechanism rather than by assuming a floor will bounce it: an environment contribution, a baked or global-illumination solution, or an explicit weak fill light. A direct-light rasteriser produces no bounce from an ordinary visible floor, and a floating object with nothing from below reads as a cut-out.",
+    "Keep the environment fixed while material variants are being judged, and change one thing at a time."
+  ],
+  "observable_checks": [
+    "Turning the object shows a moving highlight whose width matches the roughness the record assigns to each part.",
+    "A metal part and a painted part at the same base colour are still distinguishable, and remain distinguishable when the environment is rotated.",
+    "Removing each named discrete light produces a visible loss the record can name; a light whose removal changes nothing is not doing the job it claims.",
+    "Every object in a comparison is under the same environment, with the same intensity and rotation.",
+    "Raising environment intensity brightens the reflections and the diffuse response together, and does not silently change the visible backdrop unless that was intended."
+  ],
+  "sources": [
+    {
+      "id": "source.shared-depth-gltf-spec",
+      "url": "https://raw.githubusercontent.com/KhronosGroup/glTF/main/specification/2.0/Specification.adoc",
+      "title": "Khronos glTF 2.0 Specification (AsciiDoc source)",
+      "accessed_at": "2026-09-07",
+      "locator": "Coordinate System and Units; Geometry > Meshes; Geometry > Skins > Skinned Mesh Attributes; Materials > Metallic-Roughness Material; Materials > Double Sided; Materials > Point and Line Materials; Animations",
+      "scope": "Normative asset semantics for axes, units, mesh primitives, linear blend skinning and the metallic-roughness material model, together with the runtime interpretation the specification does prescribe for them, such as back-face culling and reversed back-face normals for double-sided materials. It does not guarantee image quality or physical accuracy, and it defines no application behavior beyond those requirements.",
+      "version": "main-branch AsciiDoc source of the glTF 2.0 Specification, retrieved 2026-09-07. The registry HTML mirror at registry.khronos.org returned HTTP 403 to this session's fetch tool, so the Khronos-published source file was read instead.",
+      "redistribution": "Specification text is published by Khronos under CC-BY 4.0; only independently written summaries are stored here, no specification text is bundled."
+    },
+    {
+      "id": "source.shared-depth-three-scene",
+      "url": "https://threejs.org/docs/pages/Scene.html",
+      "title": "Three.js documentation: Scene",
+      "accessed_at": "2026-09-07",
+      "locator": "environment; background; backgroundBlurriness; backgroundIntensity; environmentIntensity; environmentRotation",
+      "scope": "Documented scene-level environment and background properties and their stated limits. Not a photometric calibration.",
+      "version": "Unversioned official web documentation read 2026-09-07; verify against the installed package version before implementation.",
+      "redistribution": "Linked, not copied. Summaries are independently written."
+    }
+  ],
+  "origin": "https://github.com/viettranx/3dviz-pro-max/blob/d077e0e68915c25be8e71d74684d3144fd1c2aca/skills/3dviz-pro-max/data/knowledge/lighting-profile/shared-pbr-studio-environment.json"
+}

@@ -1,0 +1,41 @@
+{
+  "applies_when": [
+    "Counter, wall, planter, floor of concrete."
+  ],
+  "not_for": [
+    "Painted plaster."
+  ],
+  "principles": [
+    "Three different materials: cast, ground, slab. Choose one before choosing a scan.",
+    "Large soft clouds of tone matter more than fine noise."
+  ],
+  "implementation": [
+    "Cast counter, used in a finished cafe: tint #8f8d85, scan of cast concrete with keep 0.6, roughness 0.5 with 0.5 variation, relief 0.7, clouds 0.22. Air holes: 1 to 10 mm, sharp, round or irregular, of mixed size, few on a flat top. Holes of one size and direction look stamped.",
+    "Ground floor of the same cafe: tint #a3a199, keep 0.8, roughness 0.34 with 0.45 variation, relief 0.4, scratches 0.14, joints every 300 cm, 0.4 wide. Mirror the room with a blur of 2 to 3.",
+    "Edges are cast with a small firm bevel (1 cm). A chip is hard, angular and shows rougher concrete inside; soft dents along the edge look like melted wax."
+  ],
+  "observable_checks": [
+    "Close: holes have depth at a low light and are not black dots.",
+    "Far: clouds visible, no repeated blotch.",
+    "Floor: a lamp or window shows softly in it."
+  ],
+  "known_limits": [
+    "Values belong to one cafe scene and its light. Their keep is higher than the 0.2 to 0.3 that references/layers.md advises for other scans of concrete: compare with the photo."
+  ],
+  "sources": [
+    {
+      "id": "source.concrete-bugholes",
+      "type": "reference-example",
+      "title": "Bugholes in Concrete",
+      "url": "https://giatecscientific.com/education/bugholes-in-concrete",
+      "scope": "Surface voids usually do not exceed 15 mm in diameter."
+    },
+    {
+      "id": "source.cafe-surfaces",
+      "type": "project-format",
+      "title": "Surface recipes of a finished cafe scene",
+      "scope": "Recipes quay and san."
+    }
+  ],
+  "origin": "tools/knowledge/local.json"
+}

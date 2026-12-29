@@ -1,0 +1,55 @@
+{
+  "applies_when": [
+    "Inline planar rigid linkage with fixed crank center, positive crank radius r and rod length l>r; slider travels on the x axis and crank angle is prescribed."
+  ],
+  "not_for": [
+    "Not offset linkages, compliance, bearing clearance, combustion or torque-driven dynamics."
+  ],
+  "negative_signals": [
+    "Not offset linkages, compliance, bearing clearance, combustion or torque-driven dynamics."
+  ],
+  "known_limits": [
+    "Not offset linkages, compliance, bearing clearance, combustion or torque-driven dynamics.",
+    "Authored reusable guidance; no solver or rendered artifact has been tested for this record."
+  ],
+  "claims": [
+    {
+      "id": "claim.knowledge-slider-crank-closure",
+      "statement": "A slider-crank converts crank rotation into reciprocating slider translation. MathWorks specifies positive crank radius and a rod longer than that radius; aligned crank/rod positions are dead centers whose dynamic passage depends on inertia. The ideal geometric illustration here omits the documented block compliance.",
+      "scope": "Inline planar rigid linkage with fixed crank center, positive crank radius r and rod length l>r; slider travels on the x axis and crank angle is prescribed.",
+      "source_refs": [
+        {
+          "source_id": "source.object-physics-slider-crank-closure",
+          "locator": "Description; Crank radius, Rod length and Crank inertia parameters"
+        }
+      ]
+    }
+  ],
+  "record_kind": "mixed",
+  "principles": [
+    "Prescribed crank rotation is kinematics; it does not predict motor torque, piston pressure or inertial passage through a dead center.",
+    "All pins and the slider derive from one angle; independently easing the piston would break loop closure."
+  ],
+  "implementation": [
+    "Own r,l in metres, theta in radians and optional prescribed omega in rad/s. With O=(0,0), A=(r cos(theta),r sin(theta)), use B=(r cos(theta)+sqrt(l*l-r*r*sin(theta)^2),0), fixing the positive-root assembly branch. This equation is the authored geometric solution of |B-A|=l.",
+    "Compute rod pose from endpoints A,B; build its physical thickness about that axis and keep both pin centers attached. Decorative spacers may separate parts in depth without changing joint coordinates. Show theta and B.x from model state.",
+    "Scrub theta or advance theta by the prescribed clock; do not divide by slider velocity at reversal. Validate finite inputs and l>r. Pause retains angle; reset restores dimensions, angle and clock."
+  ],
+  "observable_checks": [
+    "For r=0.1 m,l=0.3 m verify B.x=0.4 m at theta=0 and 0.2 m at pi; both are aligned dead centers.",
+    "Across a cycle, verify |A|=r, |B-A|=l and B.y=0 within a declared length tolerance; no branch flip at pi/2 or 3pi/2."
+  ],
+  "sources": [
+    {
+      "id": "source.object-physics-slider-crank-closure",
+      "url": "https://www.mathworks.com/help/simscape/ref/slidercrank.html",
+      "title": "MathWorks — Slider-Crank",
+      "accessed_at": "2026-09-07",
+      "locator": "Description; Crank radius, Rod length and Crank inertia parameters",
+      "scope": "Inline planar rigid linkage with fixed crank center, positive crank radius r and rod length l>r; slider travels on the x axis and crank angle is prescribed.",
+      "version": "Web documentation accessed 2026-09-07; introduced R2019a",
+      "redistribution": "Link and independently authored summary only; no source text or assets bundled."
+    }
+  ],
+  "origin": "https://github.com/viettranx/3dviz-pro-max/blob/d077e0e68915c25be8e71d74684d3144fd1c2aca/skills/3dviz-pro-max/data/knowledge/motion-profile/slider-crank-closure.json"
+}

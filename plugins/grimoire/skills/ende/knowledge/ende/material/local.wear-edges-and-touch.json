@@ -1,0 +1,40 @@
+{
+  "applies_when": [
+    "Anything meant to have been used: metal, leather, painted wood, handles."
+  ],
+  "not_for": [
+    "New goods in a shop window or packaging."
+  ],
+  "principles": [
+    "Write down who touches the thing, where and how often. A mark without that sentence goes.",
+    "What shows below matters: brass below chrome, wood below paint, paler hide below dye."
+  ],
+  "implementation": [
+    "Edges: take the mask from how far the normal lies between two faces, then multiply by two noises (about 1 cm and 3 mm). Corners where three faces meet wear first.",
+    "Hands: lower roughness by 0.1 to 0.15 round handles and dials. Colour changes little.",
+    "Dirt: only in inner corners, grooves and along seams, mixed no more than 0.4; never on edges.",
+    "Film: a broad, weak change of tone (up to 0.4) on large metal faces breaks the showroom look.",
+    "Worked out per point it needs points near the edge: a box with corners only gets a flat tint. Use a picture or more rows of points there."
+  ],
+  "observable_checks": [
+    "From the normal distance nobody can name a single scratch; from close the edges differ from each other.",
+    "Switch the masks on one by one: dirt and rubbed edges never lie in the same place.",
+    "Look at the baked version: thin wear is the first thing lost when triangles are saved."
+  ],
+  "known_limits": [
+    "Strengths come from one film camera and one cafe judged by eye. A lighter or darker material needs its own."
+  ],
+  "sources": [
+    {
+      "id": "source.cafe-surfaces",
+      "type": "project-format",
+      "title": "Surface recipes of a finished cafe scene",
+      "scope": "Strengths in that scene: scratch up to 0.14, hands 0.06 to 0.3, dirt 0.15 to 0.4."
+    },
+    {
+      "type": "author-guidance",
+      "scope": "Working advice of this skill. No product data."
+    }
+  ],
+  "origin": "tools/knowledge/local.json"
+}

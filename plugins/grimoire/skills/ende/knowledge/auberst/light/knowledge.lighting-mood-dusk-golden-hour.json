@@ -1,0 +1,37 @@
+{
+  "not_for": [
+    "Interiors lit by controlled fixtures rather than by the sky.",
+    "Scenes that must state a real solar elevation for a date and latitude, which needs a sourced solar model."
+  ],
+  "negative_signals": [
+    "indoor studio product shot",
+    "quantitative solar position for a date and latitude"
+  ],
+  "known_limits": [
+    "Every number in this profile was tuned for ACESFilmic tone mapping at exposure 0.9; under a different tone-mapping curve or exposure the intensities and fog density must be re-derived, not copied.",
+    "No renderer run for this record; values are authored starting points."
+  ],
+  "record_kind": "creative",
+  "principles": [
+    "A low sun is a shape tool. At 6 deg elevation shadows run several times the height of their casters, and those shadows describe the ground plane better than any texture.",
+    "The warmth must be paid for with a cool counterpart. A warm key alone reads as an orange filter; a warm key against a blue sky fill reads as time of day.",
+    "The sun disc is the brightest thing in frame and everything else is graded relative to it, which is why exposure sits below 1 rather than the key being lowered.",
+    "Fog colour belongs to the horizon band, not to the zenith. Matching it makes distance dissolve into the sunset instead of into haze."
+  ],
+  "implementation": [
+    "Declare the sun direction once (elevation 6 deg, azimuth 250 deg) and drive the key, the rim and any painted-in shading from that single value.",
+    "Set the fill as a HemisphereLight with a cool sky and a warm-dark ground so undersides pick up bounce colour instead of going neutral.",
+    "Add the rim as a second weak DirectionalLight roughly opposite the key with castShadow false; it separates silhouettes from the sky without creating a competing shadow set.",
+    "Fit the shadow camera to the visible scene extent (20 m here); an oversized extent wastes the 2048 map and produces the stair-stepping usually blamed on bias.",
+    "Use normalBias 0.03 to remove shadow acne on curved surfaces before reaching for a larger negative bias, which detaches contact shadows.",
+    "Keep exposure at 0.9 and tune the key intensity against it; raising exposure to brighten the shade will clip the sky."
+  ],
+  "observable_checks": [
+    "Shadows on a common flat receiver run parallel and are at least three times the caster height, confirming the stated elevation.",
+    "A grayscale screenshot still separates lit from shaded planes, confirming the read does not depend on colour alone.",
+    "The shaded side of a neutral object samples as cool and non-zero, confirming the sky fill is present.",
+    "Turning fog off changes distance separation but leaves foreground exposure unchanged."
+  ],
+  "sources": [],
+  "origin": "https://github.com/viettranx/3dviz-pro-max/blob/d077e0e68915c25be8e71d74684d3144fd1c2aca/skills/3dviz-pro-max/data/knowledge/lighting-profile/lighting-mood-dusk-golden-hour.json"
+}

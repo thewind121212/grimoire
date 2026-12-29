@@ -1,0 +1,65 @@
+{
+  "applies_when": [
+    "A metallic-roughness material looks too glossy, flat, dark, tinted or incorrectly occluded after export."
+  ],
+  "not_for": [
+    "Declaring two renderers pixel-identical.",
+    "Choosing an artistic material without a parity question."
+  ],
+  "negative_signals": [
+    "beauty render proves channel correctness",
+    "display every data map as sRGB color",
+    "AO should darken direct lights"
+  ],
+  "known_limits": [
+    "A channel inspection does not prove artistic match or identical pixels across Blender and Three.js.",
+    "Extensions and custom shaders may add roles beyond core metallic-roughness and require their own declared diagnostics.",
+    "Authored source-checked diagnostic guidance; no material export, upload or render was run."
+  ],
+  "claims": [
+    {
+      "id": "claim.delivery-gltf-pbr-channel-roles",
+      "statement": "Core glTF metallic-roughness materials encode base-color texture RGB with the sRGB transfer function, pack roughness in the green and metalness in the blue channel of a linear metallicRoughnessTexture, use the red channel of an occlusion texture for indirect-light occlusion, and define tangent-space normal textures with linear RGB component mapping.",
+      "scope": "Core glTF 2.0 texture roles; material factors, UV binding, renderer lighting and extensions must also be inspected.",
+      "source_refs": [
+        {
+          "source_id": "source.shared-depth-gltf-spec",
+          "locator": "Materials > Metallic-Roughness Material; Additional Textures: normal, occlusion, emissive"
+        }
+      ]
+    }
+  ],
+  "record_kind": "mixed",
+  "principles": [
+    "Separate raw-data inspection from shaded-response inspection. A grayscale channel view confirms stored values and binding; a neutral PBR fixture confirms how factors, lights and view direction use them.",
+    "Inspect one material and one role at a time while keeping geometry, UV selection, environment, direct lights, exposure, tone mapping and output transform recorded.",
+    "Treat base color and emissive RGB as encoded color inputs, and metallic, roughness, occlusion and normal data as non-color roles under the glTF contract.",
+    "A packed texture file is not one semantic image: report the channel assigned to each role and ignore unused channels only when the target material contract does."
+  ],
+  "implementation": [
+    "Inventory the source material, exported glTF material and loaded runtime material by stable node/material IDs. Record texture URI or embedded image identity, role, channel, coordinate set, transform, sampler, scalar factor and color-space annotation.",
+    "Provide disposable raw views for base-color RGB/alpha, metallic blue, roughness green, occlusion red, normal RGB and emissive RGB. Label whether values are shown encoded or decoded; do not run data maps through a color interpretation silently.",
+    "Provide a separate neutral shaded fixture with fixed camera, diffuse/specular light directions, environment, exposure and display transform. Toggle one role or factor at a time through cloned diagnostics while production material remains unchanged.",
+    "Check ORM channel packing against the material bindings, then inspect normal orientation and occlusion behavior separately. Use the linked handoff records for Blender node-to-glTF translation and tangent basis.",
+    "Reset restores original materials and shared textures, removes clones and returns lighting, exposure and tone mapping to the captured baseline."
+  ],
+  "observable_checks": [
+    "Use a synthetic texture with distinct red, green and blue ramps; raw views and bindings identify occlusion, roughness and metalness without relying on the final shaded appearance.",
+    "Toggle base color, roughness, metallic, normal, occlusion and emissive roles one at a time under a fixed fixture; only the declared material response changes.",
+    "Switch a color input between correct and deliberately wrong transfer annotation while leaving data maps unchanged; the report names the role and annotation rather than calling the whole material dark.",
+    "Exit inspection and compare material IDs, texture references, factors, environment, exposure and display transform with the captured baseline."
+  ],
+  "sources": [
+    {
+      "id": "source.shared-depth-gltf-spec",
+      "url": "https://raw.githubusercontent.com/KhronosGroup/glTF/main/specification/2.0/Specification.adoc",
+      "title": "Khronos glTF 2.0 Specification (AsciiDoc source)",
+      "accessed_at": "2026-09-07",
+      "locator": "Coordinate System and Units; Geometry > Meshes; Geometry > Skins > Skinned Mesh Attributes; Materials > Metallic-Roughness Material; Materials > Double Sided; Materials > Point and Line Materials; Animations",
+      "scope": "Normative asset semantics for axes, units, mesh primitives, linear blend skinning and the metallic-roughness material model, together with the runtime interpretation the specification does prescribe for them, such as back-face culling and reversed back-face normals for double-sided materials. It does not guarantee image quality or physical accuracy, and it defines no application behavior beyond those requirements.",
+      "version": "main-branch AsciiDoc source of the glTF 2.0 Specification, retrieved 2026-09-07. The registry HTML mirror at registry.khronos.org returned HTTP 403 to this session's fetch tool, so the Khronos-published source file was read instead.",
+      "redistribution": "Specification text is published by Khronos under CC-BY 4.0; only independently written summaries are stored here, no specification text is bundled."
+    }
+  ],
+  "origin": "https://github.com/viettranx/3dviz-pro-max/blob/d077e0e68915c25be8e71d74684d3144fd1c2aca/skills/3dviz-pro-max/data/knowledge/inspection-pattern/pbr-channel-isolation-inspection.json"
+}

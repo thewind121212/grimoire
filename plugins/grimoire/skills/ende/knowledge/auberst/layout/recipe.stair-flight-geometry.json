@@ -1,0 +1,74 @@
+{
+  "not_for": [
+    "Not a code compliance review: only the cited provisions are checked, and jurisdictions differ.",
+    "Not a structural design of the stair or its supports."
+  ],
+  "negative_signals": [
+    "Not a code compliance review: only the cited provisions are checked, and jurisdictions differ.",
+    "Not a structural design of the stair or its supports."
+  ],
+  "known_limits": [
+    "Only the cited United States provisions are checked; other jurisdictions and building types have different requirements.",
+    "Headroom, landings, guards and fire requirements are not checked by this recipe.",
+    "The walking figure is a scale reference only and implies no ergonomic or safety validation.",
+    "Authored guidance only: no scene runtime, rendering or numerical calibration has been run for this recipe."
+  ],
+  "claims": [
+    {
+      "id": "claim.rd-stair-riser-tread",
+      "statement": "Published accessibility provisions require stair riser height to be at least four inches and at most seven inches with tread depth of at least eleven inches.",
+      "scope": "Provisions 504.2 of the cited United States standard, applicable to the elements it scopes; local codes and building types can impose different limits, and no whole-building compliance or structural claim is made.",
+      "source_refs": [
+        {
+          "source_id": "source.recipe-depth-accessboard-ada-standards",
+          "locator": "Provision 504.2, treads and risers"
+        }
+      ]
+    },
+    {
+      "id": "claim.rd-handrail-height",
+      "statement": "Handrails are required to be mounted between thirty-four and thirty-eight inches, measured vertically from stair nosings or walking surfaces.",
+      "scope": "Provision 505.4 of the same cited standard, measured vertically from stair nosings or walking surfaces; same jurisdictional caveat.",
+      "source_refs": [
+        {
+          "source_id": "source.recipe-depth-accessboard-ada-standards",
+          "locator": "Provision 505.4, handrail height"
+        }
+      ]
+    }
+  ],
+  "record_kind": "mixed",
+  "example": [
+    {
+      "family": "Flight generation",
+      "structure": "Treads with modelled nosings and risers as real surfaces, plus stringers that follow the flight line.",
+      "material": "Timber or concrete family with a distinct nosing edge treatment so individual steps read in raking light.",
+      "articulation": "The flight rebuilds when any driving dimension changes."
+    },
+    {
+      "family": "Handrail and nosing",
+      "structure": "A continuous rail with brackets at spacing, and a dashed nosing line drawn through the tread edges.",
+      "material": "Metal rail against matte treads with the nosing line as a high-contrast overlay.",
+      "articulation": "The rail follows the nosing line at the current offset height."
+    }
+  ],
+  "observable_checks": [
+    "All risers in the flight are equal within the stated tolerance.",
+    "Every check names the provision it applies and reports pass or fail explicitly.",
+    "Changing the floor-to-floor height changes the riser height, or the riser count when the derived height would leave the cited range; which parameter was rederived is reported, never silently swapped.",
+    "Tread depth is uniform across the flight, as riser height is, and handrail height is measured vertically above the nosing line rather than normal to the flight slope."
+  ],
+  "sources": [
+    {
+      "id": "source.recipe-depth-accessboard-ada-standards",
+      "url": "https://www.access-board.gov/ada/",
+      "title": "U.S. Access Board: 2010 ADA Standards for Accessible Design",
+      "accessed_at": "2026-09-07",
+      "locator": "504.2 riser height 4 in minimum and 7 in maximum with 11 in minimum tread depth; 505.4 handrail height 34 in to 38 in above stair nosings or walking surfaces; 304.3 turning space of 60 in diameter minimum or a T-shaped space as defined in 304.3.2",
+      "scope": "Only those three provisions were retrieved. A second attempt in the same session returned Chapters 1 and 2 only, so the detailed Chapter 3 text (304.3.1 and 304.3.2 geometry, and 304.4 door swing) was not read and is cited nowhere in this batch. United States provisions only; not a compliance review.",
+      "version": "Web page read 2026-09-07 through the session web tool; content may change.",
+      "redistribution": "Public link and independently authored summary only; no source text or assets redistributed."
+    }
+  ],
+  "origin": "https://github.com/viettranx/3dviz-pro-max/blob/d077e0e68915c25be8e71d74684d3144fd1c2aca/skills/3dviz-pro-max/data/recipes/stair-flight-geometry.json"
+}

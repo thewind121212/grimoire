@@ -1,0 +1,136 @@
+# One allowlist per role and step. The first column names a pinned upstream record.
+[ende build]
+reasoning-real-unit-modelling real dimensions|actual scale|kích thước thật|đơn vị cm
+reasoning-assembly-precedence-order assembly order|trình tự lắp|thứ tự lắp
+reasoning-mating-feature-detail mating features|how parts connect|attachment point|eyelet|strap ring|camera strap|khớp nối|mối ghép|khoen|dây đeo máy ảnh|ngàm khóa|handle|chair leg|table leg|tay cầm|quai cốc|chân ghế|chân bàn
+reasoning-part-identity-and-variants part identity|part variants|biến thể linh kiện|tên bộ phận
+reasoning-exploded-offset-is-display exploded offset|exploded view|hình tách rời
+reasoning-joint-limit-in-model joint limits|hinge limits|giới hạn khớp|góc mở bản lề|hinge|bản lề
+reasoning-mesh-collider-functional-fidelity collider shape|collision mesh|hình va chạm
+hard-surface-functional-assembly hard surface assembly|machined housing|espresso machine|máy pha|vỏ máy|cụm cơ khí
+hero-prop-detail-hierarchy hero prop|focal object|chi tiết vật chính
+hollow-vessel-liquid-cavity hollow vessel|cup wall|bình rỗng|lòng cốc|thành ly|lòng bình
+deformable-prop-support-cage padded cushion|soft bag|túi mềm|đệm ghế
+framed-shelter timber frame|framed shelter|khung nhà|khung gỗ
+tree-crown-root-architecture tree roots|tree crown|tán cây|rễ cây
+masonry-arch-centering masonry arch|vòm gạch|vòm đá
+gear-mechanism gear mechanism|gear teeth|bánh răng
+ball-bearing-race-cage-assembly ball bearing|vòng bi|ổ bi
+quarter-turn-ball-valve-cutaway ball valve|van bi
+zipper-tape-slider-closure zipper|khóa kéo
+watermill-drive-train water wheel|watermill|guồng nước
+shared-curve-tube-frames tube frame|swept cable|ống uốn|dây cong|ống cong
+shared-indexed-manifold-mesh manifold mesh|lưới kín
+hard-surface-bevel-normal-contract edge bevel|bevel|bo cạnh|vát mép
+lod-screen-error-continuity lod transition|đổi mức chi tiết
+gltf-transform-pivot-handoff gltf pivot|pivot origin|tâm xoay
+blender-evaluated-mesh-handoff evaluated mesh|apply modifiers|áp dụng modifier
+shared-gltf-asset-bridge gltf handoff|export glb|xuất glb
+gravity-contact support contact|ground contact|điểm tựa|tiếp đất
+constrained-gear-motion gear ratio|tỉ số truyền
+slider-crank-closure slider crank|tay quay con trượt
+liquid-coverage-versus-flow liquid level|mực nước|mực cà phê
+cloth-display-versus-simulation draped cloth|khăn rủ|vải rủ
+recipe.folding-desk-lamp folding desk lamp|đèn bàn gập
+recipe.flat-pack-assembly-sequence flat pack shelf|kệ lắp ghép
+recipe.modular-camera-rig camera cage|camera accessory rig|khung gá máy ảnh
+recipe.moulded-enclosure-draft moulded enclosure|vỏ nhựa đúc
+recipe.portable-speaker-exploded portable speaker|loa di động
+[ende inspect]
+validation-clash-query-scope clash check|mesh intersection|xuyên nhau|kiểm tra va chạm
+validation-explode-rest-restoration restore exploded view|lắp lại sau khi tách
+validation-joint-limit-rejection joint limit test|kiểm tra hành trình khớp
+structural-coherence structural check|floating part|loose joint|chi tiết lơ lửng|dây đeo|khoen|camera strap|mối nối
+geometric-measurement-model-units measure distance|measure gap|đo khoảng hở|sai đơn vị
+topology-and-normal-diagnostic-view flipped normals|topology check|đảo pháp tuyến|lỗi lưới
+object-isolation isolate part|cô lập chi tiết
+cutaway-explode cutaway|mặt cắt vật thể
+gltf-roundtrip-asset-validation gltf roundtrip|kiểm tra glb
+runtime-cost-and-source-node-inspection draw calls|mesh budget|ngân sách tam giác
+deterministic-review-capture-package repeatable capture|chụp cùng góc
+[auberst layout]
+reasoning-clearance-envelopes maneuvering space|working clearance|counter clearance|khoảng thao tác|quầy pha chế|đặt máy pha
+reasoning-world-scale-and-traversal walking scale|eye height|tầm mắt
+reasoning-interior-visibility interior sightline|blocked view|khuất tầm nhìn
+reasoning-service-layer-coordination service routing|service layers|đường ống kỹ thuật
+reasoning-terrain-height-authority terrain height|cao độ sân|cao độ địa hình
+reasoning-settlement-function-variation settlement layout|bố cục cụm nhà
+navigable-density-rest-areas visual density|rest areas|mật độ bố trí|chỗ nghỉ
+hero-and-context focal point|hero composition|điểm nhấn|chủ thể chính
+terrain-landmark-rhythm landscape landmarks|mốc cảnh quan
+environmental-story-clue-layers lived in|human traces|dấu vết sinh hoạt|dấu vết sử dụng
+modular-theme-variation-without-cloning repeated props|repeated furniture|đồ vật lặp
+three-instanced-scenery-adapter instanced scenery|instancedmesh|lặp nhiều cây
+camera-authored-viewpoints-and-reset saved viewpoint|reset view|góc nhìn mở đầu|góc nhìn mặc định
+camera-orbit-follow-rig follow camera|orbit camera|camera bám theo
+recipe.studio-furniture-layout furniture layout|place furniture|bố trí nội thất|bố trí bàn ghế|seating|table layout|seating layout|bàn ghế|xếp bàn ghế|bố trí chỗ ngồi
+recipe.stair-flight-geometry stair flight|cầu thang
+recipe.museum-route-object-inspection visitor route|tuyến tham quan
+recipe.night-market-street night market|chợ đêm
+recipe.courtyard-house-cutaway courtyard house|nhà sân trong
+[auberst inspect]
+validation-footprint-sweep-clearance swept clearance|door swing|folding chair clearance|vùng quét|ghế gấp|cánh cửa mở
+validation-slot-occupancy-integrity slot occupancy|slot assignment|trùng vị trí|kiểm tra ô đặt
+validation-traversable-support-clearance walkable path|walkway|lối đi|đường đi|aisle|passage width|bề rộng lối đi
+validation-scene-scale-depth-budget depth precision|z fighting|lỗi chiều sâu
+controlled-experiment controlled comparison|thử có đối chứng
+interactive-scene-accessibility-validation keyboard navigation|điều hướng bàn phím
+[ende material]
+material-wood-cut-grain wood|gỗ|timber|oak|acacia|vân gỗ|gỗ sồi|gỗ óc chó|thớ gỗ|đầu gỗ
+material-woven-cloth-direction woven cloth|fabric|linen|vải|sợi vải|vải dệt|vải lanh|upholstery|vải bọc|khăn vải
+material-ceramic-body-glaze porcelain|ceramic|glazed pottery|gốm|sứ|men gốm
+material-oxidized-metal-layers oxidized metal|patina|rỉ sét|gỉ sét|đồng oxy hóa
+material-porous-weathered-stone weathered stone|porous stone|đá phong hóa|đá xốp|stone|granite|rough stone|paving stone|đá granite|đá tự nhiên|đá lát|mặt đá|đá bồn cây
+material-corrugated-board-edge corrugated cardboard|bìa carton|bìa sóng
+material-fdm-layer-seam fdm print|đường lớp in 3d
+material-composite-reinforcement-surface carbon fiber|fiberglass|sợi carbon|sợi thủy tinh
+material-water-surface-cues water surface|liquid surface|mặt nước|bề mặt chất lỏng
+material-ice-snow-structure ice cube|frozen ice|viên đá lạnh|đá viên
+conductor-surface metal|stainless steel|polished brass|aluminum|aluminium|inox|nhôm|đồng thau|kim loại|thép|spun steel|turned metal|brushed metal|vân tiện|vân xước kim loại|chrome|brass|copper|steel|iron|sắt|mạ crom
+dielectric-surface dielectric|plastic|polymer|nhựa|phi kim|painted enamel|sơn men|concrete|cement|plaster|painted wall|bê tông|xi măng|thạch cao|tường sơn|vữa
+transmissive-medium glass|glassware|thủy tinh|kính trong|kính màu|kính bảo vệ|kính mặt số|cover glass|ly thủy tinh|cốc thủy tinh|chai thủy tinh
+height-detail-representation-boundary displacement map|bump map|height map|độ nổi bề mặt
+layered-decal-surface-handoff decal|printed label|nhãn in|tem dán|vạch chia|printed graduations
+blender-three-metalrough-orm-translation orm map|packed roughness|đóng gói orm
+blender-three-tangent-normal-handoff tangent normal|normal map|bản đồ pháp tuyến
+blender-three-thick-volume-handoff thick glass|volume absorption|kính dày|thủy tinh dày
+blender-three-transparency-boundaries alpha blend|alpha mask|alpha mode|độ trong suốt
+blender-three-procedural-shader-portability procedural shader|procedural material|vật liệu thủ tục
+gltf-material-extension-matrix gltf material|vật liệu gltf
+gltf-texture-transform-atlas-handoff uv transform|texture rotation|xoay texture|xoay vân|kênh uv
+uv-atlas-bake-correspondence uv atlas|bake atlas|đóng gói uv
+uv-seam-and-density-inspection uv seams|texel density|đường nối uv|mật độ texel
+procedural-texture-colorspace-adapter srgb texture|texture color space|không gian màu texture
+pbr-channel-isolation-inspection isolate channels|kiểm tra kênh pbr
+surface-tier-defaults tile pitch|roughness range|roughness|normal strength|độ nhám|cỡ vân
+three-pbr-adapter physical material|pbr material|vật liệu pbr
+[auberst material]
+blender-three-linear-color-handoff linear color|linear rgb|màu tuyến tính
+color-normal-material-parity material parity|color mismatch|lệch màu|sai màu sau bake
+material-response-check material response|surface finish|độ bóng|hoàn thiện bề mặt|vật liệu trong cảnh
+reasoning-texture-screen-footprint texture footprint|texture aliasing|vân bị nhấp nháy|vân từ xa|vân quá dày|grain shimmer
+[auberst light]
+baked-runtime-lightmap-ownership lightmap|double lighting|baked lighting|bake ánh sáng|ánh sáng bị nhân đôi
+blender-three-ibl-shadow-ownership environment lighting|ibl|shadow ownership|ánh sáng môi trường|bóng kép
+emissive-practical-light-balance practical lamps|emissive|đèn trang trí|đèn thả|đèn quầy|cân bằng đèn|lamp|pendant lamp|ceiling lamp|đèn trần|đèn bàn|đèn tường
+local-reflection-probe-scope reflection probe|local reflections|phản chiếu cục bộ
+shared-display-color-management display color|display gamma|màu hiển thị
+shared-light-comparison-rig compare lighting|lighting comparison|so sánh ánh sáng|khóa phơi sáng|fixed exposure
+shared-pbr-studio-environment studio lighting|ánh sáng studio|studio reflections|phản xạ studio
+shared-shadow-volume-fit shadow map|shadow acne|bóng răng cưa|bóng bị cắt
+shared-surface-feature-inspection-light raking light|grazing light|chiếu xiên|ánh sáng xiên
+shared-transmissive-enclosure-light glass lighting|light through glass|ánh sáng xuyên kính|chói trên kính|glass glare
+temporal-shadow-exposure-stability exposure flicker|shadow flicker|nhấp nháy ánh sáng|bóng nhấp nháy
+shared-stylized-outdoor-daylight sun direction|sunlight|outdoor light|outdoor daylight|ánh nắng|nắng ngoài trời|hướng bóng đổ
+lighting-time-of-day-sun-arc sun path|sun arc|time of day|hướng nắng|quỹ đạo mặt trời
+lighting-mood-dawn-cool cool dawn|bình minh
+lighting-mood-dusk-golden-hour golden hour|sunset|hoàng hôn|giờ vàng
+lighting-mood-overcast-soft overcast|trời âm u|trời nhiều mây
+lighting-mood-night-lantern lantern light|ánh đèn lồng
+lighting-mood-dark-studio-product dark studio|studio tối
+lighting-mood-noir-hard-key hard key|noir lighting|ánh sáng tương phản mạnh
+lighting-mood-fog-shafts fog|god rays|sương mù|tia sáng qua sương
+blender-view-transform-tone-mapping-table tone mapping|agx|aces filmic|ánh xạ tông màu
+three-light-units-and-exposure light intensity|exposure|cường độ đèn|phơi sáng|cháy sáng|clipped highlights
+gltf-punctual-light-units-handoff gltf lights|đèn gltf
+recipe.daylight-shading-study daylight shading|sun shading|che nắng|lam chắn nắng|window light|daylight|ánh sáng cửa sổ|nắng qua cửa sổ

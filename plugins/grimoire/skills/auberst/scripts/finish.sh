@@ -22,7 +22,7 @@ if grep -qE '"page": *"live"' plan.json; then # the page people walk through
   node xem.mjs || BAD+=("an object does not open, show or close when it is tapped")
   node moi.mjs || BAD+=("a first visitor waits too long or gets a coarse picture")
   node guard.mjs shoot all > guard.txt || BAD+=("the detail guard could not take its pictures"); rm -f guard.txt; node guard.mjs check || BAD+=("things are not detailed enough, or nobody has judged them: references/guard.md")
-  node sources.mjs || BAD+=("something was not made with ende, perhaps outside or far away, and the user has not been asked: references/objects.md, references/outside.md")
+  node sources.mjs || BAD+=("something was not made with ende, perhaps outside or far away, and the user has not been asked, or an old object goes through itself (an older project first needs sources.mjs, inner.mjs, pierce.mjs, assembly.mjs and clash.mjs from the skill's template): references/objects.md, references/outside.md")
   node edges.mjs || BAD+=("edges are jagged: review/edges/worst.png")
   node wow.mjs check || BAD+=("the last judgement is missing or too low: node wow.mjs shoot, references/wow.md")
   if [ ${#BAD[@]} -gt 0 ]; then printf 'NOT FINISHED\n'; printf -- '- %s\n' "${BAD[@]}"; again; exit 1; fi

@@ -51,4 +51,4 @@ For each id: size, triangles, MB of `baked/object.bin`, what is guessed, the wea
 - Before building, list at least 10 separate real parts per metre in `parts.md` (screws, feet, seams, hinges, spouts, rims, cords ...) and build them as shapes, not as a drawing on a surface.
 - No letters, numbers or brands, also not on menus, books, clocks and machines.
 - Thin clear glass: `glass({ edge: 0.4 })`. What glows by itself: `emissive` on its own part. The page adds the finish of cloth, varnish, steel and leaves; don't imitate it.
-- **Done means: through the gate.** `review.sh`, two rounds, then `gate.mjs check`. It writes `gate.json`; the scene (`sources.mjs`) and the library refuse a new thing without it, also one that stands far away.
+- **Done means: through the gate.** `review.sh`, two rounds, then `gate.mjs check`. It writes `gate.json`; the scene (`sources.mjs`) asks for it, also for one that stands far away; the library takes it along and says when it is missing.

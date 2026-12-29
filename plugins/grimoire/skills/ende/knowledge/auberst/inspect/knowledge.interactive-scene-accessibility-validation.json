@@ -1,0 +1,104 @@
+{
+  "applies_when": [
+    "A web 3D scene exposes selection, manipulation, annotations or state-changing controls through canvas input and one or more DOM, keyboard, pointer or XR adapters."
+  ],
+  "not_for": [
+    "Claiming whole-site WCAG conformance from one scene profile.",
+    "Requiring WebXR hardware or one fixed companion-interface layout."
+  ],
+  "negative_signals": [
+    "raycast visibility equals semantic eligibility",
+    "canvas screenshot proves accessibility",
+    "every camera gesture is essential"
+  ],
+  "known_limits": [
+    "This profile supports scoped acceptance evidence and does not by itself establish WCAG conformance.",
+    "Assistive technologies, browsers, input devices and XR capabilities vary and require an explicit tested matrix.",
+    "Semantic IDs are an application contract; optional glTF names are not guaranteed unique.",
+    "Authored and source-checked procedure; no browser, pointer, keyboard, assistive-technology or XR session was run.",
+    "A not-run result is not a pass for an advertised or required capability."
+  ],
+  "claims": [
+    {
+      "id": "claim.validation-wcag-keyboard-drag-scope",
+      "statement": "WCAG 2.2 requires content functionality to be operable through a keyboard interface except for functions whose underlying input depends on movement path, and separately requires author-controlled dragging functionality to have a single-pointer alternative unless an exception applies.",
+      "scope": "WCAG 2.2 Success Criteria 2.1.1 and 2.5.7; this record does not assert whole-page conformance or classify any particular 3D function as essential.",
+      "source_refs": [
+        {
+          "source_id": "source.experience-wcag22-controls",
+          "locator": "Success Criterion 2.1.1 Keyboard"
+        },
+        {
+          "source_id": "source.experience-wcag-dragging",
+          "locator": "Success Criterion 2.5.7; Intent; Relationship to keyboard accessibility requirements"
+        }
+      ]
+    },
+    {
+      "id": "claim.validation-gltf-name-identity-limit",
+      "statement": "glTF object names are optional application-facing strings and are not guaranteed unique, so exact semantic selection parity requires a separately declared stable identity contract.",
+      "scope": "Normative glTF 2.0.1 name semantics; the choice and persistence of application IDs are authored policy.",
+      "source_refs": [
+        {
+          "source_id": "source.physics-khronos-gltf-animation",
+          "locator": "Section 3.3 Indices and Names: optional names"
+        }
+      ]
+    }
+  ],
+  "record_kind": "mixed",
+  "principles": [
+    "Semantic entity IDs and command meanings are the comparison baseline. Render nodes, mesh names, instance indices and DOM element IDs may map to them, but none should silently become the domain identity by accident.",
+    "Test focus, active item, selection set and manipulation target as distinct state. A visible highlight alone cannot prove the companion control or application model agrees.",
+    "Raycast inclusion is an input routing choice, not a consequence of visual visibility. Define semantic eligibility first, then configure object/raycaster layer masks and occlusion policy deliberately.",
+    "Evaluate keyboard operability and a single-pointer alternative to author-controlled dragging separately. An essential exception depends on the actual function and does not follow merely because the interface is 3D.",
+    "Capability availability and acceptance are separate: an unavailable optional adapter is recorded as not-run, while an advertised or required adapter that is unavailable leaves the applicable acceptance requirement unmet."
+  ],
+  "implementation": [
+    "Author stable application IDs for a nested-object fixture with one selectable parent, child and instance plus one intentionally decorative mesh. Build a manifest mapping Blender/export identity to loaded objects and companion-control rows; detect duplicate or missing IDs before interaction starts.",
+    "Exercise each adapter through the same action map and model command boundary: canvas pick, companion-list selection, keyboard step/target action, click-or-tap non-drag placement, and XR only when a supported session/input source is available. Record unsupported adapters as not-run rather than failures or implied support.",
+    "For selection parity, log input adapter, hit render node, resolved semantic ID, focus, active item, selected-ID set, preview state, committed command and accessible label/state after every action. Test nested transforms, hidden-but-semantic items, decorative geometry and layer-mask changes.",
+    "For manipulation, run legal commit, invalid target, cancellation, pre-commit capture loss, terminal cleanup, undo and reset. The alternative control must reach the same validation and commit path, while interaction-specific pointer mechanics may differ.",
+    "Inspect the companion controls with platform accessibility tooling when runtime evidence is authorized: names, roles, states/values, focus order and change announcements must describe the semantic model. Retain failures and assistive-technology/browser versions."
+  ],
+  "observable_checks": [
+    "Canvas picking and companion controls resolve the same stable entity ID and selected set; decorative or ineligible geometry never becomes selected merely because a ray intersects it.",
+    "Keyboard and single-pointer non-drag alternatives perform the same essential legal operation and create the same semantic command as dragging, within the declared interaction policy.",
+    "Focus remains visible and distinct from selection; accessible names and states track committed model state after select, cancel, undo, reset, unload and reload.",
+    "A pre-commit cancellation restores the full start state, while post-commit cleanup leaves the committed command intact.",
+    "Unsupported optional XR or assistive-technology combinations are recorded as not-run. If the product advertises or requires that capability, unavailability leaves the applicable acceptance requirement unmet; success in one pairing does not certify all devices or whole-site conformance."
+  ],
+  "sources": [
+    {
+      "id": "source.experience-wcag-dragging",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html",
+      "title": "Understanding WCAG 2.2 Success Criterion 2.5.7: Dragging Movements",
+      "accessed_at": "2026-09-08",
+      "locator": "Success Criterion; Intent; Relationship to keyboard accessibility requirements",
+      "scope": "Informative WAI explanation of the WCAG dragging-movement criterion for author-controlled web content; not an accessibility certification of an artifact.",
+      "version": "Live WCAG 2.2 Understanding document read 2026-09-08.",
+      "redistribution": "Public WAI guidance linked; only compact independently authored paraphrases are retained."
+    },
+    {
+      "id": "source.experience-wcag22-controls",
+      "url": "https://www.w3.org/TR/2024/REC-WCAG22-20241212/",
+      "title": "Web Content Accessibility Guidelines (WCAG) 2.2",
+      "accessed_at": "2026-09-07",
+      "locator": "Success Criteria 2.1.1 Keyboard, 2.4.7 Focus Visible, and 3.2.1 On Focus",
+      "scope": "Normative web-content requirements for keyboard-operable functionality, visible keyboard focus and predictable focus behavior. No conformance evaluation is implied.",
+      "version": "W3C Recommendation 12 December 2024",
+      "redistribution": "W3C Recommendation linked; requirements are independently summarized."
+    },
+    {
+      "id": "source.physics-khronos-gltf-animation",
+      "url": "https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html",
+      "title": "Khronos glTF 2.0 Specification",
+      "accessed_at": "2026-09-08",
+      "locator": "Sections 2.3 and 3.11 Animations; animation channel target paths in 5.7.2",
+      "scope": "glTF as runtime asset delivery and its core animation scope: node transforms and morph-target weights, without prescribed runtime playback behavior.",
+      "version": "glTF 2.0.1 specification, main commit 8e798b02d254cea97659a333cfcb20875b62bdd4.",
+      "redistribution": "Public specification linked; only compact paraphrases are retained."
+    }
+  ],
+  "origin": "https://github.com/viettranx/3dviz-pro-max/blob/d077e0e68915c25be8e71d74684d3144fd1c2aca/skills/3dviz-pro-max/data/knowledge/validation-profile/interactive-scene-accessibility-validation.json"
+}

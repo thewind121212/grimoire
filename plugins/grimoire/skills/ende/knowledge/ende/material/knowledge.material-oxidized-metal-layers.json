@@ -1,0 +1,47 @@
+{
+  "known_limits": [
+    "No corrosion kinetics, alloy composition, conductivity or load-bearing integrity is established by this finish.",
+    "Authored modeling and inspection guidance; no runtime artifact or improvement has been observed for this record."
+  ],
+  "claims": [
+    {
+      "id": "claim.material-depth-oxidized-metal-layers",
+      "statement": "PBRT models coated conductors with a dielectric interface and describes adding a scattering layer to represent effects such as tarnish or weathering.",
+      "scope": "PBRT layered rendering model, not a chemical classification or a required implementation.",
+      "source_refs": [
+        {
+          "source_id": "source.material-depth-layered-scattering",
+          "locator": "14.3.3 Coated Diffuse and Coated Conductor Materials, opening paragraph and Figure 14.22 caption"
+        }
+      ]
+    }
+  ],
+  "record_kind": "mixed",
+  "principles": [
+    "Use a layer map tied to the object history: exposed substrate, coating and deposits are separate appearance decisions. Do not label a chosen green or orange palette as chemical identification.",
+    "The cited layered model supports separate scattering behavior; it does not imply every oxide is an opaque dielectric or that every corroded surface uses the same shader."
+  ],
+  "implementation": [
+    "Author masks around chosen sheltered, handled or chipped regions. Preserve unweathered reference patches so the exposed substrate can be compared with the outer layer.",
+    "Reserve mesh thickness for flakes that lift or affect the contour; use shallower relief for adhered texture. Keep patch size and flake thickness distinct from fine roughness.",
+    "Move a broad light or reflection card across the fitting at fixed exposure; tune the layer and substrate response separately. Provide a simpler masked material approximation when a full layered shader is unnecessary."
+  ],
+  "observable_checks": [
+    "At an exposed edge, the viewer can distinguish outer material from substrate using relief or reflection response as well as color.",
+    "A flake claimed to lift from the surface has a visible separation or thickness at an oblique angle.",
+    "Switch to a neutral light rig: authored green patina remains surface color rather than an unexplained emissive glow."
+  ],
+  "sources": [
+    {
+      "id": "source.material-depth-layered-scattering",
+      "url": "https://pbr-book.org/4ed/Light_Transport_II_Volume_Rendering/Scattering_from_Layered_Materials",
+      "title": "Physically Based Rendering: Scattering from Layered Materials",
+      "version": "Fourth edition, 2023",
+      "accessed_at": "2026-09-07",
+      "locator": "14.3.3 Coated Diffuse and Coated Conductor Materials, opening paragraph and Figure 14.22 caption",
+      "scope": "Layered rendering model for coated conductors/diffuse substrates and scattering-layer weathering; not oxide chemistry.",
+      "redistribution": "Metadata and original paraphrase only; no source text or images bundled."
+    }
+  ],
+  "origin": "https://github.com/viettranx/3dviz-pro-max/blob/d077e0e68915c25be8e71d74684d3144fd1c2aca/skills/3dviz-pro-max/data/knowledge/material-profile/material-oxidized-metal-layers.json"
+}

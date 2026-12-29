@@ -105,8 +105,9 @@ export function assembly(lists, o, { slack = 0, plan } = {}) { const S = shape(l
   const reach = info.map((s) => (isFar(o) ? 2 : touch(s.size)) + slack), all = tree(T, piece.map((_, t) => t))
   for (let t = 0; t < piece.length; t++) { const me = piece[t], A = corners(T, t), [l, h] = boxOf(A), r2 = reach[me] ** 2; all.visit(l, h, () => r2, (q) => { const it = piece[q]; if (root(it) === root(me)) return; if (J.get([info[me].part, info[it].part].sort().join(' + '))) return; const r = Math.min(reach[me], reach[it]); if (apart2(A, corners(T, q)) <= r * r) join(me, it) }) }
   const sets = new Map(); info.forEach((s, i) => { if (i !== floor && root(i) !== root(floor)) sets.set(root(i), [...(sets.get(root(i)) ?? []), i]) })
-  const kinds = new Map(); for (const g of sets.values()) { const k = [...new Set(g.map((i) => info[i].part))].sort().join(' + '); kinds.set(k, [...(kinds.get(k) ?? []), g]) }
-  for (const [k, gs] of kinds) { const g = gs.sort((a, b) => Math.max(...b.map((i) => info[i].size)) - Math.max(...a.map((i) => info[i].size)))[0], mine = new Set(g), [l, h] = boxOf(g.flatMap((i) => [info[i].lo, info[i].hi])); let best = Infinity, to = 'the ground'; for (const i of g.slice(0, 20)) for (const t of info[i].tris) { const A = corners(T, t), [x, y] = boxOf(A); all.visit(x, y, () => best, (q) => { if (mine.has(piece[q])) return; const d = apart2(A, corners(T, q)); if (d < best) { best = d; to = info[piece[q]].part } }) }
+  const floats = [], kinds = new Map(); for (const g of sets.values()) { const k = [...new Set(g.map((i) => info[i].part))].sort().join(' + '); kinds.set(k, [...(kinds.get(k) ?? []), g]) }
+  for (const [k, gs] of kinds) { const g = gs.sort((a, b) => Math.max(...b.map((i) => info[i].size)) - Math.max(...a.map((i) => info[i].size)))[0], mine = new Set(g), [l, h] = boxOf(g.flatMap((i) => [info[i].lo, info[i].hi])); let best = Infinity, to = 'the ground'; for (const i of g) for (const t of info[i].tris) { const A = corners(T, t), [x, y] = boxOf(A); all.visit(x, y, () => best, (q) => { if (mine.has(piece[q])) return; const d = apart2(A, corners(T, q)); if (d < best) { best = d; to = info[piece[q]].part } }) }
+    floats.push({ key: k, n: gs.length, size: Math.max(...sub(h, l)), gap: Math.sqrt(best), to, at: l.map((v, i) => (v + h[i]) / 2) })
     bad.push(`${k}: ${gs.length === 1 ? 'held by nothing' : `${gs.length} pieces held by nothing`}, the largest ${sub(h, l).map((v) => v.toFixed(1)).join(' x ')} cm at ${l.map((v, i) => ((v + h[i]) / 2).toFixed(1)).join(', ')}, ${cm(Math.sqrt(best))} cm from ${to}`) }
 
   // ---- the plan against what stands there
@@ -119,7 +120,7 @@ export function assembly(lists, o, { slack = 0, plan } = {}) { const S = shape(l
         const big = (n) => Math.max(...of.get(n).map((s) => s.size)), most = touch(Math.min(big(a), big(b))) + slack, g = nearest(T, trisOf(a), near(b)); if (g > most) bad.push(`${k}: planned, but ${cm(g)} cm apart`) } }
     const down = (n, seen = new Set()) => n === 'ground' || (!seen.has(n) && (seen.add(n), (next.get(n) ?? []).some((m) => down(m, seen))))
     if (plan.length) for (const n of names) if (n !== 'unnamed' && !(n in loose) && !down(n)) bad.push(`${n}: ${next.has(n) ? 'its plan does not lead to the ground' : 'not planned: write in parts.md what holds it'}`) }
-  return { bad, used } }
+  return { bad, used, floats } }
 
 export function shapesOf(o) { const names = new Map(Object.entries(o.parts).map(([n, g]) => [g, n])), lists = []; o.root.updateMatrixWorld(true); o.root.traverse((m) => { if (!m.isMesh) return; let part = 'unnamed'; for (let p = m; p; p = p.parent) if (names.has(p)) { part = names.get(p); break } const A = m.geometry.attributes.position, e = m.matrixWorld.elements, P = new Float64Array(A.count * 3); for (let i = 0; i < A.count; i++) { const x = A.getX(i), y = A.getY(i), z = A.getZ(i); for (let k = 0; k < 3; k++) P[i * 3 + k] = e[k] * x + e[4 + k] * y + e[8 + k] * z + e[12 + k] } lists.push({ part, points: P, index: m.geometry.index ? m.geometry.index.array : Uint32Array.from({ length: A.count }, (_, i) => i) }) }); return lists }
 export const assemblyObject = (o) => assembly(shapesOf(o), o)

@@ -1,0 +1,39 @@
+{
+  "not_for": [
+    "Daylight scenes, where a single directional key carries the composition.",
+    "Any scene that must state real luminaire output, which needs measured photometric data rather than an authored candela value."
+  ],
+  "negative_signals": [
+    "daylight exterior",
+    "measured photometry of a real lamp"
+  ],
+  "known_limits": [
+    "Every number in this profile was tuned for ACESFilmic tone mapping at exposure 1.15; under a different tone-mapping curve or exposure the intensities and fog density must be re-derived, not copied.",
+    "Practical count and spacing were tuned for a street-scale scene of roughly 20 m; an interior at 5 m needs fewer and weaker practicals.",
+    "No renderer run for this record; values are authored starting points."
+  ],
+  "record_kind": "creative",
+  "principles": [
+    "Night is a composition of pools, not a dimmed day. Place the practicals first as a rhythm of bright islands, then decide how dark the space between them is allowed to be.",
+    "The moon is a supporting cue, not a key. It exists to keep silhouettes and rooflines legible against the sky; if it lights faces the scene stops reading as night.",
+    "Warm-cool separation does the work that contrast cannot: warm practicals against a cool ambient give depth at very low overall brightness.",
+    "Falloff is the effect. A practical with physical decay produces a small bright core and a fast drop, which is what makes a lantern look like a lantern rather than a glowing sphere in a lit room.",
+    "The darkest area must still carry colour. A tinted dark blue holds shape information that pure black destroys."
+  ],
+  "implementation": [
+    "Place PointLights at the lantern positions, roughly 3-4 m apart along a street, at 60 cd with decay 2, and let their pools overlap by about a third rather than tiling evenly.",
+    "Give each lantern a matching emissive mesh at the same colour so the source is visible in frame; the light and the visible bulb are two separate objects and must agree.",
+    "Keep the moon DirectionalLight at 0.15 with castShadow false, so it tints roof planes and the ground without producing a second shadow set that competes with the lantern shadows.",
+    "Let at most two lanterns cast shadows; PointLight shadow maps are six-sided and expensive, so pick the ones nearest the hero and disable the rest.",
+    "Set bloom threshold just under the lantern's rendered value (0.9 here) so only the sources and their immediate surrounds bloom, and check that no diffuse wall enters the bloom.",
+    "Use fog colour equal to the sky horizon band so lanterns further down the street dim into the same hue instead of turning grey."
+  ],
+  "observable_checks": [
+    "Disabling every practical leaves a scene where silhouettes are still separable against the sky, confirming the moon and sky gradient carry the read.",
+    "A grayscale screenshot shows discrete bright pools with a clear falloff, not one broad even wash.",
+    "The darkest sampled pixel in frame is a tinted dark blue above zero, not pure black.",
+    "Doubling the distance from a lantern to a nearby wall drops that wall's brightness by about four times, confirming decay 2 was not flattened."
+  ],
+  "sources": [],
+  "origin": "https://github.com/viettranx/3dviz-pro-max/blob/d077e0e68915c25be8e71d74684d3144fd1c2aca/skills/3dviz-pro-max/data/knowledge/lighting-profile/lighting-mood-night-lantern.json"
+}

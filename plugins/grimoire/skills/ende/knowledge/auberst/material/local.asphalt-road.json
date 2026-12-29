@@ -1,0 +1,49 @@
+{
+  "applies_when": [
+    "Street or drive in front of or beside a place."
+  ],
+  "not_for": [
+    "Slabs, setts and gravel."
+  ],
+  "principles": [
+    "The stones carry the look. They must stay below a thumbnail in size.",
+    "A road tells of traffic: paler and smoother where wheels run, darker in the middle of the lane, sand and leaves at the curb."
+  ],
+  "implementation": [
+    "Use a real scan with its true width. Stones of a top layer are mostly up to about 10 to 13 mm, angular, of mixed size; the ones you see on top look smaller, because binder covers their rims.",
+    "Stones are dark too, only a little paler than the binder, few of them fully bare. Rounded, pale, evenly packed stones read as pebbles: that happened in the test drawn by code. A cut edge shows the same stones, no streaks.",
+    "Start with linear grey 0.05 to 0.12, never black, roughness 0.8 to 0.95. Old roads are paler than new ones.",
+    "Break up the repeat with a second, larger tone (2 to 5 m) and one or two repaired patches with straight edges.",
+    "Give the road a slight fall towards the curb (about 2 cm per metre) and a real step at the curb.",
+    "Beyond 15 m the stones only flicker: let the relief fade there and keep tone and lanes."
+  ],
+  "observable_checks": [
+    "A shoe or cup in the picture shows whether the stones are the right size.",
+    "Walk along it: no moving shimmer, no repeating patch.",
+    "Curb, gutter and road differ in lightness, also in the evening."
+  ],
+  "known_limits": [
+    "Only tried once, drawn by code on a small test piece: better than plain noise, still too much like gravel. Colour, roughness and fall are guidance. Compare with a photo of the street."
+  ],
+  "sources": [
+    {
+      "id": "source.asphalt-manual",
+      "type": "reference-example",
+      "title": "A Manual for Design of Hot-Mix Asphalt, chapter 3",
+      "url": "https://nap.nationalacademies.org/read/14524/chapter/3",
+      "scope": "Surface mixes usually have stones below 19 mm."
+    },
+    {
+      "id": "source.asphalt-friction",
+      "type": "reference-example",
+      "title": "Florida friction course study",
+      "url": "https://rosap.ntl.bts.gov/view/dot/89381/dot_89381_DS1.pdf",
+      "scope": "Surface layers with 9.5 and 12.5 mm stones were compared."
+    },
+    {
+      "type": "author-guidance",
+      "scope": "Working advice of this skill. No product data."
+    }
+  ],
+  "origin": "tools/knowledge/local.json"
+}

@@ -36,6 +36,8 @@ Read `references/photos.md` before searching or using any photo. It covers choos
 If a view can't be found, say so and mark that side as inferred. Don't present a guess as the real thing.
 
 ## 3. Part sheet
+Use the local [catalog](knowledge/README.md) for the specific part or joint under discussion. Run `node <this skill>/knowledge/focus.mjs ende build "camera strap"` with its actual name or relationship, or select an ID from the relevant menu. `near` are only titles to look at, `elsewhere` names the right phase. Use `inspect` for diagnosis. Read the selected card and its limits before applying it. Keep explicit exclusions, measurements and photo evidence, record the chosen IDs and assumptions in parts.md, and run the normal geometry checks even if no card applies. A request to inspect alone never authorizes changes.
+
 Write `parts.md` in the project before coding. One row per part: name, size in cm, count, shape, colour, material, and evidence (`photo 3` or `inferred`). At least 8 rows; look for rims, feet, seams, screws, joints, drips. Add for every two parts that touch: which one lies outside, and by how many mm; and how it is held: set in, rests, through, linked, turns, slides (`references/joints.md`). Then the plan, from the photos and **before** building, one line for each way down: `held: strap > ring > lug > body > ground`, with the names used in `parts`. The gate compares it with what was built. Get sizes from a known size in the picture (a door, a hand, a bottle, a stated dimension) and measured pixels. Pick the **key photo**: the clearest angle, which step 6 is compared against.
 
 This skill makes **one object at a time**. A whole room, street or city, weather and time of day belong to the `auberst` skill, which places these objects and lights them. Asked for one thing out of a photo of a whole room? Make only that thing, and ask nothing about the room.
@@ -45,6 +47,8 @@ This skill makes **one object at a time**. A whole room, street or city, weather
 bash <this skill>/scripts/new.sh ~/Projects/<name>-3d     # the project folder; spec.md and parts.md already in it stay
 ```
 This copies a working example, a pot of roses, then installs, tests and builds it. Replace `src/object.js`, keep the rest. Read `references/building.md` first: it has the helpers and the recipes for flowers, leaves, ceramic, glass, cloth, metal and printed labels.
+
+For each distinct visible finish, use the same lookup with `ende material` and the finish name. Check grain direction, UV sets, roughness and silhouette against the reference before and after baking. Keep physical changes separate from appearance. For machined grain, transparent covers or marks behind an opening, use [finish checks](references/finish-check.md) before changing light.
 
 Build the largest shapes first and compare early. Something with earth, sand or water in it: its section in `references/building.md` first; then look at it from **every** end, not only from the photo's side: open ends hide there. Every part is its own named group, named after the thing (`paper`, `bread`), not the material, so it can be changed, reused, taken apart alone and checked against the others.
 

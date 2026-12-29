@@ -1,0 +1,21 @@
+{
+  "known_limits": [
+    "Authored interaction/presentation guidance; no new scientific claim, accessibility certification or runtime verification is asserted."
+  ],
+  "record_kind": "creative",
+  "principles": [
+    "Concentrate detail where the viewer can inspect it and where it explains identity or function.",
+    "Supporting scenery should create context without competing for every contrast and highlight."
+  ],
+  "implementation": [
+    "Choose an overview and a close viewing distance before distributing geometric detail.",
+    "Vary supporting forms and lighting while keeping the hero silhouette readable.",
+    "Provide a focus action that preserves the selected object and an easy route back to the overview."
+  ],
+  "observable_checks": [
+    "The hero can be identified in overview and its key joints or layers can be read close up.",
+    "Focus does not move the object, alter simulation state or strand the camera inside geometry."
+  ],
+  "sources": [],
+  "origin": "https://github.com/viettranx/3dviz-pro-max/blob/d077e0e68915c25be8e71d74684d3144fd1c2aca/skills/3dviz-pro-max/data/knowledge/composition-profile/hero-and-context.json"
+}

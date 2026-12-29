@@ -1,0 +1,23 @@
+{
+  "known_limits": [
+    "A coherent visual assembly does not certify loads, joinery, weather resistance or construction safety.",
+    "Authored reusable guidance; no runtime artifact or improvement has been observed for this record."
+  ],
+  "record_kind": "creative",
+  "principles": [
+    "Authored visual archetype: identify what supports, what encloses and what opens before choosing decorative motifs.",
+    "Repeat a bay dimension to give doors, posts and roof edges a shared scale; vary the silhouette without losing the assembly."
+  ],
+  "implementation": [
+    "Create named foundation, frame, roof and infill groups. Place post feet at the foundation and give roof members visible bearing locations.",
+    "Give doors thickness, jambs and a hinge-side pivot. Reserve clearance through the opening before adding trim.",
+    "Represent joints with a few purposeful seams or brackets; use a removable wall or roof for inspection."
+  ],
+  "observable_checks": [
+    "From an isolated oblique view, trace roof-to-frame-to-ground connections without unexplained floating members.",
+    "Open the door through its declared range; it clears jambs and can be closed to its saved rest pose.",
+    "Removing infill reveals the same frame, not a second disconnected interior model."
+  ],
+  "sources": [],
+  "origin": "https://github.com/viettranx/3dviz-pro-max/blob/d077e0e68915c25be8e71d74684d3144fd1c2aca/skills/3dviz-pro-max/data/knowledge/object-archetype/framed-shelter.json"
+}

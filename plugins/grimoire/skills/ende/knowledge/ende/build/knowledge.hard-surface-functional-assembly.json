@@ -1,0 +1,68 @@
+{
+  "applies_when": [
+    "A manufactured prop, enclosure, machine or architectural fixture must read as an assembly rather than one decorated solid."
+  ],
+  "not_for": [
+    "Manufacturing tolerances, structural loads or certified service procedures.",
+    "Bevel width and custom-normal setup, which belong to the linked geometry contract."
+  ],
+  "negative_signals": [
+    "Add random panel lines to a solid block",
+    "Infer joints from nearby meshes",
+    "Model hidden fasteners with no inspection or silhouette value"
+  ],
+  "known_limits": [
+    "Readable construction does not certify manufacturability, ingress protection, fastening strength or repair safety.",
+    "glTF extras are application metadata with no universal behavior; the runtime must define its keys.",
+    "Authored reusable guidance; no Blender export, Three.js runtime or assembly artifact was executed for this record."
+  ],
+  "claims": [
+    {
+      "id": "claim.craft-functional-assembly-extras",
+      "statement": "Blender 4.5's glTF exporter can export custom properties from most objects when Include > Custom Properties is selected, storing them in the corresponding glTF extras field; extras have no defined namespace and require application-specific meaning.",
+      "scope": "Blender 4.5 exporter metadata transport only; it does not guarantee unique identifiers or runtime selection behavior.",
+      "source_refs": [
+        {
+          "source_id": "source.modeling-blender-gltf-export",
+          "locator": "Custom Properties"
+        }
+      ]
+    }
+  ],
+  "record_kind": "mixed",
+  "principles": [
+    "Begin with a part-and-interface diagram: which part carries load visually, which closes an opening, which locates another part, and which feature retains it. A seam earns geometry when it marks one of those relationships.",
+    "Keep a functional part separate when selection, removal, articulation, material assignment or replacement needs independent identity. Merge purely decorative marks when separation adds no runtime or construction meaning.",
+    "A fastening story needs both sides. A visible screw head without a boss, flange or receiving region reads as decoration; a removable cover with no clearance path or retainer reads as fused geometry."
+  ],
+  "implementation": [
+    "Block primary shell, frame, removable covers, inserts and moving parts as named Blender objects. Establish mating planes and opening envelopes before adding seams, ribs, vents or fastener heads.",
+    "Give a removable panel an edge condition: overlap lip, rebate, flange or deliberate butt seam. Add only the retention cues visible at the intended camera, and include a plausible removal direction and hand/tool clearance when serviceability is part of the story.",
+    "Use separate cutter and detail collections in the editable `.blend`; keep modifier order and source construction editable. Export the approved evaluated meshes through `knowledge.blender-evaluated-mesh-handoff` and use the linked bevel/normal contract for edge treatment.",
+    "Assign a stable application key as a Blender custom property for every interactive part and export Custom Properties to glTF extras. Treat display names as labels; Three.js lookup, selection, variants and motion use the explicit key and declared parent hierarchy.",
+    "Create selection proxies or simple bounds for thin fasteners and recessed parts when precise ray hits would be unreliable. Keep proxies application-side or visibly excluded from production rendering.",
+    "Inspect assembled, isolated and one-step-disassembled states. Reset restores the same hierarchy, local transforms and visible mating relationships.",
+    "Export the part key with the documented option: `export_extras=True`, the exporter's `Include > Custom Properties` setting, stores each Blender custom property in the glTF `extras` field on the corresponding object. Read it back from the loaded object's `userData` - the documented free-form store on a 3D object - and assert the key is present before wiring any selection to it.",
+    "Bind the application to the exported key and never to the display label: a name is renamed by whoever opens the .blend, while the custom-property key is the contract. Keep the key in `userData` on the same object that carries the mesh, so a hierarchy change does not orphan it.",
+    "Show a disassembled state by flipping `object.visible` on the named cover and fastener objects rather than by removing them from the scene graph; the documented default is `true`, the object keeps its `userData` key and local transform, and reset restores the same hierarchy without rebuilding it."
+  ],
+  "observable_checks": [
+    "In a three-quarter view, every major seam terminates at a meaningful boundary and does not drift across a supposedly single part.",
+    "Isolating a cover reveals a matching opening, seat or flange on the body; hiding a fastener does not remove unrelated shell geometry.",
+    "Moving the declared removable or hinged part through its path clears neighbours and retains its pivot or removal axis.",
+    "After glTF load, every interactive application key resolves exactly once and selects the intended mesh or group; proximity alone creates no joint."
+  ],
+  "sources": [
+    {
+      "id": "source.modeling-blender-gltf-export",
+      "url": "https://docs.blender.org/manual/en/4.5/addons/import_export/scene_gltf2.html",
+      "title": "Blender 4.5 Manual — glTF 2.0 Exporter",
+      "accessed_at": "2026-09-08",
+      "locator": "Meshes; GPU Instances; Include > Data > Scene Graph; Data > Mesh; Data > Shape Keys; Data > Armature; Data > Skinning; Animation",
+      "scope": "Blender glTF exporter behavior for evaluated meshes, triangulation and vertex splits, instancing, coordinate conversion, shape keys, armatures, skinning, and animation sampling.",
+      "version": "Blender 4.5 LTS Manual, live HTML read 2026-09-08.",
+      "redistribution": "Link and independently authored summary only; source text and images are not bundled."
+    }
+  ],
+  "origin": "https://github.com/viettranx/3dviz-pro-max/blob/d077e0e68915c25be8e71d74684d3144fd1c2aca/skills/3dviz-pro-max/data/knowledge/object-archetype/hard-surface-functional-assembly.json"
+}

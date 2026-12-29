@@ -1,0 +1,80 @@
+{
+  "applies_when": [
+    "A scene combines assets from more than one authoring source or file format.",
+    "A viewer will read sizes, distances or clearances from the scene.",
+    "The shot mixes close foreground detail with a distant horizon or landmark."
+  ],
+  "negative_signals": [
+    "choosing an art style",
+    "optimising draw calls"
+  ],
+  "known_limits": [
+    "Depth artifacts also depend on renderer settings and buffer configuration; this record checks the authored range, not a specific GPU result.",
+    "Authored verification guidance; no scene was run or rendered for this record."
+  ],
+  "check_method": "state",
+  "claims": [
+    {
+      "id": "claim.validation-scene-unit-convention",
+      "statement": "glTF uses a right-handed coordinate system, defines +Y as up, and expresses all linear distances in meters.",
+      "scope": "The glTF 2.0 asset convention only; other formats and authoring tools declare their own units and axes.",
+      "source_refs": [
+        {
+          "source_id": "source.validation-depth-gltf-coordinates",
+          "locator": "Coordinate System and Units"
+        }
+      ]
+    },
+    {
+      "id": "claim.validation-depth-precision-budget",
+      "statement": "Renderer depth precision is spread between the camera near and far planes, so near should be set as far out and far as close in as the scene allows.",
+      "scope": "three.js perspective-camera guidance; the visible artifact depends on the renderer and depth-buffer configuration.",
+      "source_refs": [
+        {
+          "source_id": "source.validation-depth-three-camera-depth",
+          "locator": "Cameras: near and far settings and depth precision discussion"
+        }
+      ]
+    }
+  ],
+  "record_kind": "mixed",
+  "principles": [
+    "A scene has one declared linear unit; an asset that arrives in another convention silently rescales every clearance, camera distance and light falloff downstream.",
+    "Near and far are a precision budget rather than framing controls: the available depth resolution is spread across that range, so an unnecessarily small near plane in a large world produces coplanar-surface flicker that looks like a modelling defect.",
+    "Scale evidence should be an object a viewer already knows — a door, a step, a figure — not only a number in a panel."
+  ],
+  "implementation": [
+    "Declare the scene unit and record the import scale factor for each asset family; apply the conversion once at import rather than per instance.",
+    "Measure three reference dimensions from the scene graph after import (a doorway height, a step rise, the landmark height) and compare them with the authored intent in the same unit.",
+    "Record the camera near and far values and their ratio, then list the nearest and farthest surfaces the shot actually needs and tighten near upward and far downward to that need.",
+    "Provoke the failure deliberately: place two nearly coplanar surfaces, such as a path decal on the ground and a sign on a wall, at the far end of the shot and inspect them while orbiting at the largest ratio you intend to keep."
+  ],
+  "observable_checks": [
+    "Every asset family resolves to the same effective unit; a family needing a different scale factor is either corrected at import or documented with that factor.",
+    "The three measured reference dimensions match the authored intent within the default tolerance rule (knowledge.validation-default-tolerance-rule) unless this record states its own, for example one centimetre in a metre-scale village.",
+    "Coplanar test surfaces stay stable while the camera orbits; observed flicker is recorded together with the near, far and ratio that produced it, because that triple is the actionable evidence."
+  ],
+  "sources": [
+    {
+      "id": "source.validation-depth-gltf-coordinates",
+      "url": "https://raw.githubusercontent.com/KhronosGroup/glTF/main/specification/2.0/Specification.adoc",
+      "title": "Khronos glTF 2.0 Specification, source document",
+      "accessed_at": "2026-09-07",
+      "locator": "Coordinate System and Units; Transformations, node matrix and TRS rules",
+      "scope": "Asset coordinate convention, linear units and node transform rules for glTF 2.0. The rendered registry copy returned HTTP 403 to this session, so the specification source document was read instead.",
+      "version": "Specification source document from the project main branch, read 2026-09-07",
+      "redistribution": "Link and independently authored summary only; no source text, figures or assets are bundled. No redistribution permission is asserted."
+    },
+    {
+      "id": "source.validation-depth-three-camera-depth",
+      "url": "https://threejs.org/manual/en/cameras.html",
+      "title": "three.js manual: Cameras",
+      "accessed_at": "2026-09-07",
+      "locator": "Perspective camera near and far guidance and the depth precision discussion",
+      "scope": "Depth range and precision guidance for one web renderer; not a GPU or graphics-API specification.",
+      "version": "Online manual page read 2026-09-07",
+      "redistribution": "Link and independently authored summary only; no source text, figures or assets are bundled. No redistribution permission is asserted."
+    }
+  ],
+  "origin": "https://github.com/viettranx/3dviz-pro-max/blob/d077e0e68915c25be8e71d74684d3144fd1c2aca/skills/3dviz-pro-max/data/knowledge/domain-validation/validation-scene-scale-depth-budget.json"
+}

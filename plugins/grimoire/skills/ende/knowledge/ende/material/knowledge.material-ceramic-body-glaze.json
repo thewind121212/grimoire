@@ -1,0 +1,47 @@
+{
+  "known_limits": [
+    "This does not identify firing temperature, historical origin, food safety, glaze chemistry or liquid impermeability of a particular object.",
+    "Authored modeling and inspection guidance; no runtime artifact or improvement has been observed for this record."
+  ],
+  "claims": [
+    {
+      "id": "claim.material-depth-ceramic-body-glaze",
+      "statement": "The V&A defines underglaze as ceramic decoration beneath the glaze layer.",
+      "scope": "Terminology and layer ordering only; no general glaze composition or manufacturing claim.",
+      "source_refs": [
+        {
+          "source_id": "source.material-depth-ceramic-underglaze",
+          "locator": "U is for underglaze, opening sentence"
+        }
+      ]
+    }
+  ],
+  "record_kind": "mixed",
+  "principles": [
+    "Distinguish body geometry, surface coating and decoration placement. If a design is described as underglaze, place its appearance below the glaze response rather than automatically giving it raised metal-like relief.",
+    "Choose the depicted finish: matte, satin, glossy, opaque or translucent treatments are artistic options; no single setting defines all ceramics."
+  ],
+  "implementation": [
+    "Model the lip, inner wall, handle attachment and foot in geometry. Mask a glaze boundary only where the selected design has one; do not require every vessel to have an exposed clay band.",
+    "Keep glaze roughness independent of the body's broad color variation; test a broad highlight crossing a painted motif so coating response and decoration remain distinct.",
+    "Use actual chipped layer geometry only for an intended damaged object. Keep crackle or decoration width in object scale and avoid inflating every painted line through normal detail."
+  ],
+  "observable_checks": [
+    "At an oblique rim view, the wall and inner cavity remain understandable even when the glaze catches a large reflection.",
+    "A chosen underglaze motif remains beneath a continuous coating highlight rather than behaving like an unrelated glowing sticker.",
+    "The exposed foot, if present, contrasts with the coating through finish or boundary structure without requiring a fixed hue."
+  ],
+  "sources": [
+    {
+      "id": "source.material-depth-ceramic-underglaze",
+      "url": "https://www.vam.ac.uk/articles/a-z-of-ceramics",
+      "title": "An A–Z of Ceramics — Victoria and Albert Museum",
+      "version": "Web reference accessed 2026-09-07",
+      "accessed_at": "2026-09-07",
+      "locator": "U is for underglaze, opening sentence",
+      "scope": "Underglaze decoration lies beneath the glaze; not firing recipes, permeability calibration or historical attribution.",
+      "redistribution": "Metadata and original paraphrase only; no source text or images bundled."
+    }
+  ],
+  "origin": "https://github.com/viettranx/3dviz-pro-max/blob/d077e0e68915c25be8e71d74684d3144fd1c2aca/skills/3dviz-pro-max/data/knowledge/material-profile/material-ceramic-body-glaze.json"
+}

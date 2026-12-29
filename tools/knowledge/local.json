@@ -1,0 +1,358 @@
+{
+ "ende/material": {
+  "local.leather-grain-and-wear": {
+   "title": "Leather: grain, folds and touched places",
+   "phrases": "leather|full grain leather|leather strap|leather seat|da thuộc|da bò|bọc da|dây da|vân da|yên da",
+   "terms": [
+    "leather",
+    "hide",
+    "strap",
+    "upholstery",
+    "grain",
+    "crease",
+    "stitching"
+   ],
+   "summary": "Fine irregular grain, folds where the piece really bends, paler rubbed edges, smoother and shinier places where people touch it; stitches and cut edges in geometry.",
+   "applies_when": [
+    "Straps, bags, seats, wraps of tools and cameras."
+   ],
+   "not_for": [
+    "Human skin: use flemme."
+   ],
+   "principles": [
+    "Full grain keeps pores and small irregularities. A pressed, corrected grain is even. Decide which one the photo shows before drawing the pattern.",
+    "The gloss changes more than the colour: hands and seats polish, folds and dry places stay dull."
+   ],
+   "implementation": [
+    "Grain cells about 0.5 to 1.5 mm on small goods; if the bumps can be counted from 1 m they are too large. Stretch the cells along a bend, never the same field on every panel.",
+    "Start near linear 0.060 0.010 0.007 for dark leather, roughness 0.37 where polished to 0.6 where dry. Vary roughness by at least 0.12 over one piece. Let the gloss change slowly, over 5 cm and more: small islands of dull leather look like mould.",
+    "Rub the convex edges: mix towards a paler, slightly redder tone by no more than 0.45 and break it up with two noises of different size. An even pale outline looks like paint.",
+    "Give a strap its thickness (2 to 3 mm), a rounded or painted cut edge, and stitches as short raised threads set into the leather, 3 to 4 mm long, a little inside the edge.",
+    "Folds belong to the shape: near a ring, a rivet or a seat corner. A picture of folds on a flat piece gives itself away at a low angle.",
+    "Suede has no gloss: roughness near 1, a soft nap as on felt with sheen about a third of its colour, no pores. Imitation leather has an even pressed grain, hardly any change of colour, and cracks or peels at the folds."
+   ],
+   "observable_checks": [
+    "Close view at a low light: grain breaks up the highlight and does not repeat within 10 cm.",
+    "Colour off: the piece must still read as leather from gloss, edge and folds.",
+    "Baked version beside the source: grain size and pale edges are the same."
+   ],
+   "known_limits": [
+    "Sizes and colours are starting values from one camera study and the colour notes of this skill, not measurements of a hide."
+   ],
+   "sources": [
+    {
+     "id": "source.leather-full-grain",
+     "type": "reference-example",
+     "title": "Full grain leather",
+     "url": "https://www.leather-dictionary.com/index.php/Full_grain_leather",
+     "scope": "Natural grain with pores is kept on full grain leather."
+    },
+    {
+     "id": "source.leather-corrected",
+     "type": "reference-example",
+     "title": "Corrected grain",
+     "url": "https://www.leather-dictionary.com/index.php/Corrected_grain",
+     "scope": "Sanded or buffed surface, usually with a pressed grain."
+    },
+    {
+     "type": "author-guidance",
+     "scope": "Working advice of this skill. No product data."
+    }
+   ]
+  },
+  "local.wear-edges-and-touch": {
+   "title": "Traces of use: edges, hands and dirt in corners",
+   "phrases": "wear|worn edges|edge wear|scratches|traces of use|used look|vết sờn|vết trầy|vết xước|dấu vết sử dụng|sờn cạnh|bám bẩn",
+   "terms": [
+    "wear",
+    "worn",
+    "scratch",
+    "dirt",
+    "dust",
+    "stain",
+    "patina",
+    "aging",
+    "rubbed",
+    "touch"
+   ],
+   "summary": "Wear follows a cause: rubbed convex edges, polish where hands go, dirt where nobody wipes. Four separate masks, each weak.",
+   "applies_when": [
+    "Anything meant to have been used: metal, leather, painted wood, handles."
+   ],
+   "not_for": [
+    "New goods in a shop window or packaging."
+   ],
+   "principles": [
+    "Write down who touches the thing, where and how often. A mark without that sentence goes.",
+    "What shows below matters: brass below chrome, wood below paint, paler hide below dye."
+   ],
+   "implementation": [
+    "Edges: take the mask from how far the normal lies between two faces, then multiply by two noises (about 1 cm and 3 mm). Corners where three faces meet wear first.",
+    "Hands: lower roughness by 0.1 to 0.15 round handles and dials. Colour changes little.",
+    "Dirt: only in inner corners, grooves and along seams, mixed no more than 0.4; never on edges.",
+    "Film: a broad, weak change of tone (up to 0.4) on large metal faces breaks the showroom look.",
+    "Worked out per point it needs points near the edge: a box with corners only gets a flat tint. Use a picture or more rows of points there."
+   ],
+   "observable_checks": [
+    "From the normal distance nobody can name a single scratch; from close the edges differ from each other.",
+    "Switch the masks on one by one: dirt and rubbed edges never lie in the same place.",
+    "Look at the baked version: thin wear is the first thing lost when triangles are saved."
+   ],
+   "known_limits": [
+    "Strengths come from one film camera and one cafe judged by eye. A lighter or darker material needs its own."
+   ],
+   "sources": [
+    {
+     "id": "source.cafe-surfaces",
+     "type": "project-format",
+     "title": "Surface recipes of a finished cafe scene",
+     "scope": "Strengths in that scene: scratch up to 0.14, hands 0.06 to 0.3, dirt 0.15 to 0.4."
+    },
+    {
+     "type": "author-guidance",
+     "scope": "Working advice of this skill. No product data."
+    }
+   ]
+  }
+ },
+ "auberst/material": {
+  "local.stone-paving": {
+   "title": "Stone and slab paving outdoors",
+   "phrases": "paving|stone paving|paving stones|stone floor|pavement|sidewalk|flagstone|stone|granite|đá lát|lát đá|nền đá|vỉa hè|sân lát đá|đá granite|gạch lát sân|bậc đá",
+   "terms": [
+    "paving",
+    "stone",
+    "slab",
+    "granite",
+    "pavement",
+    "joint",
+    "terrace",
+    "curb"
+   ],
+   "summary": "A scan of the right stone, real joints with earth in them, each slab its own cut and shade, worn edges, stains at the foot of beds and walls.",
+   "applies_when": [
+    "Pavement, terrace, step, curb, edge of a planting bed."
+   ],
+   "not_for": [
+    "Polished indoor stone: there the mirrored room does most of the work."
+   ],
+   "principles": [
+    "One slab picture over the whole ground is the usual fault. Slabs differ in cut and in shade.",
+    "The relief must also work in stored light, otherwise the ground is flat wherever the sun does not reach."
+   ],
+   "implementation": [
+    "Use a scan of stone, not of plaster. Compare its grain with the photo at the same scale; set the colour by tint.",
+    "Values used in a finished cafe: flamed granite, slab 40 x 40 cm, joint 0.5, tint #75726d, roughness 0.74 with 0.6 variation, relief 1.2, tone per slab 0.24. Concrete slab 30 x 30 cm, joint 0.6, tint #625a4f, roughness 0.8, tone 0.28.",
+    "Drawn by code, the grains need little contrast (about a quarter) and 2 to 5 mm; stronger, granite turns into terrazzo.",
+    "Joints: follow the photo. Laid stone outdoors often has 5 to 10 mm, some sawn paving 2 to 5 mm. Earth sits in and beside the joint, darker and duller than the stone.",
+    "Steps and curbs: cut into blocks (60 cm), round and chip the upper edge in the outline over 1 to 3 cm. A bed is made of real blocks, no picture of blocks.",
+    "Water and earth stain the ground round a planting bed. A few fallen leaves, not an even scatter. Vary their shape and give each a contact shadow."
+   ],
+   "observable_checks": [
+    "Look at 1.6 m eye height along the ground and straight down: no slab repeats within view.",
+    "In the shade the joints and the grain still show.",
+    "The edge of the step is broken in its outline, not only darker."
+   ],
+   "known_limits": [
+    "Values belong to one cafe scene and its light. Wet stone was not tried."
+   ],
+   "sources": [
+    {
+     "id": "source.paving-marshalls",
+     "type": "reference-example",
+     "title": "Garden paving technical information",
+     "url": "https://www.marshalls.co.uk/gardens-and-driveways/resources/technical/garden-paving-technical-information",
+     "scope": "A maker of paving names 2 to 5 mm for one product; seen only in a search excerpt."
+    },
+    {
+     "id": "source.paving-butt",
+     "type": "reference-example",
+     "title": "Can I butt joint sawn edge paving",
+     "url": "https://pavingsuperstorehelp.freshdesk.com/support/solutions/articles/79000123382-can-i-butt-joint-sawn-edge-paving-",
+     "scope": "A dealer: at least 5 to 10 mm between slabs."
+    },
+    {
+     "id": "source.cafe-surfaces",
+     "type": "project-format",
+     "title": "Surface recipes of a finished cafe scene",
+     "scope": "Recipes he, gach, da and vien."
+    }
+   ]
+  },
+  "local.asphalt-road": {
+   "title": "Asphalt road: stones in a dark binder",
+   "phrases": "asphalt|road|road surface|street surface|tarmac|mặt đường|đường nhựa|lòng đường|con đường|nhựa đường",
+   "terms": [
+    "asphalt",
+    "road",
+    "street",
+    "aggregate",
+    "binder",
+    "lane",
+    "curb",
+    "crack"
+   ],
+   "summary": "Small stones in a dark binder, never plain black noise: size of the stones, lanes, patches, cracks and a dirty strip along the curb.",
+   "applies_when": [
+    "Street or drive in front of or beside a place."
+   ],
+   "not_for": [
+    "Slabs, setts and gravel."
+   ],
+   "principles": [
+    "The stones carry the look. They must stay below a thumbnail in size.",
+    "A road tells of traffic: paler and smoother where wheels run, darker in the middle of the lane, sand and leaves at the curb."
+   ],
+   "implementation": [
+    "Use a real scan with its true width. Stones of a top layer are mostly up to about 10 to 13 mm, angular, of mixed size; the ones you see on top look smaller, because binder covers their rims.",
+    "Stones are dark too, only a little paler than the binder, few of them fully bare. Rounded, pale, evenly packed stones read as pebbles: that happened in the test drawn by code. A cut edge shows the same stones, no streaks.",
+    "Start with linear grey 0.05 to 0.12, never black, roughness 0.8 to 0.95. Old roads are paler than new ones.",
+    "Break up the repeat with a second, larger tone (2 to 5 m) and one or two repaired patches with straight edges.",
+    "Give the road a slight fall towards the curb (about 2 cm per metre) and a real step at the curb.",
+    "Beyond 15 m the stones only flicker: let the relief fade there and keep tone and lanes."
+   ],
+   "observable_checks": [
+    "A shoe or cup in the picture shows whether the stones are the right size.",
+    "Walk along it: no moving shimmer, no repeating patch.",
+    "Curb, gutter and road differ in lightness, also in the evening."
+   ],
+   "known_limits": [
+    "Only tried once, drawn by code on a small test piece: better than plain noise, still too much like gravel. Colour, roughness and fall are guidance. Compare with a photo of the street."
+   ],
+   "sources": [
+    {
+     "id": "source.asphalt-manual",
+     "type": "reference-example",
+     "title": "A Manual for Design of Hot-Mix Asphalt, chapter 3",
+     "url": "https://nap.nationalacademies.org/read/14524/chapter/3",
+     "scope": "Surface mixes usually have stones below 19 mm."
+    },
+    {
+     "id": "source.asphalt-friction",
+     "type": "reference-example",
+     "title": "Florida friction course study",
+     "url": "https://rosap.ntl.bts.gov/view/dot/89381/dot_89381_DS1.pdf",
+     "scope": "Surface layers with 9.5 and 12.5 mm stones were compared."
+    },
+    {
+     "type": "author-guidance",
+     "scope": "Working advice of this skill. No product data."
+    }
+   ]
+  },
+  "local.concrete-cast-and-polished": {
+   "title": "Concrete: cast, ground and polished",
+   "phrases": "concrete|concrete floor|polished concrete|cast concrete|concrete wall|cement floor|bê tông|sàn bê tông|sàn xi măng|bê tông mài|xi măng",
+   "terms": [
+    "concrete",
+    "cement",
+    "cast",
+    "polished",
+    "formwork",
+    "screed",
+    "counter"
+   ],
+   "summary": "Cast faces show air holes and marks of the mould; ground floors show clouds of tone, fine scratches and the room mirrored softly.",
+   "applies_when": [
+    "Counter, wall, planter, floor of concrete."
+   ],
+   "not_for": [
+    "Painted plaster."
+   ],
+   "principles": [
+    "Three different materials: cast, ground, slab. Choose one before choosing a scan.",
+    "Large soft clouds of tone matter more than fine noise."
+   ],
+   "implementation": [
+    "Cast counter, used in a finished cafe: tint #8f8d85, scan of cast concrete with keep 0.6, roughness 0.5 with 0.5 variation, relief 0.7, clouds 0.22. Air holes: 1 to 10 mm, sharp, round or irregular, of mixed size, few on a flat top. Holes of one size and direction look stamped.",
+    "Ground floor of the same cafe: tint #a3a199, keep 0.8, roughness 0.34 with 0.45 variation, relief 0.4, scratches 0.14, joints every 300 cm, 0.4 wide. Mirror the room with a blur of 2 to 3.",
+    "Edges are cast with a small firm bevel (1 cm). A chip is hard, angular and shows rougher concrete inside; soft dents along the edge look like melted wax."
+   ],
+   "observable_checks": [
+    "Close: holes have depth at a low light and are not black dots.",
+    "Far: clouds visible, no repeated blotch.",
+    "Floor: a lamp or window shows softly in it."
+   ],
+   "known_limits": [
+    "Values belong to one cafe scene and its light. Their keep is higher than the 0.2 to 0.3 that references/layers.md advises for other scans of concrete: compare with the photo."
+   ],
+   "sources": [
+    {
+     "id": "source.concrete-bugholes",
+     "type": "reference-example",
+     "title": "Bugholes in Concrete",
+     "url": "https://giatecscientific.com/education/bugholes-in-concrete",
+     "scope": "Surface voids usually do not exceed 15 mm in diameter."
+    },
+    {
+     "id": "source.cafe-surfaces",
+     "type": "project-format",
+     "title": "Surface recipes of a finished cafe scene",
+     "scope": "Recipes quay and san."
+    }
+   ]
+  },
+  "local.wood-floor": {
+   "title": "Wooden floor: boards, joints and walking ways",
+   "phrases": "wood floor|wooden floor|floorboards|parquet|plank floor|hardwood floor|sàn gỗ|ván sàn|sàn ván|gỗ lát sàn",
+   "terms": [
+    "wood",
+    "floor",
+    "board",
+    "plank",
+    "parquet",
+    "oak",
+    "joint",
+    "stagger"
+   ],
+   "summary": "Single boards with their own cut and shade, ends that never line up, thin dark joints with a bevel, and ways polished by feet.",
+   "applies_when": [
+    "Floors, decks and stairs of boards."
+   ],
+   "not_for": [
+    "Furniture and wall panels: use the wood cards of ende."
+   ],
+   "principles": [
+    "Every board is another cut of the scan. One scan stretched over the floor is wallpaper.",
+    "Gloss tells where people walk, colour hardly does."
+   ],
+   "implementation": [
+    "Board width from the photo. Below about 7.5 cm it counts as strip, above as plank; 12 to 20 cm suits most cafes and homes.",
+    "Ends of neighbouring rows lie apart by at least two board widths, 15 to 20 cm for narrow strips. No steps, no H pattern.",
+    "Joint 0.5 to 1.2 mm with a bevel of 1 to 3 mm; 2 mm and more only in old floors and decks.",
+    "The oak floor of a finished house (assets/materials/wooden-house-skin.js, wood): boards 15 cm wide and 190 long, joint 1.2 mm, bevel 3 mm, shade per board 0.22, roughness 0.46 with 0.45 variation, polished ways 0.1, dust 0.12. Start there.",
+    "The grain runs along the board; at a door or step the direction changes with the timber."
+   ],
+   "observable_checks": [
+    "Straight down over 3 x 3 m: no two boards with the same knot.",
+    "Along the floor to the window: the shine breaks at every joint.",
+    "Joints do not flicker from 8 m away."
+   ],
+   "known_limits": [
+    "One finished house used the oak recipe; a blind judge has not marked it. The spacing of the ends comes from the linked guides."
+   ],
+   "sources": [
+    {
+     "id": "source.floor-wide",
+     "type": "reference-example",
+     "title": "Installing Wide Plank Floors",
+     "url": "https://hardwoodfloorsmag.com/installing-wide-plank-floors/",
+     "scope": "Ends at least twice the board width apart."
+    },
+    {
+     "id": "source.floor-strip",
+     "type": "reference-example",
+     "title": "Installing Hardwood Strip Flooring",
+     "url": "https://www.jlconline.com/how-to/interiors/installing-hardwood-strip-flooring_o/?o=2",
+     "scope": "6 to 8 inches between ends for strip."
+    },
+    {
+     "id": "source.wooden-house-skin",
+     "type": "project-format",
+     "title": "Recipe of a finished wooden house",
+     "scope": "Board, joint, bevel, shade and gloss of its oak floor."
+    }
+   ]
+  }
+ }
+}

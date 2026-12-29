@@ -1,0 +1,84 @@
+{
+  "applies_when": [
+    "A Blender surface uses height data and runtime must preserve shading, silhouette, shadows, picking or contact."
+  ],
+  "not_for": [
+    "Arbitrary volumetric deformation.",
+    "Tangent-basis debugging after representation is chosen."
+  ],
+  "negative_signals": [
+    "all height maps change geometry",
+    "shader displacement updates collider automatically"
+  ],
+  "known_limits": [
+    "No universal tessellation or parallax-step threshold.",
+    "No bake, export, shader, bounds, raycast or collider check ran."
+  ],
+  "claims": [
+    {
+      "id": "claim.craft-blender-displace-vertices",
+      "statement": "Blender 4.5's Displace modifier moves mesh vertices from texture values, supports axis, normal, custom-normal or RGB-to-XYZ directions, and computes signed displacement from texture value minus Midlevel multiplied by Strength.",
+      "scope": "Blender 4.5 mesh modifier; fidelity depends on sampling, coordinates and stack order.",
+      "source_refs": [
+        {
+          "source_id": "source.craft-blender-displace",
+          "locator": "Displace Modifier; Options: Coordinates, Direction, Strength, Midlevel"
+        }
+      ]
+    },
+    {
+      "id": "claim.craft-three-bump-displacement",
+      "statement": "Current MeshStandardMaterial documents bumpMap as lighting-only with no geometry change, while displacementMap changes rendered vertex positions and recommends a matching normal map because normals are not recomputed from displaced vertices.",
+      "scope": "Rendering API; no CPU BufferGeometry, bounds, raycast or collider mutation claim.",
+      "source_refs": [
+        {
+          "source_id": "source.three-standard-material",
+          "locator": "bumpMap; displacementMap; displacementBias; displacementScale"
+        }
+      ]
+    }
+  ],
+  "record_kind": "mixed",
+  "principles": [
+    "Bump or normal changes lighting, geometry changes silhouette, material displacement changes rendered vertices, and parallax approximates view-dependent depth.",
+    "A directional height field cannot represent overhangs or undercuts.",
+    "Keep geometry where section, picking or collision must agree; bake small static relief when texture resolution suffices.",
+    "Runtime displacement and parallax are revision/backend sensitive and do not prove CPU queries see the display surface."
+  ],
+  "implementation": [
+    "Record Blender coordinates, direction, Strength, Midlevel and mesh density.",
+    "Bake shading detail onto frozen UVs and follow the tangent-normal handoff.",
+    "For geometry, evaluate before export and measure bounds and silhouette; own collider geometry separately.",
+    "For runtime displacement, use non-color data, sufficient vertices and scale/bias; separately own bounds, raycast and collider policy.",
+    "For parallax, specify UV convention, height range, steps, backend and grazing fallback."
+  ],
+  "observable_checks": [
+    "Flat, grazing and silhouette views distinguish shading-only from geometry detail.",
+    "A marked height ramp verifies sign, scale and midpoint.",
+    "Frustum, selection and collider overlay are checked separately from rendering.",
+    "Unsupported shaders or insufficient tessellation reach a named fallback."
+  ],
+  "sources": [
+    {
+      "id": "source.craft-blender-displace",
+      "url": "https://docs.blender.org/manual/en/4.5/modeling/modifiers/deform/displace.html",
+      "title": "Blender 4.5 Manual — Displace Modifier",
+      "accessed_at": "2026-09-08",
+      "locator": "Displace Modifier; Options: Coordinates, Direction, Strength, Midlevel",
+      "scope": "Blender 4.5 mesh-vertex displacement inputs, directions and signed strength/midlevel relation.",
+      "version": "Blender 4.5 LTS Manual, English HTML fetched and read 2026-09-08.",
+      "redistribution": "Link and independently authored summary only; source text and images are not bundled."
+    },
+    {
+      "id": "source.three-standard-material",
+      "url": "https://threejs.org/docs/pages/MeshStandardMaterial.html",
+      "title": "Three.js MeshStandardMaterial",
+      "accessed_at": "2026-09-07",
+      "locator": "metalness, roughness, normalMap, map",
+      "scope": "Rendering controls only; no mechanical properties.",
+      "version": "Unversioned official web documentation read 2026-09-07; verify against installed package before implementation.",
+      "redistribution": "Link and independently authored guidance only; source text, images and code are not bundled. No redistribution permission asserted."
+    }
+  ],
+  "origin": "https://github.com/viettranx/3dviz-pro-max/blob/d077e0e68915c25be8e71d74684d3144fd1c2aca/skills/3dviz-pro-max/data/knowledge/material-profile/height-detail-representation-boundary.json"
+}

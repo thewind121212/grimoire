@@ -1,0 +1,39 @@
+{
+  "not_for": [
+    "Scenes with a single fixed camera and no user navigation.",
+    "Matching a real lens and sensor, which needs a stated sensor size rather than an authored field of view."
+  ],
+  "negative_signals": [
+    "automatic camera path or turntable with no named stops",
+    "photographic lens specification for a real camera body"
+  ],
+  "known_limits": [
+    "Authored framing guidance; no perceptual study or rendered comparison supports the specific angles and field-of-view bands.",
+    "The bands assume a vertical field of view on a perspective camera; orthographic and cropped-sensor setups need their own derivation."
+  ],
+  "record_kind": "creative",
+  "principles": [
+    "A rest pose is an argument. A three-quarter view from slightly above shows two faces and the top of a form, while dead-centre eye-level flattens it into a silhouette and hides construction.",
+    "Named views are a table of contents for the scene: overview for extent, hero for identity, close-up for construction, mid-motion for behaviour.",
+    "Field of view sets the honesty of the read: a narrow angle keeps a product's proportions truthful, a wider one lets an interior feel enterable without the walls bending.",
+    "Reset is a camera operation only. Resetting simulation, selection or parameters alongside it destroys work the viewer did on purpose.",
+    "Views should be authored against the actual model bounds, not typed as absolute coordinates that break the moment the model is rescaled."
+  ],
+  "implementation": [
+    "Author each view as a camera position and a look-at point, and keep the overview first so it doubles as the home pose.",
+    "Place the rest pose at roughly 35 deg azimuth off the front and 20 deg above the horizon, framing the subject to about 80 percent of the shorter viewport axis.",
+    "Use 35-50 deg vertical field of view for product and object subjects and 55-75 deg for interiors and walkable environments; state which was chosen and why.",
+    "Derive positions from the bounding sphere of the subject so the same view table survives a rescale.",
+    "Implement reset as a jump or a tween to the home view that cancels any in-flight tween or follow, and leaves every non-camera state untouched.",
+    "Aim the mid-motion view at the moving part, so the viewer sees behaviour rather than a wide shot of a small movement."
+  ],
+  "observable_checks": [
+    "The opening frame shows at least two faces of the subject and its top or bottom relationship to the ground.",
+    "Each named view fits its subject inside the frame at both a wide and a tall viewport aspect.",
+    "Reset restores the opening frame exactly and does not alter playback position, selection or any parameter value.",
+    "Switching views never leaves the camera inside geometry or behind a wall.",
+    "The stated field of view matches the one the renderer uses; there is no second value set elsewhere."
+  ],
+  "sources": [],
+  "origin": "https://github.com/viettranx/3dviz-pro-max/blob/d077e0e68915c25be8e71d74684d3144fd1c2aca/skills/3dviz-pro-max/data/knowledge/presentation-profile/camera-authored-viewpoints-and-reset.json"
+}

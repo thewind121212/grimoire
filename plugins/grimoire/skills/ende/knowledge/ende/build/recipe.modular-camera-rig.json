@@ -1,0 +1,31 @@
+{
+  "known_limits": [
+    "Fictional interface dimensions; no claim of compatibility with commercial camera hardware.",
+    "Authored recipe only; runtime and rendered geometry checks have not run."
+  ],
+  "record_kind": "creative",
+  "example": [
+    {
+      "family": "Camera cage",
+      "structure": "Create frame rails, corner joins and named mount sockets around a camera-shaped body.",
+      "material": "Anodized-looking aluminum and textured grip inserts."
+    },
+    {
+      "family": "Accessories",
+      "structure": "Distinct monitor frame, battery block and top handle, each with a visible mounting foot.",
+      "material": "Glass-like screen, polymer battery and rubber-looking handle."
+    },
+    {
+      "family": "Mount guides",
+      "structure": "Show socket axis and occupancy only during attachment.",
+      "material": "Muted neutral guides with text status."
+    }
+  ],
+  "observable_checks": [
+    "Each slot has at most one attachment and each accessory one parent.",
+    "Invalid preview does not mutate committed assembly.",
+    "Undo restores occupancy and transforms together."
+  ],
+  "sources": [],
+  "origin": "https://github.com/viettranx/3dviz-pro-max/blob/d077e0e68915c25be8e71d74684d3144fd1c2aca/skills/3dviz-pro-max/data/recipes/modular-camera-rig.json"
+}

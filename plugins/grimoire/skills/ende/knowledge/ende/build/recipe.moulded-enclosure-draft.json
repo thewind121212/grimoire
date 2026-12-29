@@ -1,0 +1,62 @@
+{
+  "not_for": [
+    "Not a mould flow, warpage or cooling simulation.",
+    "Not a quotation or manufacturability certification for any supplier."
+  ],
+  "negative_signals": [
+    "Not a mould flow, warpage or cooling simulation.",
+    "Not a quotation or manufacturability certification for any supplier."
+  ],
+  "known_limits": [
+    "The guidance cited is one supplier design guide tied to their processes; other moulders, resins and textures have different requirements.",
+    "Geometry checks here are angular and dimensional; they say nothing about filling, packing or shrinkage.",
+    "Rib and boss ratios are measured and reported; no threshold is asserted for them beyond the vendor guidance actually cited, and surface texture rendering cannot determine the draft a real process requires.",
+    "Authored guidance only: no scene runtime, rendering or numerical calibration has been run for this recipe."
+  ],
+  "claims": [
+    {
+      "id": "claim.rd-draft-angle-guidance",
+      "statement": "Supplier design guidance recommends about one degree of draft per inch of cavity depth, strongly advises at least half a degree on vertical faces, and requires more draft for textured surfaces, because without draft the part drags on the mould surface during opening and ejection.",
+      "scope": "Vendor guidance for their processes as cited; it is not a standard and does not replace review by the actual moulder.",
+      "source_refs": [
+        {
+          "source_id": "source.recipe-depth-protolabs-draft",
+          "locator": "Draft Angle Guidelines for Injection Molding, recommended angles and rationale"
+        }
+      ]
+    }
+  ],
+  "record_kind": "mixed",
+  "example": [
+    {
+      "family": "Shell walls",
+      "structure": "Shelled housing with consistent wall thickness, radiused internal corners and a visible parting line around the perimeter.",
+      "material": "Moulded polymer look with a slight illustrative texture and a distinct treatment on the parting line. Rendered texture does not establish a required draft angle; any process recommendation remains scoped to the cited supplier guidance.",
+      "articulation": "None. Only the mould halves move during the opening animation."
+    },
+    {
+      "family": "Ribs and bosses",
+      "structure": "Ribs with draft on their sides and a radius at the base, bosses with a cored hole and supporting gussets.",
+      "material": "Same polymer material as the wall so a sink mark reads as a shape defect rather than a colour change. Any sink mark shown is an authored annotation illustrating where one is commonly expected, not a predicted defect, since no fill or shrinkage analysis is performed.",
+      "articulation": "None. Dimension changes rebuild the feature."
+    }
+  ],
+  "observable_checks": [
+    "Every face is evaluated against the current pull direction, and a face at zero draft is reported rather than tolerated.",
+    "Rib and boss thickness is reported as a ratio to the local wall, not as an absolute number alone.",
+    "Flipping the pull direction recomputes the signed draft angle of every face against the new direction. The failing set need not change, since a zero-draft wall fails for both directions and symmetric parts can classify identically; staleness is detected by verifying selected asymmetric reference faces, not by expecting a different set."
+  ],
+  "sources": [
+    {
+      "id": "source.recipe-depth-protolabs-draft",
+      "url": "https://www.protolabs.com/resources/design-tips/improving-part-moldability-with-draft/",
+      "title": "Protolabs: Draft Angle Guidelines for Injection Molding",
+      "accessed_at": "2026-09-07",
+      "locator": "One degree of draft per inch of cavity depth, 0.5 degrees advised on vertical faces, 3 degrees for light texture and 5 or more for heavy texture, with drag and ejection rationale",
+      "scope": "Manufacturer design guidance tied to that supplier process; it is not a standard and does not replace a moulder review.",
+      "version": "Web page read 2026-09-07 through the session web tool; content may change.",
+      "redistribution": "Public link and independently authored summary only; no source text or assets redistributed."
+    }
+  ],
+  "origin": "https://github.com/viettranx/3dviz-pro-max/blob/d077e0e68915c25be8e71d74684d3144fd1c2aca/skills/3dviz-pro-max/data/recipes/moulded-enclosure-draft.json"
+}

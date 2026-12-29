@@ -1,0 +1,37 @@
+{
+  "not_for": [
+    "Not a real product assembly manual; the furniture and its fasteners are invented.",
+    "Not a structural analysis: no load capacity or stiffness is claimed."
+  ],
+  "negative_signals": [
+    "Not a real product assembly manual; the furniture and its fasteners are invented.",
+    "Not a structural analysis: no load capacity or stiffness is claimed."
+  ],
+  "known_limits": [
+    "Invented design: dimensions, hole patterns and fastener choices are authored, not from a real product.",
+    "The sequence checks prerequisites, not physical feasibility of a human performing the step.",
+    "Authored guidance only: no scene runtime, rendering or numerical calibration has been run for this recipe."
+  ],
+  "record_kind": "creative",
+  "example": [
+    {
+      "family": "Panels and hardware",
+      "structure": "Board panels with visible thickness, edge banding, drilled dowel holes and cam housings; fasteners modelled with real thread or cam geometry.",
+      "material": "Board material with a printed edge and a distinct hardware metal family, so wood and hardware never blur together.",
+      "articulation": "Panels translate and rotate into place along authored paths; the cam locks turn a quarter turn to engage, which is this invented design authored geometry rather than a universal cam-lock specification."
+    },
+    {
+      "family": "Inventory tray",
+      "structure": "A tray with labelled compartments holding the remaining parts in counted stacks.",
+      "material": "Neutral tray so parts remain the visual subject; empty compartments read clearly as empty.",
+      "articulation": "Parts leave the tray when consumed and return on undo."
+    }
+  ],
+  "observable_checks": [
+    "Every fastener consumed is removed from the loose-part inventory and appears in the assembly; parts that exist inside a sub-assembly are tracked separately from parts still loose in the tray.",
+    "A step whose prerequisites are incomplete is refused with a reason rather than silently reordered.",
+    "Undoing a step returns exactly the parts it consumed to the inventory."
+  ],
+  "sources": [],
+  "origin": "https://github.com/viettranx/3dviz-pro-max/blob/d077e0e68915c25be8e71d74684d3144fd1c2aca/skills/3dviz-pro-max/data/recipes/flat-pack-assembly-sequence.json"
+}

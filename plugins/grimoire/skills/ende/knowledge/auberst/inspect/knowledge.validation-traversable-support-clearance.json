@@ -1,0 +1,36 @@
+{
+  "applies_when": [
+    "A controlled character capsule walks over authored terrain, floors or building geometry.",
+    "Slope, step height or a water boundary decides where the viewer may go.",
+    "A bridge, terrace or overhang puts more than one support surface above the same ground coordinate."
+  ],
+  "negative_signals": [
+    "tuning jump feel",
+    "authoring a navigation mesh for crowd agents"
+  ],
+  "known_limits": [
+    "A geometric clearance procedure for an authored controlled actor; not a physics-engine certification, a navigation proof or evidence that the whole scene is traversable.",
+    "Authored verification guidance; no scene was run or rendered for this record."
+  ],
+  "check_method": "geometry",
+  "record_kind": "creative",
+  "principles": [
+    "Traversability is a property of the collision representation, not of the visible mesh: check the capsule radius, foot offset and support query against the collider you actually registered.",
+    "Slope admissibility is an angle test on the support normal, so a near-horizontal normal (a wall), a normal exactly at the authored limit and a normal just inside it are three regimes that each need a stated decision.",
+    "Support surfaces stack, so the query resolves the intended support inside a declared search interval around the foot rather than taking the first surface a long ray meets: without that interval a bridge deck resolves to the seabed beneath it, and a probe started too high resolves to a shelf or ceiling above it."
+  ],
+  "implementation": [
+    "Fix the probe set before moving anything: flat ground, the steepest intended ramp, one step or terrace edge, one cliff face, one water boundary and one point directly on a bridge deck. Record each probe as a world coordinate with its expected verdict.",
+    "Declare the support search interval as a snap-up and snap-down distance around the intended foot height, collect every candidate hit inside it, and filter candidates by acceptable normal and by whether the resulting capsule pose stays clear of other colliders before selecting one.",
+    "For each probe record the chosen surface ID, its height relative to the foot, the contact normal, the slope angle in degrees and the remaining clearance, together with the candidates that were rejected and why.",
+    "Repeat every probe with the actor arriving from four headings; a step or slope decision that depends on approach direction is either declared intentional or fixed.",
+    "Write the authored limits beside the results in the same units: capsule radius and height, maximum step height, maximum slope angle and the skin or contact offset. A clearance number is unreadable without them."
+  ],
+  "observable_checks": [
+    "Probes on the bridge deck return the deck surface ID rather than the seabed, and a probe under a low overhang returns the floor rather than the overhang underside; either wrong ID is the failure signal even when the rendered actor looks correct.",
+    "The steepest walkable probe reports a slope at or below the authored limit and the cliff probe reports above it; a probe within numerical noise of the limit is reported as boundary-ambiguous instead of silently accepted.",
+    "No accepted standing pose leaves the capsule intersecting a wall, building or cliff collider by more than the declared skin offset."
+  ],
+  "sources": [],
+  "origin": "https://github.com/viettranx/3dviz-pro-max/blob/d077e0e68915c25be8e71d74684d3144fd1c2aca/skills/3dviz-pro-max/data/knowledge/domain-validation/validation-traversable-support-clearance.json"
+}

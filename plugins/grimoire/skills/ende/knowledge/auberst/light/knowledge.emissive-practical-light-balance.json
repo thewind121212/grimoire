@@ -1,0 +1,117 @@
+{
+  "applies_when": [
+    "A visible emissive mesh should appear to light a room or nearby prop.",
+    "Blender reference lighting must be approximated in a Three.js runtime."
+  ],
+  "not_for": [
+    "Volumetric glow or bloom implementation.",
+    "Physically certified photometry across renderers."
+  ],
+  "negative_signals": [
+    "Raising emissiveIntensity and assuming every neighboring material will receive more light.",
+    "Tuning the visible emitter and exposure independently until the receiver mechanism is unknowable."
+  ],
+  "known_limits": [
+    "MeshStandardMaterial emission alone is not a general GI solver.",
+    "RectAreaLight support, materials and shadows vary; the cited current class does not cast shadows.",
+    "No Blender light transport, Three.js light, tone mapping or render was run."
+  ],
+  "claims": [
+    {
+      "id": "claim.lighting-three-emissive-material",
+      "statement": "MeshStandardMaterial emissive is a material color unaffected by other lighting; emissiveMap is color data typically tagged SRGBColorSpace and is modulated by emissive color and intensity.",
+      "scope": "Three.js visible material emission; it does not establish illumination of other objects.",
+      "source_refs": [
+        {
+          "source_id": "source.three-standard-material",
+          "locator": "emissive, emissiveIntensity and emissiveMap properties"
+        },
+        {
+          "source_id": "source.shared-depth-three-color-management",
+          "locator": "Color textures and working color space"
+        }
+      ]
+    },
+    {
+      "id": "claim.lighting-three-area-light",
+      "statement": "Three.js RectAreaLight is a separate rectangular light with no shadow support; current documentation limits it to PBR materials and requires backend-specific LTC initialization through RectAreaLightUniformsLib for WebGLRenderer or RectAreaLightTexturesLib with RectAreaLightNode.setLTC for WebGPURenderer.",
+      "scope": "Current Three.js direct-light mechanism; pin and verify the installed backend/revision and initializer imports.",
+      "source_refs": [
+        {
+          "source_id": "source.lighting-three-rect-area-light",
+          "locator": "Important Notes and Code Example: PBR-only, no shadows, and backend-specific LTC initialization"
+        }
+      ]
+    },
+    {
+      "id": "claim.lighting-blender-emission-bake",
+      "statement": "Blender Cycles exposes an Emit bake type for material surface emission and a selectable Emit contribution in Combined baking alongside separate direct and indirect lighting controls; therefore the bake configuration, not the Emit label alone, determines the retained lighting product.",
+      "scope": "Blender bake controls only. The documented Emit surface term must not be conflated with indirect illumination received after light from an emissive object bounces.",
+      "source_refs": [
+        {
+          "source_id": "source.lighting-blender-cycles-baking",
+          "locator": "Bake Type Emit and Combined Influence Emit"
+        }
+      ]
+    }
+  ],
+  "record_kind": "mixed",
+  "principles": [
+    "Visible emission and received illumination are separate responsibilities in a standard Three.js material/light setup. Name both owners even when Blender rendered them as one authored fixture.",
+    "Choose a receiver mechanism per need: direct runtime light for movement, baked indirect illumination for static scenes, or a reviewed probe/other renderer feature. Distinguish Blender's visible Emit surface pass from indirect receiver lighting caused by emissive objects; excluding Emit alone does not establish that bounced emissive illumination was excluded. Do not silently enable several copies.",
+    "Tune in a controlled order: lock exposure and reference materials, set receiver illumination, then set visible emissive color/intensity and any separate post effect."
+  ],
+  "implementation": [
+    "In Blender, name the emitter mesh and any reference light separately. If baking, record visible Emit, direct and indirect contribution controls separately; do not use the Emit toggle alone as the ownership test for emissive light bounced onto receivers.",
+    "In Three.js, bind emissive/emissiveMap with the documented color space, then create and aim the declared receiver light or bind the bake/probe. When choosing RectAreaLight, use a supported PBR material and initialize the backend-specific LTC data: RectAreaLightUniformsLib for WebGLRenderer, or RectAreaLightTexturesLib with RectAreaLightNode.setLTC for WebGPURenderer. Do not infer an area light from the mesh automatically.",
+    "Provide emitter-only and receiver-only toggles plus a neutral diffuse card at known positions; keep exposure fixed during the comparison."
+  ],
+  "observable_checks": [
+    "With receiver lights disabled, the fixture remains visibly emissive while the neutral card loses that mechanism’s illumination.",
+    "Moving a runtime practical changes receiver illumination; a baked practical remains visibly static and is labeled accordingly.",
+    "Highlights and bright emitter detail remain readable under the declared tone mapping/exposure, without using exposure changes to conceal ownership errors."
+  ],
+  "sources": [
+    {
+      "id": "source.lighting-blender-cycles-baking",
+      "url": "https://docs.blender.org/UATEST/manual/en/4.5/render/cycles/baking.html",
+      "title": "Blender 4.5 LTS Manual — Cycles Render Baking",
+      "accessed_at": "2026-09-08",
+      "locator": "Setup; Bake Type Combined and Emit; Influence Direct/Indirect/Emit; Output; Margin",
+      "scope": "UV-targeted baking, selectable lighting contributions and seam margins; it does not define Three.js binding or prevent double lighting.",
+      "version": "Blender 4.5 LTS UATEST English manual page actually read 2026-09-08.",
+      "redistribution": "Link and independently authored paraphrase only; manual content is not bundled."
+    },
+    {
+      "id": "source.lighting-three-rect-area-light",
+      "url": "https://threejs.org/docs/pages/RectAreaLight.html",
+      "title": "Three.js Docs — RectAreaLight",
+      "accessed_at": "2026-09-08",
+      "locator": "Important Notes and Code Example: no shadow support; PBR materials only; RectAreaLightUniformsLib for WebGLRenderer and RectAreaLightTexturesLib/RectAreaLightNode.setLTC for WebGPURenderer",
+      "scope": "Current rectangular area-light mechanism, PBR-only boundary, no-shadow limit and required backend-specific LTC initializer; no universal practical-light recipe.",
+      "version": "Live official Three.js documentation actually read 2026-09-08; pin and verify the installed revision/backend.",
+      "redistribution": "Link and independently authored paraphrase only."
+    },
+    {
+      "id": "source.shared-depth-three-color-management",
+      "url": "https://threejs.org/manual/en/color-management.html",
+      "title": "Three.js manual: Color Management",
+      "accessed_at": "2026-09-07",
+      "locator": "working color space; output color space; Roles of color spaces > Input color space; Color textures (sRGB for PNG or JPEG, Linear-sRGB for formats such as OpenEXR); Non-color textures",
+      "scope": "Documented working/output colour-space model of one library, including that colour textures are annotated by their actual source encoding rather than always as sRGB. Not a colour-science derivation or display calibration.",
+      "version": "Unversioned official web documentation read 2026-09-07; verify against the installed package version before implementation.",
+      "redistribution": "Linked, not copied. Summaries are independently written."
+    },
+    {
+      "id": "source.three-standard-material",
+      "url": "https://threejs.org/docs/pages/MeshStandardMaterial.html",
+      "title": "Three.js MeshStandardMaterial",
+      "accessed_at": "2026-09-07",
+      "locator": "metalness, roughness, normalMap, map",
+      "scope": "Rendering controls only; no mechanical properties.",
+      "version": "Unversioned official web documentation read 2026-09-07; verify against installed package before implementation.",
+      "redistribution": "Link and independently authored guidance only; source text, images and code are not bundled. No redistribution permission asserted."
+    }
+  ],
+  "origin": "https://github.com/viettranx/3dviz-pro-max/blob/d077e0e68915c25be8e71d74684d3144fd1c2aca/skills/3dviz-pro-max/data/knowledge/lighting-profile/emissive-practical-light-balance.json"
+}

@@ -1,0 +1,54 @@
+{
+  "known_limits": [
+    "Tamarack source does not establish a universal root-depth number, a fixed crown/root ratio or a growth algorithm.",
+    "Procedural branching and decorative bending do not predict anchorage, windthrow, water uptake or arboricultural safety.",
+    "Authored modeling guidance and prospective checks; no runtime artifact has been executed for this record."
+  ],
+  "claims": [
+    {
+      "id": "claim.object-depth-tree-crown-root-architecture",
+      "statement": "The USDA Forest Service tamarack account describes a typically shallow, spreading root system and states that peatland tamaracks do not form taproots.",
+      "scope": "Larix laricina in the specified species/site account; no extrapolation to all trees.",
+      "source_refs": [
+        {
+          "source_id": "source.object-depth-usfs-tamarack-roots",
+          "locator": "Rooting Habit: opening paragraph, shallow spreading roots and peatland tamaracks without taproots."
+        }
+      ]
+    }
+  ],
+  "record_kind": "mixed",
+  "principles": [
+    "Root architecture depends on the chosen species and site. The cited tamarack account describes shallow spreading roots and peatland individuals without taproots; it is a counterexample to a mandatory deep central root.",
+    "Separate the trunk/branch skeleton from foliage placement. Foliage clusters should explain the chosen crown silhouette without hiding every branch attachment.",
+    "Choose root architecture independently of crown geometry. An ornamental mirrored tree-of-life motif is a valid fictional design, but it should not be labeled a measured root excavation.",
+    "Growth, wind deformation and seasonal visibility are separate authored state changes; waving branches do not establish elastic properties or tree stability."
+  ],
+  "implementation": [
+    "Build a rooted branch graph with persistent parent IDs, attachment locations, taper profiles and local frames. Generate child geometry from the parent attachment rather than placing detached cones near a trunk.",
+    "Shape a visible trunk flare/root collar and route major roots into a declared soil volume. For a tamarack-inspired peatland example, choose lateral roots without a taproot; use separate evidence before generalizing to another species or substrate.",
+    "Use bark direction, branch junction transitions and exposed cut faces to distinguish woody structure. Place leaf or needle clusters in named crown regions and vary density to retain useful negative space.",
+    "For decorative wind, keep branch origins attached and drive bounded local bending from an authored phase hierarchy. Do not scale entire child subtrees in a way that changes their stated rest lengths unless growth is the chosen model.",
+    "Represent soil as a removable cutaway layer with roots remaining in their original coordinates. Label truncated roots at the cutaway boundary rather than implying their full extent is visible.",
+    "Store branch seed/topology, root variant, wind phase and seasonal visibility for exact reconstruction. Use simplified collision envelopes separately from visual foliage, and identify when moving branches are only decorative."
+  ],
+  "observable_checks": [
+    "Remove foliage and orbit the tree: every branch joins its declared parent and roots meet the trunk without unexplained gaps.",
+    "Toggle the soil section: roots retain world positions and clipped boundaries are marked consistently.",
+    "At maximum authored wind bend, attachment points remain continuous and the trunk does not detach from its ground/root interface.",
+    "Compare two site variants: a change in root assumptions updates the root model and caption, not just the bark color."
+  ],
+  "sources": [
+    {
+      "id": "source.object-depth-usfs-tamarack-roots",
+      "url": "https://www.srs.fs.usda.gov/pubs/misc/ag_654/volume_1/larix/laricina.htm",
+      "title": "USDA Forest Service, Silvics of North America: Larix laricina",
+      "locator": "Rooting Habit: opening paragraph, shallow spreading roots and peatland tamaracks without taproots.",
+      "scope": "Tamarack root architecture and habitat dependence; not universal tree depth, crown/root ratio or growth dynamics.",
+      "accessed_at": "2026-09-07",
+      "version": "Silvics of North America, Volume 1, Tamarack species account; web edition read 2026-09-07.",
+      "redistribution": "Link and original paraphrase only; no source images, assets or extended text redistributed."
+    }
+  ],
+  "origin": "https://github.com/viettranx/3dviz-pro-max/blob/d077e0e68915c25be8e71d74684d3144fd1c2aca/skills/3dviz-pro-max/data/knowledge/object-archetype/tree-crown-root-architecture.json"
+}

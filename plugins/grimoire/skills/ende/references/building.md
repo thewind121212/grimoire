@@ -79,7 +79,7 @@ Return `look: { background, fill, sun, zoom }` with the object. White or glass o
 Change size, lean, turn, openness and colour a little for each copy, from `random(seed)` so each build is identical. Mix stages: a bud, half open, fully open. Leave gaps; real bouquets aren't even balls.
 
 ## Budget
-Aim for under 300,000 triangles and 60 draws for one object, less when many share a scene. The test prints both. Spend triangles on the outline and on what people zoom into.
+One object alone has no limit of triangles: it may be as fine as the look needs, as long as `speed.sh` says fast enough after baking. At most 60 draws. Copies in a scene keep the budget of `spec.md`. The test prints both numbers. Spend triangles on the outline and on what people zoom into.
 
 ## What stays with the object and what belongs to the light
 Object: colour, roughness, relief, how much light passes through, and contact shading (the page adds this by itself; `look.contact` sets it, 0.5 for mostly white objects). Light: sun, sky, lamps, shadows, reflections of the surroundings. `?light=back|dusk|night` only tests that the materials answer well.
@@ -94,7 +94,7 @@ A smooth brown sheet looks like cloth from 1 m. Build it in layers:
 - Stems start below the surface, with a little hill round them.
 
 ## Fine skin, from very near
-`const m = mat('#b9bcc0', 0.3, 1); m.userData.fine = ['steel', 1]; hook(m, 'fine')`: brush lines, scratches, pores, weave, crumbs, worked out while drawing. No download, and gone from afar. Kinds: `steel brass glaze paper crust leather woodx woody woodz cloth foam plastic stone enamel leaf` (wood: the way its grain runs); the number is the strength. It adds to shapes and relief, it replaces neither.
+`const m = mat('#b9bcc0', 0.3, 1); m.userData.fine = ['steel', 1]; hook(m, 'fine')`: brush lines, scratches, pores, weave, crumbs, worked out while drawing. No download, and gone from afar. Kinds: `steel brass glaze paper crust leather woodx woody woodz cloth foam plastic stone enamel leaf` (wood: the way its grain runs); the number is the strength. It adds to shapes and relief, it replaces neither. Wood drawn into the points turns blurry (a blind judge marked it below plain `fine` wood): keep colour in the points broad and weak, let `fine` draw the fibres, and give a leg's top its own flat cap with arcs of year rings, not the ends of the side stripes meeting in a star.
 
 ## Known traps
 - A closed piece whose points run the wrong way round looks right here and turns black in a scene. `bake.sh` names it (`inward.mjs`).

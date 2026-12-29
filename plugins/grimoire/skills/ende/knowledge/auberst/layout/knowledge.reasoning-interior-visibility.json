@@ -1,0 +1,42 @@
+{
+  "applies_when": [
+    "A puzzle has interior cells, stacked layers or occluded regions.",
+    "Pieces can be placed where they are not visible from outside.",
+    "The player must plan a route or a packing through a volume."
+  ],
+  "not_for": [
+    "Puzzles whose difficulty deliberately depends on hidden information.",
+    "Flat or single-layer boards where nothing is occluded."
+  ],
+  "negative_signals": [
+    "Puzzles whose difficulty deliberately depends on hidden information.",
+    "Flat or single-layer boards where nothing is occluded."
+  ],
+  "known_limits": [
+    "Authored presentation guidance; no runtime puzzle has been play-tested for this record.",
+    "It offers no measure of puzzle difficulty or player performance."
+  ],
+  "constraint_level": "advisory",
+  "record_kind": "creative",
+  "principles": [
+    "In a solid volume most cells are invisible, so a player asked to reason about the whole volume is being asked to plan with missing information.",
+    "Hiding by occlusion is not a difficulty design; it is an interface failure unless the hidden information is deliberately part of the puzzle.",
+    "Different questions need different reveals: finding a gap suits a slice or an empty-cell highlight, planning a route suits a layer view, and understanding a packing suits an exploded or ghosted view.",
+    "The reveal must not become a second state. Whatever is shown or hidden is a view, so the puzzle state and the legality of moves are unaffected."
+  ],
+  "implementation": [
+    "Offer at least one reveal that matches the puzzle question: a movable slice, a layer selector, ghosting of outer pieces, or highlighting of empty cells.",
+    "Keep the reveal a pure view operation with no effect on placement, legality or completion.",
+    "Preserve orientation cues during the reveal so the player does not lose the mapping between the view and the volume.",
+    "Allow interaction in the revealed view where it is safe, and be explicit when placement is disabled in a particular mode.",
+    "Provide a way to see the whole volume again in one action."
+  ],
+  "observable_checks": [
+    "Ask the player to find a single empty interior cell using the navigation the design intends. Judge the result against that workflow: an orbit-based inspection design passes if a short, purposeful rotation answers the question, while a design that offers a slice or a gap highlight should answer it without repeated searching.",
+    "Toggle every reveal mode and confirm the puzzle state and legality are unchanged.",
+    "Confirm orientation remains understandable when switching between full and sliced views.",
+    "Check that pieces placed in a revealed view are placed where the preview indicated."
+  ],
+  "sources": [],
+  "origin": "https://github.com/viettranx/3dviz-pro-max/blob/d077e0e68915c25be8e71d74684d3144fd1c2aca/skills/3dviz-pro-max/data/knowledge/reasoning-rule/reasoning-interior-visibility.json"
+}

@@ -1,0 +1,28 @@
+{
+  "known_limits": [
+    "Clearance is a geometric design aid, not accessibility or building-code certification.",
+    "Floor plan must come from user dimensions or be labeled invented.",
+    "Authored recipe only; runtime and rendered geometry checks have not run."
+  ],
+  "record_kind": "creative",
+  "example": [
+    {
+      "family": "Room",
+      "structure": "Walls with thickness, one hinged doorway and window reveals; provide a floor grid in meters.",
+      "material": "Matte painted walls, wood-looking floor and clear glass."
+    },
+    {
+      "family": "Furniture",
+      "structure": "Bed frame and mattress, desk legs/top and chair seat/back with distinct footprints.",
+      "material": "Textile bedding, timber desk and upholstered seat.",
+      "articulation": "Door rotates about a jamb pivot; furniture rotates about its footprint anchor."
+    }
+  ],
+  "observable_checks": [
+    "Footprints cannot cross solid walls in accepted layouts.",
+    "Conflict state includes door sweep and furniture, not only center-point tests.",
+    "Saved layouts retain metric scale."
+  ],
+  "sources": [],
+  "origin": "https://github.com/viettranx/3dviz-pro-max/blob/d077e0e68915c25be8e71d74684d3144fd1c2aca/skills/3dviz-pro-max/data/recipes/studio-furniture-layout.json"
+}

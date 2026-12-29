@@ -1,0 +1,130 @@
+{
+  "applies_when": [
+    "A Blender scene or asset is delivered through glTF or GLB and the consumer needs reproducible evidence that chosen structural and temporal invariants survived export and load."
+  ],
+  "not_for": [
+    "Certifying artistic equivalence from a schema-only pass.",
+    "Benchmarking load time, GPU memory or frame rate."
+  ],
+  "negative_signals": [
+    "lossless Blender file round trip",
+    "pixel equality between Blender and Three.js",
+    "universal garbage collector guarantee"
+  ],
+  "known_limits": [
+    "Different renderers can produce different pixels from a valid asset; this profile compares declared invariants and controlled observations.",
+    "Exporter and loader behavior is version dependent and must be pinned in actual evidence.",
+    "Resource counters can include internal caches and do not prove JavaScript garbage collection or absence of every leak.",
+    "Authored and source-checked procedure; no export, validator, load, animation sample or disposal cycle was run."
+  ],
+  "claims": [
+    {
+      "id": "claim.validation-gltf-structure-skin-animation",
+      "statement": "glTF 2.0 carries scene hierarchy, geometry attributes, skin joint ordering with optional inverse-bind matrices, and animations with timestamp inputs and target paths; object names are optional and are not guaranteed unique.",
+      "scope": "Normative glTF 2.0.1 asset semantics; application identity and comparison tolerances remain authored policy.",
+      "source_refs": [
+        {
+          "source_id": "source.physics-khronos-gltf-animation",
+          "locator": "Sections 2.4 and 3.3 Indices and Names; 3.5; 3.7.2-3.7.3; 3.11; 5.7; optional name properties"
+        }
+      ]
+    },
+    {
+      "id": "claim.validation-blender-export-scope",
+      "statement": "Blender's glTF exporter exposes mesh, shape-key, armature, skinning and animation export controls, including a rest-position armature option and animation sampling choices.",
+      "scope": "Blender 4.5 LTS exporter documentation; exact installed exporter behavior must be recorded.",
+      "source_refs": [
+        {
+          "source_id": "source.modeling-blender-gltf-export",
+          "locator": "Data > Mesh; Data > Shape Keys; Data > Armature; Data > Skinning; Animation"
+        }
+      ]
+    },
+    {
+      "id": "claim.validation-gltf-validator-local",
+      "statement": "The official glTF Validator web interface validates locally and offers command-line, package and editor integrations; its report may be truncated in the web interface when issue volume is large.",
+      "scope": "Official validator interface read 2026-09-08; this claim does not elevate conformance output into runtime or visual evidence.",
+      "source_refs": [
+        {
+          "source_id": "source.validation-khronos-gltf-validator",
+          "locator": "Web interface lines 2-13: local validation, alternate methods, truncated-report notice"
+        }
+      ]
+    },
+    {
+      "id": "claim.validation-three-resource-disposal",
+      "statement": "Three.js requires explicit disposal for obsolete geometries, materials and textures; material disposal does not dispose shared textures, ImageBitmap.close remains application-owned, and removing a mesh from a scene does not dispose its geometry or material.",
+      "scope": "Live official Three.js disposal guide read 2026-09-08; actual ownership and cache plateau are application-specific.",
+      "source_refs": [
+        {
+          "source_id": "source.validation-three-disposal",
+          "locator": "Geometries; Materials; Textures; Skinned Mesh; FAQ on automatic disposal and scene removal"
+        }
+      ]
+    }
+  ],
+  "record_kind": "mixed",
+  "principles": [
+    "Write the invariant manifest before export. Identity and array order may require exact equality; transforms, bounds and time use declared numeric tolerances; appearance needs a separate controlled visual regime.",
+    "Treat this as a one-way authoring-to-delivery comparison: editable Blender constructs may be evaluated or omitted deliberately, and importing the glTF back cannot prove that the .blend source was preserved.",
+    "A validator pass establishes format conformance within the validator's scope. It does not establish renderer appearance, semantic identity, correct application ownership or successful cleanup.",
+    "Resource disposal is a lifecycle subcase: release only application-owned geometries, materials, textures, image resources, skeletons and loader auxiliaries after their last consumer; shared resources require reference ownership."
+  ],
+  "implementation": [
+    "Create a small named fixture with an asymmetric evaluated modifier result, two material slots, a nested transform, a two-joint skinned strip with known joint order and inverse-bind baseline, one morph target, and one clip with distinct key times and interpolation modes. Record Blender version, exporter settings, source measurements and a stable application ID manifest.",
+    "Export once with the approved evaluated-mesh, skin and animation settings. Run the official glTF Validator and retain its full machine-readable report when available; inspect accessors, primitives, TEXCOORD and joint/animation references even when the report has no errors.",
+    "Load through the pinned GLTFLoader revision. Traverse the loaded graph and compare stable application IDs, hierarchy, primitive/material counts, bounds and transforms. Sample the bind pose and a bent pose, then compare clip targets, duration, key times and interpolation declarations. Names are diagnostic labels, not unique keys.",
+    "Exercise modifier parity by comparing the loaded silhouette and measured openings against the approved evaluated Blender result, not the editable cage. Explain expected vertex splits or triangulation rather than demanding equal edit-mesh counts.",
+    "For lifecycle evidence, count application-owned loaded instances and renderer-reported resources before load, after use, and after teardown plus a documented settling point. Remove scene references, stop mixers and dispose only owned resources, including separately owned image bitmaps where applicable. Repeat a bounded cycle to detect retained ownership; do not infer universal garbage collection from the counts."
+  ],
+  "observable_checks": [
+    "The fixture's asymmetric modifier result, nested transform, primitive/material assignment and declared bounds meet their exact or numeric acceptance rules after load.",
+    "Joint order and inverse-bind correspondence reproduce the approved bind and bent poses without an offset; the morph target affects the intended primitive.",
+    "Every expected animation target, key time, interpolation mode and duration is accounted for; missing, merged or resampled channels are reported against the exporter policy rather than hidden by playback.",
+    "The validator report and runtime comparison are reported separately. A clean validator report cannot turn a failed loaded invariant into a pass.",
+    "After the bounded load/unload sequence, no application-owned scene references or listeners remain and resource counts return to the declared baseline or an explained reusable cache plateau."
+  ],
+  "sources": [
+    {
+      "id": "source.modeling-blender-gltf-export",
+      "url": "https://docs.blender.org/manual/en/4.5/addons/import_export/scene_gltf2.html",
+      "title": "Blender 4.5 Manual — glTF 2.0 Exporter",
+      "accessed_at": "2026-09-08",
+      "locator": "Meshes; GPU Instances; Include > Data > Scene Graph; Data > Mesh; Data > Shape Keys; Data > Armature; Data > Skinning; Animation",
+      "scope": "Blender glTF exporter behavior for evaluated meshes, triangulation and vertex splits, instancing, coordinate conversion, shape keys, armatures, skinning, and animation sampling.",
+      "version": "Blender 4.5 LTS Manual, live HTML read 2026-09-08.",
+      "redistribution": "Link and independently authored summary only; source text and images are not bundled."
+    },
+    {
+      "id": "source.physics-khronos-gltf-animation",
+      "url": "https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html",
+      "title": "Khronos glTF 2.0 Specification",
+      "accessed_at": "2026-09-08",
+      "locator": "Sections 2.3 and 3.11 Animations; animation channel target paths in 5.7.2",
+      "scope": "glTF as runtime asset delivery and its core animation scope: node transforms and morph-target weights, without prescribed runtime playback behavior.",
+      "version": "glTF 2.0.1 specification, main commit 8e798b02d254cea97659a333cfcb20875b62bdd4.",
+      "redistribution": "Public specification linked; only compact paraphrases are retained."
+    },
+    {
+      "id": "source.validation-khronos-gltf-validator",
+      "url": "https://github.khronos.org/glTF-Validator/",
+      "title": "Khronos glTF Validator",
+      "accessed_at": "2026-09-08",
+      "locator": "Web interface lines 2-13: asset selection, alternate command-line/package/editor methods, local validation, report truncation notice",
+      "scope": "Official validator interface and delivery modes; conformance output does not establish renderer, semantic or visual parity.",
+      "version": "Official live web interface read 2026-09-08.",
+      "redistribution": "Linked, not copied; summaries are independently authored."
+    },
+    {
+      "id": "source.validation-three-disposal",
+      "url": "https://threejs.org/manual/en/how-to-dispose-of-objects.html",
+      "title": "Three.js manual: How to dispose of objects",
+      "accessed_at": "2026-09-08",
+      "locator": "Geometries; Materials; Textures; Render Targets; Skinned Mesh; FAQ on automatic disposal, scene removal and renderer.info",
+      "scope": "Explicit lifecycle responsibilities for common Three.js resources; application ownership, caches and garbage collection remain outside a universal guarantee.",
+      "version": "Unversioned official live manual read 2026-09-08; verify against installed Three.js revision.",
+      "redistribution": "Linked, not copied; summaries are independently authored."
+    }
+  ],
+  "origin": "https://github.com/viettranx/3dviz-pro-max/blob/d077e0e68915c25be8e71d74684d3144fd1c2aca/skills/3dviz-pro-max/data/knowledge/validation-profile/gltf-roundtrip-asset-validation.json"
+}

@@ -1,0 +1,234 @@
+{
+  "knowledge.blender-three-linear-color-handoff": {
+    "revision": 2,
+    "kind": "tool-adapter",
+    "title": "Blender-to-Three linear color handoff",
+    "phrases": [
+      "linear color",
+      "linear rgb",
+      "màu tuyến tính"
+    ],
+    "summary": "Carry scene-linear material inputs through glTF, classify every texture as color or data, and compare Blender with Three.js under explicitly named display transforms.",
+    "terms": [
+      "Blender Three color mismatch",
+      "texture color role handoff",
+      "AgX versus Three output",
+      "scene-linear",
+      "Linear-sRGB",
+      "sRGB texture",
+      "Non-Color Data",
+      "AgX",
+      "Khronos PBR Neutral",
+      "tone mapping",
+      "outputColorSpace",
+      "base color texture",
+      "roughness map",
+      "blender",
+      "threejs",
+      "gltf",
+      "color-management",
+      "linear-workflow"
+    ]
+  },
+  "knowledge.color-normal-material-parity": {
+    "revision": 1,
+    "kind": "validation-profile",
+    "title": "Color, normal and material-role parity validation",
+    "phrases": [
+      "material parity",
+      "color mismatch",
+      "lệch màu",
+      "sai màu sau bake"
+    ],
+    "summary": "Validate UV/tangent orientation, texture channel roles, transfer functions and baked-versus-runtime lighting ownership with isolated fixtures before judging a composed look.",
+    "terms": [
+      "PBR texture role validation",
+      "UV tangent color handoff check",
+      "lightmap contribution parity",
+      "base color sRGB",
+      "metallic roughness channels",
+      "normal tangent handedness",
+      "TEXCOORD parity",
+      "lightmap double lighting",
+      "pbr",
+      "color-management",
+      "normal-map",
+      "uv",
+      "lightmap"
+    ]
+  },
+  "knowledge.material-response-check": {
+    "revision": 2,
+    "kind": "validation-profile",
+    "title": "Material and lighting response inspection",
+    "phrases": [
+      "material response",
+      "surface finish",
+      "độ bóng",
+      "hoàn thiện bề mặt",
+      "vật liệu trong cảnh"
+    ],
+    "summary": "Verify that selected finishes are visibly distinguishable under repeatable viewing conditions.",
+    "terms": [
+      "material response check",
+      "pond",
+      "water surface",
+      "shoreline",
+      "glare",
+      "surface coverage",
+      "material",
+      "response",
+      "check"
+    ]
+  },
+  "knowledge.reasoning-texture-screen-footprint": {
+    "revision": 1,
+    "kind": "reasoning-rule",
+    "title": "Choose texture sampling from screen footprint",
+    "phrases": [
+      "texture footprint",
+      "texture aliasing",
+      "vân bị nhấp nháy",
+      "vân từ xa",
+      "vân quá dày",
+      "grain shimmer"
+    ],
+    "summary": "Choose source resolution, UV allocation, mip filtering and bounded anisotropy from the texture's projected use across target cameras and drawing-buffer pixels rather than a universal texture-size rule.",
+    "terms": [
+      "texture resolution by projected size",
+      "screen-space texel budget",
+      "mip anisotropy camera reasoning",
+      "projected pixels",
+      "texel footprint",
+      "texture minification",
+      "magnification filter",
+      "mipmap",
+      "anisotropic filtering",
+      "drawing buffer",
+      "texture",
+      "screen-footprint",
+      "mipmaps",
+      "anisotropy",
+      "uv-density"
+    ]
+  },
+  "local.stone-paving": {
+    "revision": 1,
+    "kind": "local-guidance",
+    "title": "Stone and slab paving outdoors",
+    "phrases": [
+      "paving",
+      "stone paving",
+      "paving stones",
+      "stone floor",
+      "pavement",
+      "sidewalk",
+      "flagstone",
+      "stone",
+      "granite",
+      "đá lát",
+      "lát đá",
+      "nền đá",
+      "vỉa hè",
+      "sân lát đá",
+      "đá granite",
+      "gạch lát sân",
+      "bậc đá"
+    ],
+    "summary": "A scan of the right stone, real joints with earth in them, each slab its own cut and shade, worn edges, stains at the foot of beds and walls.",
+    "terms": [
+      "paving",
+      "stone",
+      "slab",
+      "granite",
+      "pavement",
+      "joint",
+      "terrace",
+      "curb"
+    ]
+  },
+  "local.asphalt-road": {
+    "revision": 1,
+    "kind": "local-guidance",
+    "title": "Asphalt road: stones in a dark binder",
+    "phrases": [
+      "asphalt",
+      "road",
+      "road surface",
+      "street surface",
+      "tarmac",
+      "mặt đường",
+      "đường nhựa",
+      "lòng đường",
+      "con đường",
+      "nhựa đường"
+    ],
+    "summary": "Small stones in a dark binder, never plain black noise: size of the stones, lanes, patches, cracks and a dirty strip along the curb.",
+    "terms": [
+      "asphalt",
+      "road",
+      "street",
+      "aggregate",
+      "binder",
+      "lane",
+      "curb",
+      "crack"
+    ]
+  },
+  "local.concrete-cast-and-polished": {
+    "revision": 1,
+    "kind": "local-guidance",
+    "title": "Concrete: cast, ground and polished",
+    "phrases": [
+      "concrete",
+      "concrete floor",
+      "polished concrete",
+      "cast concrete",
+      "concrete wall",
+      "cement floor",
+      "bê tông",
+      "sàn bê tông",
+      "sàn xi măng",
+      "bê tông mài",
+      "xi măng"
+    ],
+    "summary": "Cast faces show air holes and marks of the mould; ground floors show clouds of tone, fine scratches and the room mirrored softly.",
+    "terms": [
+      "concrete",
+      "cement",
+      "cast",
+      "polished",
+      "formwork",
+      "screed",
+      "counter"
+    ]
+  },
+  "local.wood-floor": {
+    "revision": 1,
+    "kind": "local-guidance",
+    "title": "Wooden floor: boards, joints and walking ways",
+    "phrases": [
+      "wood floor",
+      "wooden floor",
+      "floorboards",
+      "parquet",
+      "plank floor",
+      "hardwood floor",
+      "sàn gỗ",
+      "ván sàn",
+      "sàn ván",
+      "gỗ lát sàn"
+    ],
+    "summary": "Single boards with their own cut and shade, ends that never line up, thin dark joints with a bevel, and ways polished by feet.",
+    "terms": [
+      "wood",
+      "floor",
+      "board",
+      "plank",
+      "parquet",
+      "oak",
+      "joint",
+      "stagger"
+    ]
+  }
+}

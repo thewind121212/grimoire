@@ -1,0 +1,743 @@
+{
+  "knowledge.baked-runtime-lightmap-ownership": {
+    "revision": 1,
+    "kind": "lighting-profile",
+    "title": "Baked and runtime lightmap ownership",
+    "phrases": [
+      "lightmap",
+      "double lighting",
+      "baked lighting",
+      "bake ánh sáng",
+      "ánh sáng bị nhân đôi"
+    ],
+    "summary": "Assign every direct, indirect, ambient-occlusion and emissive contribution to the bake or runtime before binding a lighting-only lightmap product, with a bake-safe unwrap/channel and explicit linear-light encoding.",
+    "terms": [
+      "double-lighting-safe lightmap",
+      "baked illuminance handoff",
+      "lightmap UV and encoding contract",
+      "lightmap",
+      "baked illuminance",
+      "UV channel",
+      "Linear-sRGB",
+      "double lighting",
+      "bake margin",
+      "baking",
+      "color-management"
+    ]
+  },
+  "knowledge.blender-three-ibl-shadow-ownership": {
+    "revision": 1,
+    "kind": "lighting-profile",
+    "title": "Environment IBL and direct-shadow ownership",
+    "phrases": [
+      "environment lighting",
+      "ibl",
+      "shadow ownership",
+      "ánh sáng môi trường",
+      "bóng kép"
+    ],
+    "summary": "Assign environment lighting, roughness prefiltering, direct lights and shadow maps separate jobs so a Blender HDR look becomes a controlled Three.js lighting rig rather than an unexplained brightness match.",
+    "terms": [
+      "HDRI PMREM shadow handoff",
+      "Three.js environment lighting versus shadows",
+      "Blender HDRI match",
+      "HDR environment",
+      "image-based lighting",
+      "PMREM",
+      "roughness prefilter",
+      "Scene environment",
+      "environment intensity",
+      "DirectionalLight",
+      "castShadow",
+      "receiveShadow",
+      "shadow camera",
+      "ibl",
+      "hdr",
+      "pmrem",
+      "direct-light",
+      "shadow-map",
+      "threejs"
+    ]
+  },
+  "knowledge.emissive-practical-light-balance": {
+    "revision": 1,
+    "kind": "lighting-profile",
+    "title": "Emissive practical and scene-light balance",
+    "phrases": [
+      "practical lamps",
+      "emissive",
+      "đèn trang trí",
+      "đèn thả",
+      "đèn quầy",
+      "cân bằng đèn",
+      "lamp",
+      "pendant lamp",
+      "ceiling lamp",
+      "đèn trần",
+      "đèn bàn",
+      "đèn tường"
+    ],
+    "summary": "Separate the visible glowing surface of a practical fixture from the mechanism that illuminates nearby receivers, then tune them under one declared exposure.",
+    "terms": [
+      "visible emitter versus illumination",
+      "practical light rig",
+      "emissive fixture handoff",
+      "emissive material",
+      "practical light",
+      "receiver illumination",
+      "area light",
+      "exposure",
+      "baked emission",
+      "emissive",
+      "practical-light"
+    ]
+  },
+  "knowledge.local-reflection-probe-scope": {
+    "revision": 1,
+    "kind": "lighting-profile",
+    "title": "Local reflection and probe spatial scope",
+    "phrases": [
+      "reflection probe",
+      "local reflections",
+      "phản chiếu cục bộ"
+    ],
+    "summary": "Choose and label the spatial approximation for local reflections or diffuse irradiance: global environment, positioned cubemap capture, diffuse probe or supported probe grid, without promising automatic GI or portable box projection.",
+    "terms": [
+      "local cubemap ownership",
+      "probe influence and parallax",
+      "position-dependent environment approximation",
+      "reflection probe",
+      "cubemap capture",
+      "influence volume",
+      "parallax correction",
+      "LightProbe",
+      "LightProbeGrid",
+      "CubeCamera",
+      "reflection",
+      "probe",
+      "environment-map"
+    ]
+  },
+  "knowledge.shared-display-color-management": {
+    "revision": 1,
+    "kind": "lighting-profile",
+    "title": "Working space, output transform and texture colour roles",
+    "phrases": [
+      "display color",
+      "display gamma",
+      "màu hiển thị"
+    ],
+    "summary": "Keep lighting computations in a linear working space, convert once at output, and label every texture as colour or as data.",
+    "terms": [
+      "colour management pipeline",
+      "linear working space",
+      "colour versus data textures",
+      "working colour space",
+      "linear sRGB",
+      "output colour space",
+      "view transform",
+      "tone mapping",
+      "exposure",
+      "non-colour data",
+      "normal map",
+      "roughness map",
+      "display transform",
+      "color-management",
+      "linear-workflow",
+      "tone-mapping",
+      "texture-color-space"
+    ]
+  },
+  "knowledge.shared-light-comparison-rig": {
+    "revision": 1,
+    "kind": "lighting-profile",
+    "title": "Fixed lighting rig for one-variable comparison",
+    "phrases": [
+      "compare lighting",
+      "lighting comparison",
+      "so sánh ánh sáng",
+      "khóa phơi sáng",
+      "fixed exposure"
+    ],
+    "summary": "Freeze every lighting and output setting so that a difference between two views can only come from the thing being compared.",
+    "terms": [
+      "light comparison rig",
+      "controlled lighting for variants",
+      "hold the light constant",
+      "controlled comparison",
+      "fixed lighting",
+      "exposure lock",
+      "tone mapping",
+      "camera lock",
+      "variant view",
+      "side by side",
+      "before and after",
+      "comparison",
+      "controlled-variable",
+      "reproducibility",
+      "rig"
+    ]
+  },
+  "knowledge.shared-pbr-studio-environment": {
+    "revision": 1,
+    "kind": "lighting-profile",
+    "title": "Environment-led studio lighting for physically based materials",
+    "phrases": [
+      "studio lighting",
+      "ánh sáng studio",
+      "studio reflections",
+      "phản xạ studio"
+    ],
+    "summary": "Let a controlled environment carry most of the illumination, and add discrete lights only for the shaping the environment cannot supply.",
+    "terms": [
+      "PBR studio environment",
+      "image-based studio light",
+      "environment as key light",
+      "environment lighting",
+      "image-based lighting",
+      "metallic roughness",
+      "reflection",
+      "key light",
+      "fill light",
+      "rim light",
+      "environment rotation",
+      "studio setup",
+      "pbr",
+      "environment",
+      "studio",
+      "image-based-lighting"
+    ]
+  },
+  "knowledge.shared-shadow-volume-fit": {
+    "revision": 2,
+    "kind": "lighting-profile",
+    "title": "Fitting the shadow volume to the scene that needs it",
+    "phrases": [
+      "shadow map",
+      "shadow acne",
+      "bóng răng cưa",
+      "bóng bị cắt"
+    ],
+    "summary": "Size the shadow-casting volume to the region that actually needs shadows, then spend resolution and bias inside that budget.",
+    "terms": [
+      "shadow camera fit",
+      "shadow map budget",
+      "acne and peter-panning trade-off",
+      "shadow map",
+      "shadow camera",
+      "orthographic frustum",
+      "shadow acne",
+      "peter-panning",
+      "depth bias",
+      "normal bias",
+      "map resolution",
+      "shadow blur",
+      "shadow-map",
+      "shadow-camera",
+      "bias",
+      "resolution-budget"
+    ]
+  },
+  "knowledge.shared-surface-feature-inspection-light": {
+    "revision": 1,
+    "kind": "lighting-profile",
+    "title": "Inspection lighting for surface features and normals",
+    "phrases": [
+      "raking light",
+      "grazing light",
+      "chiếu xiên",
+      "ánh sáng xiên"
+    ],
+    "summary": "Use a deliberately unflattering light and a normal-revealing pass to find geometry defects that a good-looking hero light hides.",
+    "terms": [
+      "raking light inspection",
+      "normal visualisation pass",
+      "geometry defect lighting",
+      "raking light",
+      "grazing incidence",
+      "surface normal",
+      "shading seam",
+      "smoothing error",
+      "flat shading",
+      "normal visualisation",
+      "silhouette check",
+      "curvature reading",
+      "inspection",
+      "raking-light",
+      "normals",
+      "defect-finding"
+    ]
+  },
+  "knowledge.shared-transmissive-enclosure-light": {
+    "revision": 1,
+    "kind": "lighting-profile",
+    "title": "Lighting a closed transmissive volume",
+    "phrases": [
+      "glass lighting",
+      "light through glass",
+      "ánh sáng xuyên kính",
+      "chói trên kính",
+      "glass glare"
+    ],
+    "summary": "Give a transparent enclosure something worth transmitting: a lit backdrop, a lit interior and edges that stay readable.",
+    "terms": [
+      "glass enclosure lighting",
+      "transmission backdrop",
+      "lighting a vessel or dome",
+      "transmission",
+      "refraction",
+      "thin wall",
+      "volume boundary",
+      "attenuation distance",
+      "index of refraction",
+      "backdrop",
+      "double-sided lighting",
+      "interior lighting",
+      "glass",
+      "enclosure"
+    ]
+  },
+  "knowledge.temporal-shadow-exposure-stability": {
+    "revision": 1,
+    "kind": "lighting-profile",
+    "title": "Temporal shadow and exposure stability",
+    "phrases": [
+      "exposure flicker",
+      "shadow flicker",
+      "nhấp nháy ánh sáng",
+      "bóng nhấp nháy"
+    ],
+    "summary": "Keep moving-camera and moving-light results stable by fitting shadow coverage, tuning bias against visible geometry, declaring shadow-map invalidation and holding exposure constant during comparisons.",
+    "terms": [
+      "moving shadow stability contract",
+      "shadow texel and update policy",
+      "controlled exposure comparison",
+      "shadow camera",
+      "shadow map texels",
+      "bias",
+      "normalBias",
+      "autoUpdate",
+      "needsUpdate",
+      "tone mapping exposure",
+      "shadows",
+      "temporal-stability",
+      "exposure"
+    ]
+  },
+  "knowledge.shared-stylized-outdoor-daylight": {
+    "revision": 1,
+    "kind": "lighting-profile",
+    "title": "Stylised outdoor daylight with one committed sun",
+    "phrases": [
+      "sun direction",
+      "sunlight",
+      "outdoor light",
+      "outdoor daylight",
+      "ánh nắng",
+      "nắng ngoài trời",
+      "hướng bóng đổ"
+    ],
+    "summary": "Commit to a single sun direction and a sky fill, and keep every shadow, highlight and painted-in cue consistent with it.",
+    "terms": [
+      "outdoor daylight rig",
+      "sun and sky lighting",
+      "consistent shadow direction",
+      "directional light",
+      "sun direction",
+      "sky fill",
+      "bounce light",
+      "shadow direction",
+      "time of day",
+      "warm and cool contrast",
+      "silhouette separation",
+      "outdoor",
+      "daylight",
+      "sun",
+      "sky-fill",
+      "shadow-direction"
+    ]
+  },
+  "knowledge.lighting-time-of-day-sun-arc": {
+    "revision": 1,
+    "kind": "lighting-profile",
+    "title": "Time of day as a sun arc: elevation, colour and shadow length",
+    "phrases": [
+      "sun path",
+      "sun arc",
+      "time of day",
+      "hướng nắng",
+      "quỹ đạo mặt trời"
+    ],
+    "summary": "Pick one sun elevation and azimuth for the hour you want, then read key colour, intensity and shadow length off a single table so every light in the scene agrees with that one direction.",
+    "terms": [
+      "time of day",
+      "sun position",
+      "sunrise",
+      "sunset",
+      "blue hour",
+      "sun arc",
+      "daylight cycle",
+      "sun elevation",
+      "sun azimuth",
+      "shadow length",
+      "colour temperature",
+      "dawn",
+      "morning",
+      "noon",
+      "afternoon",
+      "golden hour",
+      "dusk",
+      "civil twilight",
+      "key light colour",
+      "time-of-day",
+      "sun",
+      "golden-hour",
+      "blue-hour",
+      "sun-arc",
+      "shadow-length"
+    ]
+  },
+  "knowledge.lighting-mood-dawn-cool": {
+    "revision": 1,
+    "kind": "lighting-profile",
+    "title": "Cool dawn with a pale low key and standing mist",
+    "phrases": [
+      "cool dawn",
+      "bình minh"
+    ],
+    "summary": "Keep the ambient cool and blue while a pale low key just begins to warm the surfaces it touches.",
+    "terms": [
+      "dawn cool light",
+      "blue hour dawn",
+      "early morning mist rig",
+      "cool sunrise lighting",
+      "dawn light",
+      "blue hour",
+      "mist",
+      "cool ambient",
+      "pale key",
+      "low sun elevation",
+      "temperature separation",
+      "ground fog",
+      "quiet palette",
+      "dawn",
+      "sunrise",
+      "cool",
+      "blue-hour"
+    ]
+  },
+  "knowledge.lighting-mood-dusk-golden-hour": {
+    "revision": 1,
+    "kind": "lighting-profile",
+    "title": "Golden hour dusk with a low warm key",
+    "phrases": [
+      "golden hour",
+      "sunset",
+      "hoàng hôn",
+      "giờ vàng"
+    ],
+    "summary": "Set a low warm sun against a cool sky fill so long shadows describe the ground and every vertical picks up a rim.",
+    "terms": [
+      "golden hour lighting",
+      "dusk rig",
+      "late afternoon sun rig",
+      "long shadow sunset light",
+      "sun elevation",
+      "long shadows",
+      "rim light",
+      "sky fill",
+      "warm key",
+      "colour temperature",
+      "atmospheric perspective",
+      "horizon band",
+      "shadow bias",
+      "dusk",
+      "golden-hour",
+      "sunset",
+      "warm-cool",
+      "long-shadows"
+    ]
+  },
+  "knowledge.lighting-mood-overcast-soft": {
+    "revision": 1,
+    "kind": "lighting-profile",
+    "title": "Overcast daylight with no cast shadows",
+    "phrases": [
+      "overcast",
+      "trời âm u",
+      "trời nhiều mây"
+    ],
+    "summary": "Use a bright cloud deck as the whole source so form reads through soft gradients and occlusion instead of cast shadows.",
+    "terms": [
+      "overcast lighting",
+      "soft overcast sky",
+      "cloudy day rig",
+      "shadowless daylight",
+      "cloud deck",
+      "hemisphere light",
+      "soft shadow",
+      "ambient occlusion",
+      "low contrast",
+      "diffuse illumination",
+      "value separation",
+      "contact shadow",
+      "overcast",
+      "soft-light",
+      "documentary",
+      "low-contrast",
+      "shadowless"
+    ]
+  },
+  "knowledge.lighting-mood-night-lantern": {
+    "revision": 1,
+    "kind": "lighting-profile",
+    "title": "Night lit by lanterns and a thin moon",
+    "phrases": [
+      "lantern light",
+      "ánh đèn lồng"
+    ],
+    "summary": "Light a night scene from warm practicals at human height with only a thin cool moon as key, so the lanterns carry the composition.",
+    "terms": [
+      "night lantern lighting",
+      "lantern-lit night rig",
+      "practical light night scene",
+      "moonlight and warm practicals",
+      "practical light",
+      "point light",
+      "inverse square falloff",
+      "lantern",
+      "moonlight",
+      "colour temperature",
+      "emissive material",
+      "bloom threshold",
+      "light pooling",
+      "night sky gradient",
+      "night",
+      "practicals",
+      "warm-cool"
+    ]
+  },
+  "knowledge.lighting-mood-dark-studio-product": {
+    "revision": 1,
+    "kind": "lighting-profile",
+    "title": "Dark studio product light from three soft boxes",
+    "phrases": [
+      "dark studio",
+      "studio tối"
+    ],
+    "summary": "Shape a product against a dark ground with three rectangular soft boxes whose reflections describe the form.",
+    "terms": [
+      "dark studio product lighting",
+      "softbox product rig",
+      "rect area light studio",
+      "low key product shot",
+      "rect area light",
+      "soft box",
+      "specular reflection",
+      "edge separation",
+      "gradient background",
+      "environment map",
+      "shadow catcher",
+      "key to fill ratio",
+      "product turntable",
+      "studio",
+      "product",
+      "softbox",
+      "low-key",
+      "rect-area-light"
+    ]
+  },
+  "knowledge.lighting-mood-noir-hard-key": {
+    "revision": 1,
+    "kind": "lighting-profile",
+    "title": "Noir single hard key with a controlled black level",
+    "phrases": [
+      "hard key",
+      "noir lighting",
+      "ánh sáng tương phản mạnh"
+    ],
+    "summary": "Light from one hard source at a steep ratio and let most of the frame fall away, while holding the black level just above zero.",
+    "terms": [
+      "film noir key light",
+      "hard key lighting",
+      "single source noir rig",
+      "high contrast chiaroscuro",
+      "hard shadow",
+      "key to fill ratio",
+      "black level",
+      "chiaroscuro",
+      "spot light",
+      "penumbra",
+      "negative fill",
+      "silhouette",
+      "shadow core",
+      "noir",
+      "hard-light",
+      "high-contrast",
+      "single-source"
+    ]
+  },
+  "knowledge.lighting-mood-fog-shafts": {
+    "revision": 1,
+    "kind": "lighting-profile",
+    "title": "Fog with visible light shafts through openings",
+    "phrases": [
+      "fog",
+      "god rays",
+      "sương mù",
+      "tia sáng qua sương"
+    ],
+    "summary": "Put a low key behind an occluder and raise the fog until the beams between the openings become the subject.",
+    "terms": [
+      "volumetric fog shafts",
+      "god rays lighting",
+      "light shafts through windows",
+      "misty beam rig",
+      "volumetric light",
+      "light shaft",
+      "occluder",
+      "spot light cone",
+      "fog density",
+      "penumbra",
+      "atmospheric scattering",
+      "dust motes",
+      "raking light",
+      "fog",
+      "volumetric",
+      "shafts",
+      "god-rays",
+      "atmosphere"
+    ]
+  },
+  "knowledge.blender-view-transform-tone-mapping-table": {
+    "revision": 1,
+    "kind": "tool-adapter",
+    "title": "Blender view transform to three.js tone mapping table",
+    "phrases": [
+      "tone mapping",
+      "agx",
+      "aces filmic",
+      "ánh xạ tông màu"
+    ],
+    "summary": "Pair one Blender view transform with one three.js tone-mapping constant before comparing renders, and fix output color space, colour management and exposure as part of the same declaration.",
+    "terms": [
+      "AgX tone mapping in three.js",
+      "Khronos PBR Neutral view transform",
+      "Blender view transform equivalent",
+      "NeutralToneMapping AgXToneMapping mapping",
+      "view transform",
+      "AgX",
+      "Khronos PBR Neutral",
+      "Filmic",
+      "Standard",
+      "AgXToneMapping",
+      "NeutralToneMapping",
+      "NoToneMapping",
+      "ACESFilmicToneMapping",
+      "outputColorSpace",
+      "SRGBColorSpace",
+      "ColorManagement",
+      "toneMappingExposure",
+      "blender",
+      "threejs",
+      "tone-mapping",
+      "color-management",
+      "view-transform"
+    ]
+  },
+  "knowledge.three-light-units-and-exposure": {
+    "revision": 1,
+    "kind": "tool-adapter",
+    "title": "Three.js light intensity units, fog density and tone-mapping exposure",
+    "phrases": [
+      "light intensity",
+      "exposure",
+      "cường độ đèn",
+      "phơi sáng",
+      "cháy sáng",
+      "clipped highlights"
+    ],
+    "summary": "Read three.js light intensities, decay, fog density and tone-mapping exposure as one coupled system, and state the exposure any authored intensity was tuned against.",
+    "terms": [
+      "three light units",
+      "light intensity units",
+      "candela and lux in three.js",
+      "tone mapping exposure control",
+      "fog density units",
+      "light intensity",
+      "candela",
+      "lumen",
+      "decay",
+      "inverse square falloff",
+      "tone mapping",
+      "exposure",
+      "fog density",
+      "exponential squared fog",
+      "directional light target",
+      "three",
+      "lighting",
+      "units",
+      "tone-mapping",
+      "fog"
+    ]
+  },
+  "knowledge.gltf-punctual-light-units-handoff": {
+    "revision": 1,
+    "kind": "tool-adapter",
+    "title": "glTF punctual light unit handoff from Blender to three.js",
+    "phrases": [
+      "gltf lights",
+      "đèn gltf"
+    ],
+    "summary": "Carry Blender lamp strengths through the exporter's Lighting Mode into KHR_lights_punctual candela and lux values, import them natively with GLTFLoader, and read them against a declared tone-mapping exposure.",
+    "terms": [
+      "Blender Lighting Mode glTF export",
+      "KHR_lights_punctual candela lux",
+      "exported light intensity wrong in three.js",
+      "export_import_convert_lighting_mode",
+      "KHR_lights_punctual",
+      "Lighting Mode",
+      "candela",
+      "lux",
+      "luminous intensity",
+      "illuminance",
+      "decay",
+      "toneMappingExposure",
+      "punctual light",
+      "blender",
+      "threejs",
+      "gltf",
+      "lighting",
+      "units"
+    ]
+  },
+  "recipe.daylight-shading-study": {
+    "revision": 1,
+    "kind": "recipe",
+    "title": "Daylight and shading study over a day",
+    "phrases": [
+      "daylight shading",
+      "sun shading",
+      "che nắng",
+      "lam chắn nắng",
+      "window light",
+      "daylight",
+      "ánh sáng cửa sổ",
+      "nắng qua cửa sổ"
+    ],
+    "summary": "Drive shadows from a documented solar position algorithm and keep the difference between geometry and photometry explicit.",
+    "terms": [
+      "sun path",
+      "shading",
+      "solar geometry",
+      "solar altitude",
+      "solar azimuth",
+      "shading device",
+      "overhang",
+      "orientation",
+      "equinox",
+      "solstice",
+      "daylight"
+    ]
+  }
+}

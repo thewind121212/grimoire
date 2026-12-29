@@ -1,0 +1,39 @@
+{
+  "not_for": [
+    "Outdoor or environmental scenes that need a sky and a sun.",
+    "Any claim about the real output of studio fixtures, which needs measured photometric data."
+  ],
+  "negative_signals": [
+    "outdoor daylight scene",
+    "measured photometric studio report"
+  ],
+  "known_limits": [
+    "Every number in this profile was tuned for ACESFilmic tone mapping at exposure 1.0; under a different tone-mapping curve or exposure the intensities and fog density must be re-derived, not copied.",
+    "RectAreaLight in this renderer supports neither shadows nor a physical-light distance falloff, so the contact shadow must come from another light or a baked plane; these panel intensities are authored, not photometric.",
+    "No renderer run for this record; values are authored starting points."
+  ],
+  "record_kind": "creative",
+  "principles": [
+    "On a glossy product the lights are not seen directly, only their reflections. Sizing and placing those reflections is the whole job, and the source shape matters more than its intensity.",
+    "Edge separation comes before beauty. Every silhouette edge needs either a rim reflection or a background value different from the product at that point.",
+    "A dark set is not a black set. A vertical gradient behind the product gives the edge something to change against as it travels around the form.",
+    "Three sources is the working minimum for a hard-surface product: a large key to describe the main form, a broad low fill to open the shadow side, and a narrow strip behind for the edge.",
+    "The environment map is part of the lighting. At low intensity it fills the micro-reflections that discrete area lights leave empty."
+  ],
+  "implementation": [
+    "Use RectAreaLights sized in metres: key 1.2 x 1.8 m, fill 2.0 x 1.2 m, rim strip 0.4 x 1.6 m, each aimed at the product with lookAt.",
+    "Initialise RectAreaLightUniformsLib before creating any RectAreaLight, or the lights contribute nothing.",
+    "Note that RectAreaLight casts no shadow in this renderer: get the contact shadow from a low-intensity DirectionalLight aimed down, or from a baked shadow-catcher plane under the product.",
+    "Add RoomEnvironment at 0.15 so smooth surfaces pick up broad reflections between the three panels; without it, metals go patchy.",
+    "Keep the background a vertical gradient from #0d0f12 to #1c2026 and check every silhouette edge against it as the product turns.",
+    "Keep bloom threshold high at 1.3: the soft box reflections are meant to stay legible as shapes, not to smear into glow."
+  ],
+  "observable_checks": [
+    "A glossy test sphere shows three distinct rectangular reflections whose proportions match the stated panel sizes.",
+    "Rotating the product 360 degrees never leaves a silhouette edge merging into the background value.",
+    "Disabling the environment contribution visibly empties the micro-reflections, confirming it is contributing.",
+    "The background is a gradient, not a flat value, when sampled top to bottom."
+  ],
+  "sources": [],
+  "origin": "https://github.com/viettranx/3dviz-pro-max/blob/d077e0e68915c25be8e71d74684d3144fd1c2aca/skills/3dviz-pro-max/data/knowledge/lighting-profile/lighting-mood-dark-studio-product.json"
+}

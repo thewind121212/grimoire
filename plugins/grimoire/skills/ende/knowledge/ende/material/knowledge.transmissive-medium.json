@@ -1,0 +1,46 @@
+{
+  "known_limits": [
+    "No measured glass spectrum, caustic accuracy or arbitrary nested-volume correctness is asserted.",
+    "Authored reusable guidance; no runtime artifact or improvement has been observed for this record."
+  ],
+  "claims": [
+    {
+      "id": "claim.knowledge-transmissive-medium",
+      "statement": "Transmission uses opacity 1; zero thickness denotes thin walls. Thickness is in mesh space; attenuation distance is in world units.",
+      "scope": "Documented MeshPhysicalMaterial parameters, not an optical validation.",
+      "source_refs": [
+        {
+          "source_id": "source.three-physical-material",
+          "locator": "transmission; thickness; attenuationDistance"
+        }
+      ]
+    }
+  ],
+  "record_kind": "mixed",
+  "principles": [
+    "State whether the object is a thin pane or a closed volume before selecting optical settings.",
+    "Keep handles, rims and support frames visible so the transparent object still reads as constructed."
+  ],
+  "implementation": [
+    "Use MeshPhysicalMaterial transmission with opacity 1; choose thickness intentionally, with 0 representing a thin wall.",
+    "Record mesh scale alongside thickness and attenuation settings; thickness uses mesh coordinates while attenuation distance uses world units.",
+    "Place a contrasting reference behind the pane and compare front, oblique and edge views before adding tint."
+  ],
+  "observable_checks": [
+    "The intended pane or vessel boundary remains visible and the reference behind it is recognizable through the chosen finish.",
+    "A thickness change produces an inspectable optical difference in the test setup or is reported as inconclusive."
+  ],
+  "sources": [
+    {
+      "id": "source.three-physical-material",
+      "url": "https://threejs.org/docs/pages/MeshPhysicalMaterial.html",
+      "title": "Three.js MeshPhysicalMaterial",
+      "accessed_at": "2026-09-07",
+      "locator": "transmission, thickness, attenuationDistance, ior",
+      "scope": "Approximate optical shading and documented parameter spaces.",
+      "version": "Unversioned official web documentation read 2026-09-07; verify against installed package before implementation.",
+      "redistribution": "Link and independently authored guidance only; source text, images and code are not bundled. No redistribution permission asserted."
+    }
+  ],
+  "origin": "https://github.com/viettranx/3dviz-pro-max/blob/d077e0e68915c25be8e71d74684d3144fd1c2aca/skills/3dviz-pro-max/data/knowledge/material-profile/transmissive-medium.json"
+}

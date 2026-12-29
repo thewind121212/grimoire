@@ -1,0 +1,46 @@
+{
+  "known_limits": [
+    "Rendering clips do not certify watertight geometry or factual interior anatomy; exploded poses are not physically attainable by default.",
+    "Authored reusable guidance; no runtime artifact or improvement has been observed for this record."
+  ],
+  "claims": [
+    {
+      "id": "claim.knowledge-cutaway-explode",
+      "statement": "Material clipping planes are world-space planes and require WebGLRenderer local clipping to be enabled; shadow clipping is separately configurable.",
+      "scope": "WebGL rendering configuration only.",
+      "source_refs": [
+        {
+          "source_id": "source.three-material-clipping",
+          "locator": "clippingPlanes; clipShadows"
+        }
+      ]
+    }
+  ],
+  "record_kind": "mixed",
+  "principles": [
+    "Choose cutaway for spatial continuity and explode for attachment order. State when displacement is purely explanatory.",
+    "Preserve a rest assembly and label removed or shifted parts; a floating part should have an obvious inspection reason."
+  ],
+  "implementation": [
+    "For WebGL material clipping, enable localClippingEnabled and use world-space planes. Inspect shadow clipping separately.",
+    "For explosion, derive display offsets from saved rest poses and a single progress value; do not mutate semantic coordinates cumulatively.",
+    "If the cut should show a solid cross-section, author a suitable cap or section mesh; hiding fragments alone is not an interior model."
+  ],
+  "observable_checks": [
+    "At zero explosion every part returns to its exact assembly transform; at full separation attachment relationships remain understandable.",
+    "Move a cut plane: interior labels and boundaries agree with the revealed geometry rather than suggesting a hollow object accidentally."
+  ],
+  "sources": [
+    {
+      "id": "source.three-material-clipping",
+      "url": "https://threejs.org/docs/pages/Material.html",
+      "title": "Three.js Material",
+      "accessed_at": "2026-09-07",
+      "locator": "clippingPlanes, clipShadows",
+      "scope": "WebGL local clipping configuration; not solid reconstruction.",
+      "version": "Unversioned official web documentation read 2026-09-07; verify against installed package before implementation.",
+      "redistribution": "Link and independently authored guidance only; source text, images and code are not bundled. No redistribution permission asserted."
+    }
+  ],
+  "origin": "https://github.com/viettranx/3dviz-pro-max/blob/d077e0e68915c25be8e71d74684d3144fd1c2aca/skills/3dviz-pro-max/data/knowledge/inspection-pattern/cutaway-explode.json"
+}

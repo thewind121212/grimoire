@@ -1,0 +1,100 @@
+{
+  "applies_when": [
+    "Texture scale, seams, padding or coordinates differ across parts or after glTF delivery."
+  ],
+  "not_for": [
+    "Choosing a universal texture resolution budget.",
+    "Procedural 3D coordinates with no UV-dependent delivered texture."
+  ],
+  "negative_signals": [
+    "one texel density for every asset",
+    "judge UVs from base color only",
+    "change production atlas during inspection"
+  ],
+  "known_limits": [
+    "No universal pixels-per-metre or acceptable stretch threshold is asserted.",
+    "Runtime texture filtering and compression can affect appearance independently of UV layout.",
+    "Authored source-checked diagnostic guidance; no UV bake, export, texture upload or render was run."
+  ],
+  "claims": [
+    {
+      "id": "claim.delivery-blender-uv-stretch-seams",
+      "statement": "Blender 4.5 can display UV unwrapping seams in the 3D viewport, and its UV Editor Display Stretch overlay visualizes UV-to-3D shape distortion using angle or area modes.",
+      "scope": "Blender source inspection only; this does not define a texel-density target or identify a runtime material's selected UV set.",
+      "source_refs": [
+        {
+          "source_id": "source.delivery-blender-mesh-overlays",
+          "locator": "Geometry: Seams"
+        },
+        {
+          "source_id": "source.delivery-blender-uv-overlays",
+          "locator": "Stretching: Display Stretch; Angle; Area"
+        }
+      ]
+    },
+    {
+      "id": "claim.delivery-gltf-texcoord-sets",
+      "statement": "glTF 2.0 defines TEXCOORD_n as VEC2 texture-coordinate attributes with consecutively numbered set indices starting at zero, while a texture binding may select its texture-coordinate index.",
+      "scope": "Core glTF coordinate attributes and texture binding; extension transforms, image resolution and sampler behavior require separate inspection.",
+      "source_refs": [
+        {
+          "source_id": "source.shared-depth-gltf-spec",
+          "locator": "Geometry > Meshes: TEXCOORD_n; Materials > Metallic-Roughness Material: texture binding texCoord"
+        }
+      ]
+    }
+  ],
+  "record_kind": "mixed",
+  "principles": [
+    "Distinguish four questions: seam placement, shape distortion, relative surface coverage and runtime coordinate selection. One checker view does not answer all four.",
+    "Texel density is a project comparison tied to texture resolution, UV coverage and modeled surface scale; prescribe consistency only where the intended material and viewing task require it.",
+    "Inspect the texture role's actual coordinate set and transform. A good active UV map in Blender does not prove a delivered base-color, normal, light or occlusion texture samples that set.",
+    "A seam is not automatically a defect. Evaluate visibility, tangent continuity, material boundary, atlas padding and intended concealment."
+  ],
+  "implementation": [
+    "In Blender, show seam overlays and UV-editor Display Stretch by angle and area; apply a labeled square-and-axis checker to selected source objects without overwriting production images.",
+    "Record object scale policy, UV map name, image dimensions and intended density groups. Compare islands by an explicit surface-area-to-UV-area calculation or a checker at the approved view distance, and disclose mirrored or intentionally rescaled islands.",
+    "After load, isolate the mesh and inspect each material texture role's coordinate channel, offset, rotation, scale and sampler. Use the linked KHR_texture_transform record for extension-specific handoff.",
+    "Test seam neighborhoods with normal and color diagnostics separately, then test atlas padding under the actual minification and mip policy. Keep inspection textures and material clones disposable.",
+    "Reset restores the original materials, color-space annotations, texture transforms and texture ownership without disposing shared production textures."
+  ],
+  "observable_checks": [
+    "Use one equal-density pair, one deliberately scaled hero island, one angle-stretched island and one accidental scale mismatch; the report distinguishes intention from defect.",
+    "Inspect a material whose texture selects a nondefault TEXCOORD set and transform; the runtime overlay follows the sampled coordinates rather than Blender's currently active UV map.",
+    "Orbit across a marked seam under a tangent-space normal test and shrink the object through mip levels; report tangent discontinuity and padding bleed separately.",
+    "Disable inspection and verify production textures, channel selection, transforms and shared-resource counts return to the pre-inspection state."
+  ],
+  "sources": [
+    {
+      "id": "source.delivery-blender-mesh-overlays",
+      "url": "https://docs.blender.org/manual/en/4.5/editors/3dview/display/overlays.html",
+      "title": "Blender 4.5 Manual — Viewport Overlays",
+      "accessed_at": "2026-09-08",
+      "locator": "Geometry: Wireframe, Face Orientation, Seams, Indices, Vertex Groups Weights and Zero Weights",
+      "scope": "Blender viewport diagnostics; overlays do not prove exported topology, manifoldness, deformation quality or runtime parity.",
+      "version": "Blender 4.5 LTS Manual, English HTML read 2026-09-08.",
+      "redistribution": "Official documentation linked; only compact independently authored paraphrases are retained."
+    },
+    {
+      "id": "source.delivery-blender-uv-overlays",
+      "url": "https://docs.blender.org/manual/en/4.5/editors/uv/overlays.html",
+      "title": "Blender 4.5 Manual — UV Editor Overlays",
+      "accessed_at": "2026-09-08",
+      "locator": "Stretching: Display Stretch; Angle; Area; Geometry: Display UVs",
+      "scope": "Blender UV-editor visualization; it does not define a universal texel-density target or prove which runtime texture-coordinate set a material uses.",
+      "version": "Blender 4.5 LTS Manual, English HTML read 2026-09-08.",
+      "redistribution": "Official documentation linked; only compact independently authored paraphrases are retained."
+    },
+    {
+      "id": "source.shared-depth-gltf-spec",
+      "url": "https://raw.githubusercontent.com/KhronosGroup/glTF/main/specification/2.0/Specification.adoc",
+      "title": "Khronos glTF 2.0 Specification (AsciiDoc source)",
+      "accessed_at": "2026-09-07",
+      "locator": "Coordinate System and Units; Geometry > Meshes; Geometry > Skins > Skinned Mesh Attributes; Materials > Metallic-Roughness Material; Materials > Double Sided; Materials > Point and Line Materials; Animations",
+      "scope": "Normative asset semantics for axes, units, mesh primitives, linear blend skinning and the metallic-roughness material model, together with the runtime interpretation the specification does prescribe for them, such as back-face culling and reversed back-face normals for double-sided materials. It does not guarantee image quality or physical accuracy, and it defines no application behavior beyond those requirements.",
+      "version": "main-branch AsciiDoc source of the glTF 2.0 Specification, retrieved 2026-09-07. The registry HTML mirror at registry.khronos.org returned HTTP 403 to this session's fetch tool, so the Khronos-published source file was read instead.",
+      "redistribution": "Specification text is published by Khronos under CC-BY 4.0; only independently written summaries are stored here, no specification text is bundled."
+    }
+  ],
+  "origin": "https://github.com/viettranx/3dviz-pro-max/blob/d077e0e68915c25be8e71d74684d3144fd1c2aca/skills/3dviz-pro-max/data/knowledge/inspection-pattern/uv-seam-and-density-inspection.json"
+}
